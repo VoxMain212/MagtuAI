@@ -1,0 +1,55 @@
+{
+  "contract_version": "1.0.0",
+  "python": "3.12",
+  "modules": {
+    "core": {"owner": "У1", "path": "src/magtuai/core", "entry_point": "AnswerService.answer(question)"},
+    "knowledge": {"owner": "У2", "path": "src/magtuai/knowledge", "entry_point": "Retriever.search(question, *, k)"},
+    "vk": {"owner": "У3", "path": "src/magtuai/vk", "entry_point": "run-vk"},
+    "evaluation": {"owner": "У4", "path": "src/magtuai/evaluation", "entry_point": "benchmark run"},
+    "api": {"owner": "У1", "path": "src/magtuai/api.py", "entry_point": "python -m magtuai.api"}
+  },
+  "topics": ["structure", "staff", "navigation", "schedule", "academic_process", "documents", "financial_support", "career", "services", "student_life"],
+  "paths": {
+    "sources": "knowledge/sources.jsonl",
+    "chunks": "knowledge/chunks.jsonl",
+    "index": "var/index.sqlite3",
+    "benchmark": "benchmark/cases.jsonl",
+    "default_run_directory": "var/benchmark",
+    "schema": "contracts/schema.v1.json",
+    "fixture": "contracts/example.v1.json"
+  },
+  "schema_definitions": {
+    "sources": "Source",
+    "chunks": "Chunk",
+    "benchmark": "Case",
+    "run_metadata": "Run",
+    "observations": "Observation",
+    "reviews": "Review"
+  },
+  "defaults": {
+    "retrieval_k": 5,
+    "context_max_chars": 4000,
+    "question_max_chars": 1500,
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "model_temperature": 0,
+    "model_context_tokens": 8192,
+    "model_max_output_tokens": 400,
+    "answer_timeout_seconds": 60,
+    "vk_api_version": "5.199",
+    "vk_response_max_chars": 3500
+  },
+  "api": {
+    "base_url": "http://127.0.0.1:8080",
+    "health": "GET /healthz",
+    "answer": {"method": "POST", "path": "/v1/answer", "request": "ApiQuestion", "response": "ApiAnswerResponse"},
+    "generate": {"method": "POST", "path": "/v1/generate", "request": "ApiGenerationRequest", "response": "ApiGenerationResponse"},
+    "error": "ApiError"
+  },
+  "planned_commands": {
+    "index": "python -m magtuai index build",
+    "local_answer": "python -m magtuai ask \"Где посмотреть расписание экзаменов?\"",
+    "vk": "python -m magtuai run-vk",
+    "benchmark": "python -m magtuai benchmark run --suite benchmark/cases.jsonl --output var/benchmark/run-001",
+    "score": "python -m magtuai benchmark score --run var/benchmark/run-001 --reviews benchmark/reviews/run-001.jsonl"
+  }
+}

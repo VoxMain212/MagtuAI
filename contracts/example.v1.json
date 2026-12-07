@@ -1,0 +1,129 @@
+{
+  "sources": [
+    {
+      "source_id": "example_schedule",
+      "title": "Учебный пример расписания",
+      "url": "https://example.org/schedule",
+      "topic": "schedule",
+      "checked_on": "2026-12-04",
+      "published_on": null,
+      "updated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "review_by": "2026-12-31",
+      "state": "active"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "example_schedule_01",
+      "source_id": "example_schedule",
+      "section": "Расписание экзаменов",
+      "locator": "#exam-schedule",
+      "text": "В вымышленном учебном примере расписание экзаменов опубликовано в разделе «Экзамены»."
+    }
+  ],
+  "case": {
+    "case_id": "example_case_01",
+    "question": "Где в учебном примере опубликовано расписание экзаменов?",
+    "topic": "schedule",
+    "split": "dev",
+    "family_id": "example_family_01",
+    "category": "direct",
+    "knowledge_status": "sufficient",
+    "expected_status": "answered",
+    "criteria": [
+      "Указан раздел «Экзамены» и приведена ссылка на учебный источник."
+    ],
+    "expected_source_ids": [
+      "example_schedule"
+    ],
+    "relevant_chunk_ids": [
+      "example_schedule_01"
+    ],
+    "absence_check": null,
+    "is_synthetic": true
+  },
+  "run": {
+    "run_id": "example_run",
+    "contract_version": "1.0.0",
+    "started_at": "2026-12-04T10:00:00+05:00",
+    "code_commit": "0000000000000000000000000000000000000000",
+    "as_of": "2026-12-04",
+    "knowledge_digest": "acb2c04fe8d70ea3b618859493261b95691abcdda8a0648c94810ed980ee8fe4",
+    "benchmark_digest": "9c08066c8e2b73009e8d6b9ff36404c7aea7fb84837d5d8f6beb80fde5a5cc57",
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "model_digest": "synthetic",
+    "python_version": "3.12",
+    "sqlite_version": "synthetic",
+    "ollama_version": "synthetic",
+    "prompt_version": "example",
+    "settings": {
+      "k": 5,
+      "context_max_chars": 4000,
+      "model_context_tokens": 8192,
+      "max_output_tokens": 400,
+      "temperature": 0,
+      "timeout_seconds": 60
+    },
+    "hardware": "Синтетический пример, модель не запускалась",
+    "is_synthetic": true
+  },
+  "observation": {
+    "run_id": "example_run",
+    "case_id": "example_case_01",
+    "answer": {
+      "status": "answered",
+      "text": "В учебном примере расписание экзаменов находится в разделе «Экзамены».",
+      "citations": [
+        {
+          "source_id": "example_schedule",
+          "title": "Учебный пример расписания",
+          "url": "https://example.org/schedule",
+          "evidence": [
+            {
+              "chunk_id": "example_schedule_01",
+              "quote": "В вымышленном учебном примере расписание экзаменов опубликовано в разделе «Экзамены»."
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "knowledge_digest": "acb2c04fe8d70ea3b618859493261b95691abcdda8a0648c94810ed980ee8fe4",
+        "hits": [
+          {
+            "chunk_id": "example_schedule_01",
+            "rank": 1,
+            "score": 2e-06
+          }
+        ],
+        "context_chunk_ids": [
+          "example_schedule_01"
+        ],
+        "error_code": null
+      }
+    },
+    "rendered_text": "В учебном примере расписание экзаменов находится в разделе «Экзамены».\n\nИсточник: Учебный пример расписания — https://example.org/schedule",
+    "elapsed_ms": 0,
+    "context": [
+      {
+        "chunk_id": "example_schedule_01",
+        "source_id": "example_schedule",
+        "section": "Расписание экзаменов",
+        "locator": "#exam-schedule",
+        "text": "В вымышленном учебном примере расписание экзаменов опубликовано в разделе «Экзамены»."
+      }
+    ]
+  },
+  "review": {
+    "run_id": "example_run",
+    "case_id": "example_case_01",
+    "reviewer": "example_reviewer",
+    "correctness": true,
+    "handling_correct": true,
+    "factual_claims": 1,
+    "supported_claims": 1,
+    "has_hallucination": false,
+    "notes": "Синтетическая запись показывает связь оценки с трассой."
+  }
+}
