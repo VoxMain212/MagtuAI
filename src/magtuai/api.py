@@ -2,81 +2,49 @@
 
 import argparse
 import json
-import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from time import perf_counter
 
-from jsonschema import Draft202012Validator, FormatChecker, ValidationError
+from jsonschema import ValidationError
 
-from .ollama import PROMPT_VERSION, BackendError, make_generator
+from .contracts import Contracts
+from .core import RagService
+from .core.fixture import Fixture
+from .grounding import PROMPT_VERSION
+from .ollama import BackendError, OllamaGenerator
 
 MAX_BODY_BYTES = 32 * 1024
 BACKEND_STATUS = {"model_unavailable": 503, "model_timeout": 504, "invalid_output": 502}
 
 
-def create_server(contract_dir, *, mode, port=8080, answer_backend=None):
+def create_server(contract_dir, *, mode, port=8080, answer_backend=None, fixture_retrieval=False):
     """Build the server. An answer backend accepts a question and returns ApiAnswerDetails."""
-    contract_dir = Path(contract_dir)
-    manifest = json.loads((contract_dir / "manifest.v1.json").read_text(encoding="utf-8"))
-    schema = json.loads((contract_dir / "schema.v1.json").read_text(encoding="utf-8"))
-    defaults = manifest["defaults"]
-    definitions = schema["$defs"]
+    if fixture_retrieval and (mode != "ollama" or answer_backend is not None):
+        raise ValueError("fixture_retrieval requires Ollama mode and no external answer backend")
 
-    def inline(node):
-        if isinstance(node, dict):
-            if "$ref" in node:
-                return inline(definitions[node["$ref"].rsplit("/", 1)[-1]])
-            return {key: inline(value) for key, value in node.items()}
-        if isinstance(node, list):
-            return [inline(value) for value in node]
-        return node
-
-    def validator(name):
-        return Draft202012Validator(inline(definitions[name]), format_checker=FormatChecker())
-
-    question_validator = validator("ApiQuestion")
-    generate_validator = validator("ApiGenerationRequest")
-    answer_validator = validator("ApiAnswerDetails")
-    generation_output_validator = validator("GeneratorOutput")
-    model = os.environ.get("OLLAMA_MODEL", defaults["model"])
-    options = {
-        "temperature": defaults["model_temperature"],
-        "num_ctx": defaults["model_context_tokens"],
-        "num_predict": defaults["model_max_output_tokens"],
-        "num_gpu": 0,
-    }
+    contracts = Contracts(Path(contract_dir))
+    defaults = contracts.defaults
+    question_validator = contracts.validator("ApiQuestion")
+    generate_validator = contracts.validator("ApiGenerationRequest")
+    answer_validator = contracts.validator("ApiAnswerDetails")
+    ollama = None
+    answer_source = "configured" if answer_backend is not None else None
+    if mode == "fixture" or fixture_retrieval:
+        fixture = Fixture(contracts.directory / "example.v1.json")
+        answer_source = "fixture"
     if mode == "fixture":
-        fixture = json.loads((contract_dir / "example.v1.json").read_text(encoding="utf-8"))
-        observation = fixture["observation"]
-        fixture_question = fixture["case"]["question"]
-
-        def fixture_answer(question):
-            if question == fixture_question:
-                return {key: observation[key] for key in ("answer", "rendered_text", "context")}
-            message = "В контрольном примере нет сведений по этому вопросу."
-            trace = {"knowledge_digest": fixture["run"]["knowledge_digest"], "hits": [], "context_chunk_ids": [], "error_code": None}
-            return {"answer": {"status": "insufficient", "text": message, "citations": [], "trace": trace}, "rendered_text": message, "context": []}
-
-        def generate(question, context):
-            answer = observation["answer"]
-            evidence = answer["citations"][0]["evidence"]
-            provided = {item["chunk_id"]: item["text"] for item in context}
-            if question == fixture_question and all(item["quote"] in provided.get(item["chunk_id"], "") for item in evidence):
-                return {"status": answer["status"], "text": answer["text"], "evidence": evidence}
-            return {"status": "insufficient", "text": "В контрольном примере недостаточно сведений.", "evidence": []}
-
-        answer_backend = fixture_answer
+        generator = fixture
     elif mode == "ollama":
-        timeout = float(os.environ.get("ANSWER_TIMEOUT_SECONDS", defaults["answer_timeout_seconds"]))
-        if not 0 < timeout <= 600:
-            raise ValueError("ANSWER_TIMEOUT_SECONDS must be between 0 and 600")
-        generate = make_generator(
-            os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
-            model, options, timeout, inline(definitions["GeneratorOutput"]), generation_output_validator,
-        )
+        ollama = generator = OllamaGenerator(contracts)
     else:
         raise ValueError(f"Unknown API mode: {mode}")
+
+    if answer_source == "fixture":
+        service = RagService(
+            fixture, generator, context_max_chars=defaults["context_max_chars"], k=defaults["retrieval_k"],
+        )
+        answer_backend = service.answer_detailed
 
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
@@ -111,11 +79,12 @@ def create_server(contract_dir, *, mode, port=8080, answer_backend=None):
                 self.error(404, "not_found", "Маршрут не найден.")
                 return
             self.send_json(200, {
-                "mode": mode, "contract_version": manifest["contract_version"],
+                "mode": mode, "contract_version": contracts.version,
                 "answer_configured": answer_backend is not None,
-                "model": model if mode == "ollama" else None,
-                "options": options if mode == "ollama" else None,
-                "prompt_version": PROMPT_VERSION if mode == "ollama" else None,
+                "answer_source": answer_source,
+                "model": ollama.model if ollama else None,
+                "options": ollama.options if ollama else None,
+                "prompt_version": PROMPT_VERSION if ollama else None,
             })
 
         def do_POST(self):
@@ -162,7 +131,7 @@ def create_server(contract_dir, *, mode, port=8080, answer_backend=None):
                     ):
                         self.error(400, "invalid_context", "Контекст должен иметь уникальные ID и укладываться в бюджет.")
                         return
-                    result = {"output": generate(question, context)}
+                    result = {"output": generator.generate_from_items(question, context)}
             except BackendError as exc:
                 self.error(BACKEND_STATUS[exc.code], exc.code, str(exc))
                 return
@@ -180,8 +149,15 @@ def main():
     parser.add_argument("--mode", choices=("fixture", "ollama"), default="fixture")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--contracts", type=Path, default=Path("contracts"))
+    parser.add_argument("--fixture-retrieval", action="store_true", help="Run Ollama with the synthetic corpus")
     args = parser.parse_args()
-    with create_server(args.contracts, mode=args.mode, port=args.port) as server:
+    try:
+        server = create_server(
+            args.contracts, mode=args.mode, port=args.port, fixture_retrieval=args.fixture_retrieval,
+        )
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    with server:
         print(f"MagtuAI: http://127.0.0.1:{server.server_port} ({args.mode})", flush=True)
         try:
             server.serve_forever()
