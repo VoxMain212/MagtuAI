@@ -165,6 +165,11 @@ class ApiTests(unittest.TestCase):
                     self.assertEqual(status, 200)
                     self.assertEqual(result["output"]["text"], expected)
 
+                    output["evidence"] = [{"chunk_id": ITEM["chunk_id"], "quote": ITEM["text"]}]
+                    status, result = request(base, "/v1/generate", payload)
+                    self.assertEqual(status, 200)
+                    self.assertEqual(result["output"], {"status": generation_status, "text": expected, "evidence": []})
+
                 linked_item = {**ITEM, "text": "Сведения размещены на https://example.org."}
                 output.update(status="answered", evidence=[{"chunk_id": ITEM["chunk_id"], "quote": linked_item["text"]}])
                 status, result = request(base, "/v1/generate", {"question": QUESTION, "context": [linked_item]})

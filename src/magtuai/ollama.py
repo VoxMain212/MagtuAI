@@ -1,6 +1,7 @@
 """Local structured generation shared by the API and the RAG service."""
 
 import json
+import logging
 import os
 from typing import Sequence
 from urllib.error import URLError
@@ -16,6 +17,8 @@ from .types import (
     ModelUnavailable,
 )
 
+
+logger = logging.getLogger(__name__)
 
 GENERATOR_ERRORS = {
     "model_timeout": ModelTimeout,
@@ -94,16 +97,23 @@ class OllamaGenerator:
         except OSError as exc:
             raise BackendError("model_unavailable", "Локальная модель недоступна.") from exc
 
+        stage = "ollama_envelope"
         try:
             if len(raw) > 256 * 1024:
                 raise ValueError("Response exceeds the size limit")
             reply = json.loads(raw)
             if reply.get("done") is not True or reply.get("done_reason") == "length":
                 raise ValueError("Incomplete generation")
+            stage = "model_json"
             output = json.loads(reply["message"]["content"])
+            stage = "model_schema"
             self.validator.validate(output)
+            stage = "evidence"
             output = render_grounded(output, context)
+            stage = "rendered_schema"
             self.validator.validate(output)
         except (ValueError, KeyError, TypeError, AttributeError, ValidationError) as exc:
+            # ValidationError messages may include the full model output.
+            logger.warning("invalid_output stage=%s", stage)
             raise BackendError("invalid_output", "Модель вернула ответ с ошибкой формата или цитирования.") from exc
         return output
