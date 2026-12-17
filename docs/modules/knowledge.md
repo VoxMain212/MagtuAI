@@ -4,7 +4,7 @@
 
 | Путь | Назначение |
 | --- | --- |
-| `knowledge/contributions/uN/` | Материалы участников до объединения |
+| `knowledge/contributions/u2/` | Материалы У2 до проверки |
 | `knowledge/sources.jsonl`, `knowledge/chunks.jsonl` | Собранный корпус, вход индексатора |
 | `src/magtuai/knowledge/index.py` | Будущий `build_index(kb_dir: Path, index_path: Path, *, as_of: date) -> str` |
 | `src/magtuai/knowledge/retriever.py` | Будущий SQLite-адаптер с `knowledge_digest` и `search` |

@@ -5,7 +5,7 @@
 | Путь | Назначение |
 | --- | --- |
 | `src/magtuai/types.py` | Общие типы JSON-записей, `IndexUnavailable` и протоколы. Уже добавлены |
-| `src/magtuai/core/service.py` | Реализация `RagService(retriever, generator)` с `answer()` и `answer_detailed()` |
+| `src/magtuai/core/service.py` | Реализация протокола `AnswerService` классом `RagService` с `answer()` и `answer_detailed()` |
 | `src/magtuai/core/render.py` | Общий `render_answer(answer: Answer) -> str` |
 | `src/magtuai/grounding.py`, `src/magtuai/ollama.py` и `src/magtuai/api.py` | Готовые системный промпт, проверки генерации, HTTP-адаптер Ollama и тестовый API. `OllamaGenerator` используется в API и в `RagService` |
 | `src/magtuai/__main__.py` | Точка запуска CLI. Доступны `ask --fixture` и `ask --fixture --generator ollama` |
@@ -34,12 +34,12 @@ PYTHONPATH=src python -m unittest discover -s tests/core -v
 После запуска и загрузки модели в Ollama включи реальную генерацию поверх того же учебного поиска:
 
 ```bash
-PYTHONPATH=src python -m magtuai ask   'Где в учебном примере опубликовано расписание экзаменов?' --fixture --generator ollama --json
+PYTHONPATH=src python -m magtuai ask 'Где в учебном примере опубликовано расписание экзаменов?' --fixture --generator ollama --json
 ```
 
 Код выхода 1 означает технический сбой `unavailable`. Корректный отказ остаётся ответом с кодом выхода 0.
 
-Контрольный CLI и `POST /v1/answer` в HTTP-режиме `fixture` используют один `RagService`. Флаг `--fixture` явно включает синтетический корпус. [API](../api.md)
+Контрольный CLI и `POST /v1/answer` в HTTP-режиме `fixture` используют одну реализацию `RagService`. Флаг `--fixture` явно включает синтетический корпус. [API](../api.md)
 
 ## Приёмка
 

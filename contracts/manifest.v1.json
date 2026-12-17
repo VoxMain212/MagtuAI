@@ -46,6 +46,13 @@
     "generate": {"method": "POST", "path": "/v1/generate", "request": "ApiGenerationRequest", "response": "ApiGenerationResponse"},
     "error": "ApiError"
   },
+  "available_commands": {
+    "fixture_answer": "PYTHONPATH=src python -m magtuai ask 'Где в учебном примере опубликовано расписание экзаменов?' --fixture --json",
+    "fixture_api": "PYTHONPATH=src python -m magtuai.api --mode fixture",
+    "ollama_fixture_api": "PYTHONPATH=src python -m magtuai.api --mode ollama --fixture-retrieval",
+    "ollama_chat": "./scripts/chat.sh",
+    "prompt_check": "./scripts/check-prompt.sh"
+  },
   "planned_commands": {
     "index": "python -m magtuai index build",
     "local_answer": "python -m magtuai ask \"Где посмотреть расписание экзаменов?\"",
