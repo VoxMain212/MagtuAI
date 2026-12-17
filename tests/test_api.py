@@ -59,6 +59,26 @@ class ApiTests(unittest.TestCase):
             status, result = request(base, "/v1/answer", {"question": "Другой вопрос"})
             self.assertEqual((status, result["answer"]["status"]), (200, "insufficient"))
 
+    def test_indexed_backend_for_benchmark(self):
+        from magtuai.core.fixture import Fixture
+        from magtuai.ollama import OllamaGenerator
+
+        retriever = Fixture(CONTRACTS / "example.v1.json")
+        path = CONTRACTS / "example.v1.json"
+        with patch("magtuai.knowledge.open_retriever", create=True, return_value=retriever) as factory:
+            server = create_server(CONTRACTS, mode="ollama", index=path, port=0)
+            factory.assert_called_once_with(path)
+        with running(server) as base, patch.object(OllamaGenerator, "generate", side_effect=retriever.generate):
+            health = request(base, "/healthz")[1]
+            self.assertEqual(health["answer_source"], "configured")
+            self.assertEqual(health["knowledge_digest"], retriever.knowledge_digest)
+            status, result = request(base, "/v1/answer", {"question": QUESTION})
+            self.assertEqual(status, 200)
+            self.assertEqual(result["answer"], FIXTURE["observation"]["answer"])
+        for options in ({"mode": "fixture"}, {"mode": "ollama", "fixture_retrieval": True}):
+            with self.assertRaises(ValueError):
+                create_server(CONTRACTS, index=path, port=0, **options)
+
     def test_input_validation(self):
         with running(create_server(CONTRACTS, mode="fixture", port=0)) as base:
             status, result = request(base, "/v1/answer", {"question": " "})

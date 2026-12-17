@@ -53,9 +53,12 @@
     "ollama_chat": "./scripts/chat.sh",
     "prompt_check": "./scripts/check-prompt.sh"
   },
+  "commands_requiring_knowledge_module": {
+    "index": "PYTHONPATH=src python -m magtuai index build",
+    "local_answer": "PYTHONPATH=src python -m magtuai ask 'Где посмотреть расписание экзаменов?'",
+    "indexed_api": "PYTHONPATH=src python -m magtuai.api --mode ollama --rag"
+  },
   "planned_commands": {
-    "index": "python -m magtuai index build",
-    "local_answer": "python -m magtuai ask \"Где посмотреть расписание экзаменов?\"",
     "vk": "python -m magtuai run-vk",
     "benchmark": "python -m magtuai benchmark run --suite benchmark/cases.jsonl --metadata var/benchmark-metadata.json --output var/benchmark/run-001",
     "score": "python -m magtuai benchmark score --run var/benchmark/run-001 --reviews benchmark/reviews/run-001.jsonl"

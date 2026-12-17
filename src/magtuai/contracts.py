@@ -8,6 +8,7 @@ class Contracts:
     def __init__(self, directory: Path) -> None:
         self.directory = directory
         manifest = json.loads((directory / "manifest.v1.json").read_text(encoding="utf-8"))
+        self.paths = manifest["paths"]
         self.version = manifest["contract_version"]
         self.defaults = manifest["defaults"]
         schema = json.loads((directory / "schema.v1.json").read_text(encoding="utf-8"))

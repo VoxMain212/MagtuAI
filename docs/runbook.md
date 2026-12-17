@@ -13,7 +13,20 @@ PYTHONPATH=src python -m magtuai ask 'Где в учебном примере о
 
 Контрольный поиск сопоставляет вопрос с одним примером. Для реальной генерации запустите Ollama, загрузите модель и добавьте к команде `ask` флаг `--generator ollama`. Для произвольных вопросов по заданному фрагменту используйте `./scripts/chat.sh`. Для проверки ответов и отказов выполните `./scripts/check-prompt.sh`. [Режимы HTTP API](api.md)
 
-Ниже приведён план приёмки после интеграции. Команды сборки индекса, VK и benchmark перечислены в `planned_commands` [манифеста](../contracts/manifest.v1.json).
+Ниже приведён план приёмки после интеграции. Команды с индексом находятся в `commands_requiring_knowledge_module`, а VK и benchmark в `planned_commands` [манифеста](../contracts/manifest.v1.json).
+
+## Запуск с индексом У2
+
+Требуются функции `magtuai.knowledge.build_index` и `open_retriever` и проверенные JSONL. Пока в пакете только каркас, команда завершится с пояснением. Из корня проекта выполните по порядку
+
+```bash
+export KB_DIR=knowledge KB_INDEX_PATH=var/index.sqlite3
+./scripts/magtuai.sh index build
+./scripts/magtuai.sh ask 'Где посмотреть расписание экзаменов?' --json
+./scripts/magtuai.sh api --mode ollama --rag
+```
+
+Для повторной сборки на фиксированную дату передайте `index build --as-of YYYY-MM-DD` с датой снимка. По умолчанию используется текущая локальная дата. У всех трёх команд путь `--index` имеет приоритет над окружением. Относительные пути в скрипте отсчитываются от корня проекта. Сравните digest сборки, `answer.trace.knowledge_digest` и `GET /healthz` перед прогоном У4. Перезапустите сервер после замены снимка.
 
 ## Подготовка полного локального запуска
 
