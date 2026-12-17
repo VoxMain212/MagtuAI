@@ -6,15 +6,15 @@
 | --- | --- |
 | `benchmark/contributions/u4/` | Рабочий набор У4 до публикации |
 | `benchmark/cases.jsonl`, `benchmark/reviews/` | Общий набор и ручные оценки |
-| `src/magtuai/evaluation/client.py` | Будущий HTTP-клиент, проверка версии, чтение одного ответа на один сценарий |
-| `src/magtuai/evaluation/runner.py` | Будущий прогон, проверка digest и запись артефактов |
-| `src/magtuai/evaluation/metrics.py` | Будущие расчёты метрик и сводка |
+| `src/magtuai/evaluation/client.py` | HTTP-клиент, проверка версии, чтение одного ответа на один сценарий |
+| `src/magtuai/evaluation/runner.py` | прогон, проверка digest и запись артефактов |
+| `src/magtuai/evaluation/metrics.py` | расчёты метрик и сводка |
 | `src/magtuai/evaluation/__init__.py` | Публичные экспорты `run_suite` и `score_run` |
 | `tests/evaluation/` | Проверка HTTP на заглушке, арифметики и обработки сбоев |
 
 ## Граница модуля
 
-У1 подключит команды CLI к функциям У4. Сигнатуры:
+Автономный вход: `python -m magtuai.evaluation`; подключение к общему CLI остаётся у У1. [Инструкция У4](../u4-benchmark-runbook.md). Сигнатуры:
 
 ```python
 def run_suite(

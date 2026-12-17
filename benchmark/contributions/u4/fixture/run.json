@@ -1,0 +1,25 @@
+{
+  "run_id": "u4_fixture_pilot",
+  "contract_version": "1.0.0",
+  "started_at": "2026-12-04T10:00:00+05:00",
+  "code_commit": "228b55dc1662d6c94d19a051ce2d8936b74b6aad",
+  "as_of": "2026-12-04",
+  "knowledge_digest": "2838fd83a858432ffddd987a8f1096b701cdef40370ae7f46a2ad9ac8e20e2bf",
+  "benchmark_digest": "2cb8adaccbf790c0eb1e2fbbd5aa60c5fd94fae9135bf7a1fd26b52ed9f6a6b6",
+  "model": "fixture",
+  "model_digest": "synthetic",
+  "python_version": "3.12",
+  "sqlite_version": "synthetic",
+  "ollama_version": "synthetic",
+  "prompt_version": "example",
+  "settings": {
+    "k": 5,
+    "context_max_chars": 4000,
+    "model_context_tokens": 8192,
+    "max_output_tokens": 400,
+    "temperature": 0,
+    "timeout_seconds": 60
+  },
+  "hardware": "Шаблон синтетического прогона без LLM, не измерение оборудования.",
+  "is_synthetic": true
+}

@@ -1,0 +1,310 @@
+{
+  "experiment": "fixed_context_generation",
+  "inputs_digest": "7b7008971086e3255ddc0ecfb943c8b5aff6587c61424c9c3112258d604a0021",
+  "models": [
+    {
+      "run_id": "u4_review_qwen3",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "mode": "ollama",
+      "is_synthetic": true,
+      "cases": 8,
+      "failures": 2,
+      "http_success_median_ms": 9950.5,
+      "http_success_p95_ms": 18257,
+      "client_latency_by_execution": {
+        "model_confirmed": {
+          "count": 5,
+          "median_ms": 11668,
+          "p95_ms": 18257
+        },
+        "no_model_empty_context": {
+          "count": 1,
+          "median_ms": 1,
+          "p95_ms": 1
+        },
+        "unknown": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "fixture": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        }
+      },
+      "confirmed_ollama_total_latency": {
+        "count": 5,
+        "median_ms": 11664.072798,
+        "p95_ms": 18247.720675
+      }
+    },
+    {
+      "run_id": "u4_review_qwen2",
+      "model": "qwen2.5:3b",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "mode": "ollama",
+      "is_synthetic": true,
+      "cases": 8,
+      "failures": 1,
+      "http_success_median_ms": 8963,
+      "http_success_p95_ms": 14277,
+      "client_latency_by_execution": {
+        "model_confirmed": {
+          "count": 6,
+          "median_ms": 9073.0,
+          "p95_ms": 14277
+        },
+        "no_model_empty_context": {
+          "count": 1,
+          "median_ms": 0,
+          "p95_ms": 0
+        },
+        "unknown": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "fixture": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        }
+      },
+      "confirmed_ollama_total_latency": {
+        "count": 6,
+        "median_ms": 9068.885795,
+        "p95_ms": 14266.232387
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "demo_01",
+      "outcomes": {
+        "u4_review_qwen3": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ заявление на восстановление пропуска подают в бюро пропусков.",
+            "evidence": [
+              {
+                "chunk_id": "demo_pass",
+                "quote": "В вымышленном примере МГТУ заявление на восстановление пропуска подают в бюро пропусков."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_review_qwen2": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ заявление на восстановление пропуска подают в бюро пропусков.",
+            "evidence": [
+              {
+                "chunk_id": "demo_pass",
+                "quote": "В вымышленном примере МГТУ заявление на восстановление пропуска подают в бюро пропусков."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": false
+    },
+    {
+      "case_id": "demo_02",
+      "outcomes": {
+        "u4_review_qwen3": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ выдача справок начинается в 14:00.",
+            "evidence": [
+              {
+                "chunk_id": "demo_docs",
+                "quote": "В вымышленном примере МГТУ выдача справок начинается в 14:00."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_review_qwen2": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ выдача справок начинается в 14:00.",
+            "evidence": [
+              {
+                "chunk_id": "demo_docs",
+                "quote": "В вымышленном примере МГТУ выдача справок начинается в 14:00."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": false
+    },
+    {
+      "case_id": "demo_03",
+      "outcomes": {
+        "u4_review_qwen3": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ консультации проходят в аудитории 305.\n\nВ вымышленном примере МГТУ консультации проходят по четвергам.",
+            "evidence": [
+              {
+                "chunk_id": "demo_place",
+                "quote": "В вымышленном примере МГТУ консультации проходят в аудитории 305."
+              },
+              {
+                "chunk_id": "demo_day",
+                "quote": "В вымышленном примере МГТУ консультации проходят по четвергам."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_review_qwen2": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ консультации проходят в аудитории 305.\n\nВ вымышленном примере МГТУ консультации проходят по четвергам.",
+            "evidence": [
+              {
+                "chunk_id": "demo_place",
+                "quote": "В вымышленном примере МГТУ консультации проходят в аудитории 305."
+              },
+              {
+                "chunk_id": "demo_day",
+                "quote": "В вымышленном примере МГТУ консультации проходят по четвергам."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": false
+    },
+    {
+      "case_id": "demo_04",
+      "outcomes": {
+        "u4_review_qwen3": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_review_qwen2": {
+          "error_code": "http_error"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_05",
+      "outcomes": {
+        "u4_review_qwen3": {
+          "error_code": "http_error"
+        },
+        "u4_review_qwen2": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_06",
+      "outcomes": {
+        "u4_review_qwen3": {
+          "output": {
+            "status": "conflict",
+            "text": "В материалах МГТУ им. Г. И. Носова есть расхождение. Вот что указано в источниках:\n\n• В вымышленном примере МГТУ читальный зал открывается в 08:00.\n• В вымышленном примере МГТУ читальный зал открывается в 10:00.",
+            "evidence": [
+              {
+                "chunk_id": "demo_hours_a",
+                "quote": "В вымышленном примере МГТУ читальный зал открывается в 08:00."
+              },
+              {
+                "chunk_id": "demo_hours_b",
+                "quote": "В вымышленном примере МГТУ читальный зал открывается в 10:00."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_review_qwen2": {
+          "output": {
+            "status": "conflict",
+            "text": "В материалах МГТУ им. Г. И. Носова есть расхождение. Вот что указано в источниках:\n\n• В вымышленном примере МГТУ читальный зал открывается в 08:00.\n• В вымышленном примере МГТУ читальный зал открывается в 10:00.",
+            "evidence": [
+              {
+                "chunk_id": "demo_hours_a",
+                "quote": "В вымышленном примере МГТУ читальный зал открывается в 08:00."
+              },
+              {
+                "chunk_id": "demo_hours_b",
+                "quote": "В вымышленном примере МГТУ читальный зал открывается в 10:00."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": false
+    },
+    {
+      "case_id": "demo_07",
+      "outcomes": {
+        "u4_review_qwen3": {
+          "error_code": "http_error"
+        },
+        "u4_review_qwen2": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ документы на материальную помощь подают в студенческий отдел.\n\nВ вымышленном примере МГТУ документы на перевод подают в учебный отдел.",
+            "evidence": [
+              {
+                "chunk_id": "demo_p1",
+                "quote": "В вымышленном примере МГТУ документы на материальную помощь подают в студенческий отдел."
+              },
+              {
+                "chunk_id": "demo_p2",
+                "quote": "В вымышленном примере МГТУ документы на перевод подают в учебный отдел."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_08",
+      "outcomes": {
+        "u4_review_qwen3": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "no_model_empty_context"
+        },
+        "u4_review_qwen2": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "no_model_empty_context"
+        }
+      },
+      "different": false
+    }
+  ]
+}
