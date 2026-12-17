@@ -8,7 +8,8 @@
 | `src/magtuai/core/service.py` | Реализация протокола `AnswerService` классом `RagService` с `answer()` и `answer_detailed()` |
 | `src/magtuai/core/render.py` | Общий `render_answer(answer: Answer) -> str` |
 | `src/magtuai/grounding.py`, `src/magtuai/ollama.py` и `src/magtuai/api.py` | Готовые системный промпт, проверки генерации, HTTP-адаптер Ollama и тестовый API. `OllamaGenerator` используется в API и в `RagService` |
-| `src/magtuai/__main__.py` | Точка запуска CLI. Доступны `ask --fixture` и `ask --fixture --generator ollama` |
+| `src/magtuai/application.py` | Общие параметры поиска и генерации, загрузка снимка, вызов фабрик У2 и сборка сервиса для CLI и API |
+| `src/magtuai/__main__.py` | Команды `index build` и `ask` требуют У2. Автономно доступны `ask --fixture` и `ask --fixture --generator ollama` |
 | `src/magtuai/core/fixture.py` | Синтетические поиск и генерация для одного проверенного примера |
 | `tests/core/` | Тесты сервиса и рендера |
 
@@ -46,4 +47,4 @@ PYTHONPATH=src python -m magtuai ask 'Где в учебном примере о
 - Заглушка поиска и заглушка генератора воспроизводят синтетический сценарий с тем же `chunk_id`, цитатой и источником.
 - При пустой выдаче генератор не вызывается. Непереданный фрагмент, ложная цитата и конфликт в одном источнике отклоняются. Отказ и технический сбой дают разные статусы.
 - При сокращении контекста доступны обе последовательности ID. По HTTP результат валидируется как `ApiAnswerResponse`.
-- Сквозная сборка подключает фабрику У2 и передаёт У3 функцию `answer_text(question) -> str`. У4 получает тот же итоговый текст через HTTP. [Контракты](../../contracts/README.md)
+- Сквозная сборка подключает фабрику У2 и передаёт У3 связанный метод `service.answer_text(question) -> str`. У4 получает тот же итоговый текст через HTTP. [Контракты](../../contracts/README.md)

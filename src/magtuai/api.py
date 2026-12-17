@@ -9,42 +9,39 @@ from time import perf_counter
 from jsonschema import ValidationError
 
 from .contracts import Contracts
-from .core import RagService
-from .core.fixture import Fixture
+from .application import index_path, make_generator, make_service
+from .types import IndexUnavailable
 from .grounding import PROMPT_VERSION
-from .ollama import BackendError, OllamaGenerator
+from .ollama import BackendError
 
 MAX_BODY_BYTES = 32 * 1024
 BACKEND_STATUS = {"model_unavailable": 503, "model_timeout": 504, "invalid_output": 502}
 
 
-def create_server(contract_dir, *, mode, port=8080, answer_backend=None, fixture_retrieval=False):
+def create_server(contract_dir, *, mode, port=8080, answer_backend=None, fixture_retrieval=False,
+                  use_index=False, index=None):
     """Build the server. An answer backend accepts a question and returns ApiAnswerDetails."""
     if fixture_retrieval and (mode != "ollama" or answer_backend is not None):
         raise ValueError("fixture_retrieval requires Ollama mode and no external answer backend")
 
+    use_index = use_index or index is not None
+    if use_index and (mode != "ollama" or fixture_retrieval or answer_backend is not None):
+        raise ValueError("Индекс требует --mode ollama и отдельного режима поиска.")
     contracts = Contracts(Path(contract_dir))
     defaults = contracts.defaults
     question_validator = contracts.validator("ApiQuestion")
     generate_validator = contracts.validator("ApiGenerationRequest")
     answer_validator = contracts.validator("ApiAnswerDetails")
-    ollama = None
+    generator = make_generator(contracts, mode)
+    ollama = generator if mode == "ollama" else None
     answer_source = "configured" if answer_backend is not None else None
-    if mode == "fixture" or fixture_retrieval:
-        fixture = Fixture(contracts.directory / "example.v1.json")
-        answer_source = "fixture"
-    if mode == "fixture":
-        generator = fixture
-    elif mode == "ollama":
-        ollama = generator = OllamaGenerator(contracts)
-    else:
-        raise ValueError(f"Unknown API mode: {mode}")
-
-    if answer_source == "fixture":
-        service = RagService(
-            fixture, generator, context_max_chars=defaults["context_max_chars"], k=defaults["retrieval_k"],
-        )
+    knowledge_digest = None
+    if mode == "fixture" or fixture_retrieval or use_index:
+        path = index_path(contracts, index) if use_index else None
+        service = make_service(contracts, generator, index=path)
         answer_backend = service.answer_detailed
+        answer_source = "configured" if use_index else "fixture"
+        knowledge_digest = service.retriever.knowledge_digest
 
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
@@ -82,6 +79,7 @@ def create_server(contract_dir, *, mode, port=8080, answer_backend=None, fixture
                 "mode": mode, "contract_version": contracts.version,
                 "answer_configured": answer_backend is not None,
                 "answer_source": answer_source,
+                "knowledge_digest": knowledge_digest,
                 "model": ollama.model if ollama else None,
                 "options": ollama.options if ollama else None,
                 "prompt_version": PROMPT_VERSION if ollama else None,
@@ -150,12 +148,15 @@ def main():
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--contracts", type=Path, default=Path("contracts"))
     parser.add_argument("--fixture-retrieval", action="store_true", help="Run Ollama with the synthetic corpus")
+    parser.add_argument("--rag", action="store_true", help="Подключить индекс У2 из KB_INDEX_PATH")
+    parser.add_argument("--index", type=Path, help="Подключить указанный индекс У2")
     args = parser.parse_args()
     try:
         server = create_server(
             args.contracts, mode=args.mode, port=args.port, fixture_retrieval=args.fixture_retrieval,
+            use_index=args.rag, index=args.index,
         )
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, IndexUnavailable) as exc:
         parser.error(str(exc))
     with server:
         print(f"MagtuAI: http://127.0.0.1:{server.server_port} ({args.mode})", flush=True)

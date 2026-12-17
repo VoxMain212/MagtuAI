@@ -45,6 +45,10 @@ class RagService:
     def answer(self, question: str) -> Answer:
         return self.answer_detailed(question)["answer"]
 
+    def answer_text(self, question: str) -> str:
+        """Render a single service pass for the VK transport."""
+        return self.answer_detailed(question)["rendered_text"]
+
     def answer_detailed(self, question: str) -> AnswerDetails:
         if len(question) > MAX_QUESTION_CHARS or not question.strip():
             raise ValueError(f"Вопрос должен содержать от 1 до {MAX_QUESTION_CHARS} символов.")

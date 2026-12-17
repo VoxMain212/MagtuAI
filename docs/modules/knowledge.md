@@ -6,6 +6,7 @@
 | --- | --- |
 | `knowledge/contributions/u2/` | Материалы У2 до проверки |
 | `knowledge/sources.jsonl`, `knowledge/chunks.jsonl` | Собранный корпус, вход индексатора |
+| `src/magtuai/knowledge/collector.py` | Планируемый сборщик открытых страниц и документов МГТУ. [Условия сбора](../../knowledge/README.md) |
 | `src/magtuai/knowledge/index.py` | Будущий `build_index(kb_dir: Path, index_path: Path, *, as_of: date) -> str` |
 | `src/magtuai/knowledge/retriever.py` | Будущий SQLite-адаптер с `knowledge_digest` и `search` |
 | `src/magtuai/knowledge/__init__.py` | Публичный экспорт `build_index` и `open_retriever(index_path: Path) -> Retriever` |
