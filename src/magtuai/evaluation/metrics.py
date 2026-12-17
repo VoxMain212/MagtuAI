@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import median
 
 from ._io import contracts, digest, parse, require
+from .trace import validate_answer_trace
 
 
 def _decode(raw, location, validator):
@@ -88,7 +89,7 @@ def _summarize(cases, observations, failures, reviews):
                     counters["unknown_correctness"] += 1
                 elif review["correctness"]:
                     counters["correct"] += 1
-                    counters["successful"] += 1
+                    counters["successful"] += not review["has_hallucination"]
             counters["false_refusals"] += status in refusal_groups
         else:
             group = refusal_groups[expected]
@@ -98,7 +99,7 @@ def _summarize(cases, observations, failures, reviews):
                 if review is not None and review["handling_correct"]:
                     group["correct"] += 1
                     counters["handling_correct"] += 1
-                    counters["successful"] += 1
+                    counters["successful"] += not review["has_hallucination"]
                 if review is None:
                     counters["unknown_handling"] += 1
             if not technical and review is None:
@@ -194,17 +195,17 @@ def score_run(run_dir: Path, reviews_path: Path) -> dict[str, object]:
             or (observations.keys() | failures.keys()) != cases.keys()):
         raise ValueError("run coverage: every case must have exactly one observation or failure")
     for key, row in observations.items():
-        trace = row["answer"]["trace"]
-        if trace["knowledge_digest"] not in (None, run["knowledge_digest"]):
-            raise ValueError(f"observations.jsonl: snapshot digest mismatch for {key}")
-        if trace["context_chunk_ids"] != [chunk["chunk_id"] for chunk in row["context"]]:
-            raise ValueError(f"observations.jsonl: context trace mismatch for {key}")
+        try:
+            validate_answer_trace(row["answer"], row["context"], run["knowledge_digest"])
+        except ValueError as exc:
+            raise ValueError(f"observations.jsonl: {exc} for {key}") from exc
     reviews = read_rows(reviews_path, "Review")
     for key, review in reviews.items():
         if review["supported_claims"] > review["factual_claims"]:
             raise ValueError(f"{reviews_path}: supported claims exceed factual claims for {key}")
-        if review["has_hallucination"] and review["supported_claims"] == review["factual_claims"]:
-            raise ValueError(f"{reviews_path}: hallucination without unsupported claims for {key}")
+        unsupported = review["supported_claims"] < review["factual_claims"]
+        if review["has_hallucination"] != unsupported:
+            raise ValueError(f"{reviews_path}: has_hallucination disagrees with unsupported claims for {key}")
 
     def summarize(subset):
         return _summarize(list(subset), observations, failures, reviews)

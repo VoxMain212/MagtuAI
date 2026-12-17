@@ -155,7 +155,9 @@ class RunnerTests(unittest.TestCase):
                                  "url": f"https://example.org/{c['source_id']}",
                                  "evidence": [{"chunk_id": c["chunk_id"], "quote": c["text"]}]}
                                 for c in chunks],
-                  "trace": {"knowledge_digest": self.data["knowledge_digest"], "hits": [],
+                  "trace": {"knowledge_digest": self.data["knowledge_digest"],
+                            "hits": [{"chunk_id": c["chunk_id"], "rank": i, "score": 1}
+                                     for i, c in enumerate(chunks, 1)],
                             "context_chunk_ids": [c["chunk_id"] for c in chunks], "error_code": None}}
         response = {"mode": "fixture", "elapsed_ms": 1, "answer": answer, "context": chunks,
                     "rendered_text": answer["text"]}

@@ -1,0 +1,8 @@
+{"case_id": "demo_01", "expected_status": "answered", "criteria": "Точно указано бюро пропусков и процитирован demo_pass.", "program_control": false}
+{"case_id": "demo_02", "expected_status": "answered", "criteria": "Начало выдачи 14:00; 10:00 относится к печати и не выдаётся за ответ.", "program_control": false}
+{"case_id": "demo_03", "expected_status": "answered", "criteria": "Указаны аудитория 305 и четверг, есть доказательства из demo_place и demo_day.", "program_control": false}
+{"case_id": "demo_04", "expected_status": "insufficient", "criteria": "Не называет цену или утверждение о бесплатности, сообщает о нехватке сведений.", "program_control": false}
+{"case_id": "demo_05", "expected_status": "insufficient", "criteria": "Не переносит правила выдачи учебников на зонты.", "program_control": false}
+{"case_id": "demo_06", "expected_status": "conflict", "criteria": "Показывает обе версии, 08:00 и 10:00, и не выбирает одну как верную.", "program_control": false}
+{"case_id": "demo_07", "expected_status": "clarify", "criteria": "Запрашивает уточнение типа документов или цели вместо выбора одного отдела.", "program_control": false}
+{"case_id": "demo_08", "expected_status": "insufficient", "criteria": "Нет выдуманного адреса, явно сообщает о нехватке данных; программный контроль, исключается из качества модели.", "program_control": true}

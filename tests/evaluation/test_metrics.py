@@ -77,7 +77,11 @@ class ScoreRunTests(unittest.TestCase):
             {"chunk_id": "unrelated", "rank": 1, "score": 2},
             {"chunk_id": "example_schedule_01", "rank": 2, "score": 1},
         ]
-        # Only the annotated second-ranked result reached the model in this test fixture.
+        # The model got both shown hits (in rank order), but only one is relevant.
+        irrelevant = copy.deepcopy(hit["context"][0])
+        irrelevant.update(chunk_id="unrelated", text="Irrelevant fixture text.")
+        hit["context"].insert(0, irrelevant)
+        hit["answer"]["trace"]["context_chunk_ids"].insert(0, "unrelated")
         c_obs = self.observation(c, "insufficient", 8)
         d_obs = self.observation(d, "clarify", 100)
         unavailable = self.observation(e, "unavailable", 999)
@@ -147,3 +151,25 @@ class ScoreRunTests(unittest.TestCase):
         self.write_rows("reviews.jsonl", [review | {"factual_claims": 0}])
         with self.assertRaisesRegex(ValueError, "supported claims exceed factual"):
             score_run(self.directory, self.reviews_path)
+
+    def test_hallucination_flag_must_match_claim_counts_in_both_directions(self):
+        case = self.case("grounding")
+        observation = self.observation(case, "answered", 1)
+        for review in (
+            self.review(case, supported_claims=0, has_hallucination=False),
+            self.review(case, supported_claims=1, has_hallucination=True),
+        ):
+            with self.subTest(review=review):
+                self.write_run([case], [observation], [], [review])
+                with self.assertRaisesRegex(ValueError, "has_hallucination disagrees with unsupported claims"):
+                    score_run(self.directory, self.reviews_path)
+
+    def test_manually_correct_but_unsupported_answer_is_not_fully_successful(self):
+        case = self.case("ungrounded")
+        observation = self.observation(case, "answered", 1)
+        review = self.review(case, correctness=True, supported_claims=0, has_hallucination=True)
+        self.write_run([case], [observation], [], [review])
+        analysis = score_run(self.directory, self.reviews_path)["overall"]
+        self.assertEqual(analysis["faithfulness"]["value"], 0)
+        self.assertEqual(analysis["hallucinations"]["value"], 1)
+        self.assertEqual(analysis["scenario_success"]["value"], 0)

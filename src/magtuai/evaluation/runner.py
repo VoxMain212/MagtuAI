@@ -4,6 +4,7 @@ from pathlib import Path
 
 from ._io import contracts, digest, dump, jsonl, parse, record, require
 from .client import MagtuAIClient, RequestFailure
+from .trace import SnapshotMismatch, validate_answer_trace
 
 
 def load_metadata(metadata_path, raw, spec):
@@ -88,14 +89,12 @@ def run_suite(suite_path: Path, output_dir: Path, *, base_url: str,
                     require(validate_response, response, "ApiAnswerResponse")
                     if response["mode"] != health["mode"]:
                         raise ValueError("API mode changed during run")
-                    trace = response["answer"]["trace"]
-                    if trace["context_chunk_ids"] != [c["chunk_id"] for c in response["context"]]:
-                        raise ValueError("Returned context does not match answer trace")
+                    validate_answer_trace(response["answer"], response["context"],
+                                          meta["knowledge_digest"])
+                except SnapshotMismatch as exc:
+                    raise RequestFailure("snapshot_mismatch", str(exc), status=200, elapsed_ms=elapsed) from exc
                 except ValueError as exc:
                     raise RequestFailure("invalid_response", str(exc), status=200, elapsed_ms=elapsed) from exc
-                if trace["knowledge_digest"] not in (None, meta["knowledge_digest"]):
-                    raise RequestFailure("snapshot_mismatch", "Knowledge digest does not match Run",
-                                         status=200, elapsed_ms=elapsed)
                 ids = {"run_id": meta["run_id"], "case_id": cid}
                 record(observations, {**ids, **{k: response[k] for k in
                                                ("answer", "rendered_text", "elapsed_ms", "context")}})

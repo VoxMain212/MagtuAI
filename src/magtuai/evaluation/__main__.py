@@ -20,6 +20,8 @@ def main():
         cmd.add_argument("--output", required=True, type=Path)
         cmd.add_argument("--base-url", default="http://127.0.0.1:8080")
         cmd.add_argument("--timeout", type=float, default=190)
+        if name == "generate":
+            cmd.add_argument("--telemetry", type=Path)
     cmd = sub.add_parser("score")
     cmd.add_argument("--run", required=True, type=Path)
     cmd.add_argument("--reviews", required=True, type=Path)
@@ -31,8 +33,9 @@ def main():
     try:
         if args.command in {"run", "generate"}:
             run = run_suite if args.command == "run" else run_generation
+            options = {"telemetry_path": args.telemetry} if args.command == "generate" else {}
             run(args.suite, args.output, base_url=args.base_url,
-                metadata_path=args.metadata, timeout_seconds=args.timeout)
+                metadata_path=args.metadata, timeout_seconds=args.timeout, **options)
             return
         if args.command == "score":
             result = score_run(args.run, args.reviews)
