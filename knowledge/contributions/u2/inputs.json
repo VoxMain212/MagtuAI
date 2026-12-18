@@ -55,7 +55,8 @@
   {
     "source_id": "u2_grants",
     "url": "https://magtu.ru/sveden/grants.html",
-    "topic": "financial_support"
+    "topic": "financial_support",
+    "manual_only": true
   },
   {
     "source_id": "u2_ieias",
@@ -72,6 +73,18 @@
     "source_id": "u2_library",
     "url": "https://www.fil.magtu.ru/sveden/objects/purposelib.html",
     "topic": "services",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_material_aid_order_85",
+    "url": "https://www.magtu.ru/sveden/grants/normativnye-pravovye-akty-reglamentiruyushchie-stipendialnoe-obespechenie/send/126-stipendial-noe-obespechenie/18755-prikaz-10-30-85-ob-okazanii-materialnoj-podderzhki-obuchayushchimsya.html",
+    "topic": "financial_support",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_material_aid_order_86",
+    "url": "https://magtu.ru/sveden/grants/normativnye-pravovye-akty-reglamentiruyushchie-stipendialnoe-obespechenie/send/126-stipendial-noe-obespechenie/18756-prikaz-10-30-86-ob-okazanii-materialnoj-podderzhki-obuchayushchimsya.html",
+    "topic": "financial_support",
     "manual_only": true
   },
   {
@@ -99,6 +112,12 @@
     "source_id": "u2_public_contacts",
     "url": "https://ojs.magtu.ru/abit/contacts.php",
     "topic": "staff",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_scholarship_policy_v3",
+    "url": "https://www.magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/126-stipendial-noe-obespechenie/18603-smk-o-smgtu-2-2-5-26-stipendialnoe-obespechenie-i-drugie-formy-materialnoj-podderzhki-obuchayushchikhsya.html",
+    "topic": "financial_support",
     "manual_only": true
   },
   {
