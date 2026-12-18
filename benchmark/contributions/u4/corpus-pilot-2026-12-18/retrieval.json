@@ -1,0 +1,365 @@
+{
+  "knowledge_digest": "b8d2230d4b89431e61a453e3b63b8adc92c8739976694335dafe503e361af2de",
+  "k": 5,
+  "answered_cases": 22,
+  "recall_at_5": 0.9318181818181818,
+  "mrr_at_5": 0.8863636363636364,
+  "all_annotated_hits": 20,
+  "hit_any": 21,
+  "rank_first": 18,
+  "cases": [
+    {
+      "case_id": "u4_pilot_01",
+      "hits": [
+        "u2_staff_index_lookup",
+        "u2_ieias_automation",
+        "u2_oop_2026_plan_13",
+        "u2_ieias_energy",
+        "u2_oop_2026_plan_14"
+      ],
+      "expected_hits": [
+        "u2_ieias_automation"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_02",
+      "hits": [
+        "u2_accessibility_virtual",
+        "u2_department_biit_reception",
+        "u2_department_biit_head",
+        "u2_staff_index_lookup",
+        "u2_grants_05"
+      ],
+      "expected_hits": []
+    },
+    {
+      "case_id": "u4_pilot_03",
+      "hits": [
+        "u2_staff_iib_kuzmina",
+        "u2_staff_iib_33bd3d82da",
+        "u2_dept_epp_lead",
+        "u2_staff_epp_3de6ec115a",
+        "u2_staff_iib_7bf0765bad"
+      ],
+      "expected_hits": [
+        "u2_staff_iib_kuzmina"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_04",
+      "hits": [
+        "u2_department_biit_reception",
+        "u2_department_biit_head",
+        "u2_paid_education_tax",
+        "u2_staff_eem_90fe066fce",
+        "u2_dept_aem_lead"
+      ],
+      "expected_hits": [
+        "u2_department_biit_head",
+        "u2_department_biit_reception"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_05",
+      "hits": [
+        "u2_university_location",
+        "u2_university_identity",
+        "u2_grants_rates",
+        "u2_staff_eem_0db4b9d4cc",
+        "u2_staff_epp_cbdb8bb317"
+      ],
+      "expected_hits": [
+        "u2_university_location"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_06",
+      "hits": [
+        "u2_buildings_map",
+        "u2_university_location",
+        "u2_accessibility_virtual",
+        "u2_dept_aem_office",
+        "u2_dept_tes_office"
+      ],
+      "expected_hits": [
+        "u2_buildings_map",
+        "u2_university_location"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_07",
+      "hits": [
+        "u2_timetable_search",
+        "u2_eios_classes",
+        "u2_eios_exams",
+        "u2_academic_leave_regulation_return",
+        "u2_oop_2026_plan_10"
+      ],
+      "expected_hits": [
+        "u2_eios_classes",
+        "u2_timetable_search"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_08",
+      "hits": [
+        "u2_paid_education_receipt",
+        "u2_timetable_search",
+        "u2_oop_2026_plan_10",
+        "u2_oop_2026_plan_11",
+        "u2_oop_2026_plan_12"
+      ],
+      "expected_hits": [
+        "u2_timetable_search"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_09",
+      "hits": [
+        "u2_eios_classes",
+        "u2_timetable_search",
+        "u2_eios_exams",
+        "u2_academic_leave_regulation_return",
+        "u2_attestation_regulation_improve"
+      ],
+      "expected_hits": [
+        "u2_eios_classes",
+        "u2_eios_exams"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_10",
+      "hits": [
+        "u2_academic_leave_regulation_application",
+        "u2_academic_leave_regulation_return",
+        "u2_academic_rules_leave",
+        "u2_academic_leave_regulation_duration",
+        "u2_transfer_rules"
+      ],
+      "expected_hits": [
+        "u2_academic_leave_regulation_application"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_11",
+      "hits": [
+        "u2_attestation_regulation_attempts",
+        "u2_attestation_regulation_limits",
+        "u2_scholarship_policy_v3_02",
+        "u2_grants_01",
+        "u2_grants_02"
+      ],
+      "expected_hits": [
+        "u2_attestation_regulation_attempts",
+        "u2_attestation_regulation_limits"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_12",
+      "hits": [
+        "u2_faq_references",
+        "u2_eios_references",
+        "u2_paid_education_tax",
+        "u2_oop_2026_plan_07",
+        "u2_one_stop_assistance"
+      ],
+      "expected_hits": [
+        "u2_eios_references",
+        "u2_faq_references"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_13",
+      "hits": [
+        "u2_eios_references",
+        "u2_faq_references",
+        "u2_paid_education_tax",
+        "u2_eios_portfolio",
+        "u2_one_stop_assistance"
+      ],
+      "expected_hits": [
+        "u2_eios_references",
+        "u2_faq_references"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_14",
+      "hits": [
+        "u2_diploma_term",
+        "u2_diploma_name",
+        "u2_diploma_apply",
+        "u2_paid_education_tax",
+        "u2_academic_leave_regulation_application"
+      ],
+      "expected_hits": [
+        "u2_diploma_apply",
+        "u2_diploma_term"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_15",
+      "hits": [
+        "u2_scholarship_policy_v3_02",
+        "u2_scholarship_policy_v3_01",
+        "u2_academic_leave_regulation_duration",
+        "u2_grants_rates",
+        "u2_scholarship_policy_v3_04"
+      ],
+      "expected_hits": [
+        "u2_scholarship_policy_v3_01"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_16",
+      "hits": [
+        "u2_scholarship_policy_v3_07",
+        "u2_material_aid_order_86_01",
+        "u2_material_aid_order_85_01",
+        "u2_material_aid_order_86_02",
+        "u2_faq_references"
+      ],
+      "expected_hits": [
+        "u2_material_aid_order_85_01",
+        "u2_scholarship_policy_v3_07"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_17",
+      "hits": [
+        "u2_practice_first_step",
+        "u2_magtu_campus_purpose",
+        "u2_attestation_regulation_sign_up",
+        "u2_magtu_campus_exam",
+        "u2_magtu_campus_admission"
+      ],
+      "expected_hits": [
+        "u2_practice_first_step"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_18",
+      "hits": [
+        "u2_jobs_jobs",
+        "u2_career_support",
+        "u2_practice_first_step",
+        "u2_paid_education_receipt",
+        "u2_one_stop_assistance"
+      ],
+      "expected_hits": [
+        "u2_jobs_jobs"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_19",
+      "hits": [
+        "u2_portals_education",
+        "u2_attestation_regulation_sign_up",
+        "u2_faq_references",
+        "u2_oop_2026_plan_14",
+        "u2_oop_2026_plan_15"
+      ],
+      "expected_hits": [
+        "u2_portals_education"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_20",
+      "hits": [
+        "u2_library_digital",
+        "u2_scholarship_policy_v3_07",
+        "u2_programs_plans",
+        "u2_academic_rules_transfer",
+        "u2_academic_leave_regulation_application"
+      ],
+      "expected_hits": [
+        "u2_library_digital"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_21",
+      "hits": [
+        "u2_student_clubs_clubs",
+        "u2_practice_first_step",
+        "u2_jobs_jobs",
+        "u2_department_biit_practice_3",
+        "u2_career_support"
+      ],
+      "expected_hits": [
+        "u2_student_clubs_clubs"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_22",
+      "hits": [
+        "u2_magtu_campus_purpose",
+        "u2_magtu_campus_exam",
+        "u2_magtu_campus_admission",
+        "u2_dormitories_rules",
+        "u2_grants_05"
+      ],
+      "expected_hits": [
+        "u2_magtu_campus_purpose"
+      ]
+    },
+    {
+      "case_id": "u4_pilot_23",
+      "hits": [
+        "u2_timetable_search",
+        "u2_eios_classes",
+        "u2_scholarship_policy_v3_03",
+        "u2_academic_leave_regulation_return",
+        "u2_magtu_campus_admission"
+      ],
+      "expected_hits": []
+    },
+    {
+      "case_id": "u4_pilot_24",
+      "hits": [
+        "u2_scholarship_policy_v3_07",
+        "u2_eios_references",
+        "u2_academic_leave_regulation_return",
+        "u2_academic_leave_regulation_application",
+        "u2_paid_education_tax"
+      ],
+      "expected_hits": []
+    },
+    {
+      "case_id": "u4_pilot_25",
+      "hits": [
+        "u2_oop_2026_plan_04",
+        "u2_oop_2026_plan_05",
+        "u2_attestation_regulation_attempts",
+        "u2_oop_2026_plan_08",
+        "u2_oop_2026_plan_09"
+      ],
+      "expected_hits": []
+    },
+    {
+      "case_id": "u4_pilot_26",
+      "hits": [
+        "u2_scholarship_policy_v3_02",
+        "u2_magtu_campus_exam",
+        "u2_dormitories_rules",
+        "u2_scholarship_policy_v3_04",
+        "u2_magtu_campus_admission"
+      ],
+      "expected_hits": []
+    },
+    {
+      "case_id": "u4_pilot_27",
+      "hits": [
+        "u2_eios_references",
+        "u2_staff_biit_davletkireeva",
+        "u2_attestation_regulation_sign_up",
+        "u2_scholarship_policy_v3_01",
+        "u2_academic_leave_regulation_duration"
+      ],
+      "expected_hits": []
+    },
+    {
+      "case_id": "u4_pilot_28",
+      "hits": [],
+      "expected_hits": []
+    }
+  ]
+}

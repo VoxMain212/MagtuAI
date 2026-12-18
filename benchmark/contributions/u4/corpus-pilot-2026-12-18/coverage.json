@@ -1,0 +1,94 @@
+{
+  "as_of": "2026-12-18",
+  "knowledge_digest": "b8d2230d4b89431e61a453e3b63b8adc92c8739976694335dafe503e361af2de",
+  "overall": {
+    "covered": 22,
+    "gap": 28,
+    "not_checked": 0,
+    "checked": 50,
+    "coverage_checked": 0.44,
+    "coverage_final": 0.44
+  },
+  "by_topic": {
+    "structure": {
+      "covered": 2,
+      "gap": 3,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.4,
+      "coverage_final": 0.4
+    },
+    "staff": {
+      "covered": 4,
+      "gap": 1,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.8,
+      "coverage_final": 0.8
+    },
+    "navigation": {
+      "covered": 2,
+      "gap": 3,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.4,
+      "coverage_final": 0.4
+    },
+    "schedule": {
+      "covered": 3,
+      "gap": 2,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.6,
+      "coverage_final": 0.6
+    },
+    "academic_process": {
+      "covered": 3,
+      "gap": 2,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.6,
+      "coverage_final": 0.6
+    },
+    "documents": {
+      "covered": 2,
+      "gap": 3,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.4,
+      "coverage_final": 0.4
+    },
+    "financial_support": {
+      "covered": 4,
+      "gap": 1,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.8,
+      "coverage_final": 0.8
+    },
+    "career": {
+      "covered": 1,
+      "gap": 4,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.2,
+      "coverage_final": 0.2
+    },
+    "services": {
+      "covered": 1,
+      "gap": 4,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.2,
+      "coverage_final": 0.2
+    },
+    "student_life": {
+      "covered": 0,
+      "gap": 5,
+      "not_checked": 0,
+      "checked": 5,
+      "coverage_checked": 0.0,
+      "coverage_final": 0.0
+    }
+  }
+}

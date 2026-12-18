@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-12-18",
+  "knowledge_digest": "b8d2230d4b89431e61a453e3b63b8adc92c8739976694335dafe503e361af2de",
+  "indexed_chunks": 248,
+  "method": "casefold substring of section + text across all active chunks; human snapshot scope check complements terms",
+  "cases": {
+    "u4_pilot_25": {
+      "АПИб-26-1": [
+        "u2_oop_2026_plan_04"
+      ],
+      "21 декабря": [],
+      "21.12": [],
+      "расписан": [
+        "u2_eios_classes",
+        "u2_eios_exams",
+        "u2_timetable_search"
+      ]
+    },
+    "u4_pilot_26": {
+      "общежит": [
+        "u2_dormitories_rules",
+        "u2_magtu_campus_admission",
+        "u2_magtu_campus_exam",
+        "u2_magtu_campus_purpose"
+      ],
+      "проживан": [
+        "u2_magtu_campus_exam"
+      ],
+      "стоимость": [],
+      "плата": [
+        "u2_scholarship_policy_v3_02",
+        "u2_scholarship_policy_v3_05",
+        "u2_scholarship_policy_v3_06"
+      ]
+    },
+    "u4_pilot_27": {
+      "практик": [
+        "u2_career_support",
+        "u2_department_biit_practice_1",
+        "u2_department_biit_practice_2",
+        "u2_department_biit_practice_3",
+        "u2_department_biit_practice_4",
+        "u2_practice_first_step",
+        "u2_staff_biit_chernova",
+        "u2_staff_biit_chusavitina",
+        "u2_staff_biit_davletkireeva",
+        "u2_staff_biit_dokolin",
+        "u2_staff_biit_efimova",
+        "u2_staff_biit_guseva",
+        "u2_staff_biit_karmanova",
+        "u2_staff_biit_korshunov",
+        "u2_staff_biit_makashova",
+        "u2_staff_biit_makhmutova",
+        "u2_staff_biit_maslennikova",
+        "u2_staff_biit_movchan",
+        "u2_staff_biit_oshurkov",
+        "u2_staff_biit_romanova",
+        "u2_staff_biit_saveleva",
+        "u2_staff_biit_starkov",
+        "u2_staff_biit_titov",
+        "u2_staff_biit_zhunusov",
+        "u2_staff_biit_zhuravleva",
+        "u2_staff_biit_zinovev"
+      ],
+      "летом 2027": [],
+      "подач": [
+        "u2_academic_leave_regulation_application",
+        "u2_diploma_apply",
+        "u2_scholarship_policy_v3_05"
+      ]
+    },
+    "u4_pilot_28": {
+      "морков": [],
+      "пирог": [],
+      "рецепт": []
+    }
+  }
+}
