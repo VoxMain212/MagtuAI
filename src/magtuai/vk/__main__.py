@@ -5,6 +5,7 @@ import json
 import logging
 from pathlib import Path
 
+from ..contracts import default_directory
 from .client import PollSession, VkError
 from .config import VkConfig
 from .runner import MessageRouter, run_vk
@@ -26,7 +27,7 @@ class LocalTransport:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Транспорт VK на учебном примере MagtuAI")
-    parser.add_argument("--fixture", type=Path, default=Path("contracts/example.v1.json"))
+    parser.add_argument("--fixture", type=Path, default=default_directory() / "example.v1.json")
     parser.add_argument("--live-fixture", action="store_true",
                         help="Подключить реальное тестовое сообщество; ответы остаются синтетическими.")
     args = parser.parse_args(argv)
@@ -52,6 +53,10 @@ def main(argv: list[str] | None = None) -> int:
             parser.exit(2, f"Запуск VK: {error}\n")
         return 0
 
+    return offline_demo(expected, answer)
+
+
+def offline_demo(expected, answer) -> int:
     transport = LocalTransport()
     router = MessageRouter(1, answer, transport)
     for i, text in enumerate((expected, "Когда откроется кафе на Марсе?", ""), 1):
