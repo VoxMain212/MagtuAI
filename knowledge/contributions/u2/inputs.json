@@ -22,11 +22,6 @@
     "manual_only": true
   },
   {
-    "source_id": "u2_bell_archive",
-    "url": "https://magtu.ru/student/mpk/raspisanie-zvonkov.html",
-    "topic": "schedule"
-  },
-  {
     "source_id": "u2_buildings",
     "url": "https://magtu.ru/139-sluzhebnaya/13194-skhema-korpusov.html",
     "topic": "navigation",
@@ -65,13 +60,15 @@
   },
   {
     "source_id": "u2_dormitories",
-    "url": "https://magtu.ru/srednee-professionalnoe-obrazovanie/obshchezhitiya-mgtu.html",
-    "topic": "student_life"
+    "url": "https://magtu.ru/abit/172-studencheskij-gorodok.html",
+    "topic": "student_life",
+    "manual_only": true
   },
   {
     "source_id": "u2_eios",
     "url": "https://magtu.ru/sveden/objects/purposeeios.html",
-    "topic": "services"
+    "topic": "services",
+    "manual_only": true
   },
   {
     "source_id": "u2_faq",
@@ -170,7 +167,8 @@
   {
     "source_id": "u2_scholarship_types",
     "url": "https://magtu.ru/sveden/grants/svedeniya-o-vidakh-stipendij/podrobnee-o-vidakh-stipendii.html",
-    "topic": "financial_support"
+    "topic": "financial_support",
+    "manual_only": true
   },
   {
     "source_id": "u2_staff_aem_2025",

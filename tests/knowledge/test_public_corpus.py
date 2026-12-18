@@ -1,6 +1,7 @@
 from contextlib import closing
 from datetime import date
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -9,6 +10,16 @@ from magtuai.knowledge.corpus import load_active
 
 
 class TestPublicCorpus(unittest.TestCase):
+    def test_published_corpus_is_university_only(self):
+        corpus = Path(__file__).resolve().parents[2] / "knowledge"
+        excluded = re.compile(
+            r"\bспо\b|колледж|средне[- ]профессиональ|/mpk/|белорец|"
+            r"\bu2_grants_0[24]\b|\bu2_bell_archive\b", re.IGNORECASE
+        )
+        for name in ("sources.jsonl", "chunks.jsonl", "contributions/u2/inputs.json"):
+            with self.subTest(file=name):
+                self.assertIsNone(excluded.search((corpus / name).read_text(encoding="utf-8")))
+
     def test_december_19_topics_and_search_regressions(self):
         corpus = Path(__file__).resolve().parents[2] / "knowledge"
         as_of = date(2026, 12, 19)
