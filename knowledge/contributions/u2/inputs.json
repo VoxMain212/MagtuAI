@@ -261,5 +261,17 @@
     "url": "https://magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19427-grafik-zaseleniya-2026-2027.html",
     "topic": "student_life",
     "manual_only": true
+  },
+  {
+    "source_id": "u2_distant_home",
+    "url": "https://distant.magtu.ru/",
+    "topic": "services",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_distant_contacts",
+    "url": "https://distant.magtu.ru/?page_id=359",
+    "topic": "services",
+    "manual_only": true
   }
 ]
