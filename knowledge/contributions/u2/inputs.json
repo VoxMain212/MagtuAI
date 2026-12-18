@@ -5,6 +5,16 @@
     "topic": "academic_process"
   },
   {
+    "source_id": "u2_accessibility",
+    "url": "https://magtu.ru/sveden/objects.html",
+    "topic": "navigation"
+  },
+  {
+    "source_id": "u2_bell_archive",
+    "url": "https://magtu.ru/student/mpk/raspisanie-zvonkov.html",
+    "topic": "schedule"
+  },
+  {
     "source_id": "u2_buildings",
     "url": "https://magtu.ru/139-sluzhebnaya/13194-skhema-korpusov.html",
     "topic": "navigation",
@@ -37,15 +47,19 @@
     "topic": "structure"
   },
   {
+    "source_id": "u2_diploma",
+    "url": "https://magtu.ru/student/bakalavriat-spetsialitet-magistratura/diplomy-udostovereniya-svidetelstva.html",
+    "topic": "documents"
+  },
+  {
     "source_id": "u2_dormitories",
     "url": "https://magtu.ru/srednee-professionalnoe-obrazovanie/obshchezhitiya-mgtu.html",
     "topic": "student_life"
   },
   {
     "source_id": "u2_eios",
-    "url": "https://www.econ.magtu.ru/sveden/objects/purposeeios.html",
-    "topic": "schedule",
-    "manual_only": true
+    "url": "https://magtu.ru/sveden/objects/purposeeios.html",
+    "topic": "services"
   },
   {
     "source_id": "u2_faq",
@@ -76,6 +90,16 @@
     "manual_only": true
   },
   {
+    "source_id": "u2_license",
+    "url": "https://magtu.ru/university/litsenziya-i-akkreditatsiya.html",
+    "topic": "documents"
+  },
+  {
+    "source_id": "u2_magtu_campus",
+    "url": "https://magtu.ru/sveden/struct/strukturnye-podrazdeleniya/sluzhby/sotcialnye-sluzhby/studencheskij-gorodok.html",
+    "topic": "student_life"
+  },
+  {
     "source_id": "u2_material_aid_order_85",
     "url": "https://www.magtu.ru/sveden/grants/normativnye-pravovye-akty-reglamentiruyushchie-stipendialnoe-obespechenie/send/126-stipendial-noe-obespechenie/18755-prikaz-10-30-85-ob-okazanii-materialnoj-podderzhki-obuchayushchimsya.html",
     "topic": "financial_support",
@@ -97,6 +121,11 @@
     "url": "https://www.magtu.ru/oop/",
     "topic": "academic_process",
     "manual_only": true
+  },
+  {
+    "source_id": "u2_paid_education",
+    "url": "https://magtu.ru/sveden/paid_edu.html",
+    "topic": "documents"
   },
   {
     "source_id": "u2_portals",
