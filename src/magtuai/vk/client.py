@@ -1,6 +1,7 @@
 """Minimal VK API client; does not log URLs, response payloads or credentials."""
 
 from dataclasses import dataclass, field
+from http.client import HTTPException
 import json
 import os
 import subprocess
@@ -112,8 +113,9 @@ class VkClient:
         try:
             result = self._request(req, timeout)
         except HTTPError as e:
+            e.close()
             raise VkError(stage, e.code, retryable=e.code == 429 or 500 <= e.code <= 599) from None
-        except (URLError, OSError) as exc:
+        except (HTTPException, OSError) as exc:
             code = "network"
             if stage == "long_poll":
                 reason = exc.reason if isinstance(exc, URLError) else exc

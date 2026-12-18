@@ -1,5 +1,6 @@
 """Route personal messages to the callback and safely deliver the replies."""
 
+from collections import OrderedDict
 from dataclasses import dataclass, replace
 from hashlib import sha256
 import logging
@@ -11,6 +12,7 @@ from .client import PollSession, VkClient, VkError, poll_timestamp
 from .config import VkConfig
 
 LOG = logging.getLogger(__name__)
+DONE_LIMIT = 4096
 QUESTION_LIMIT = 1500
 REPLY_LIMIT = 3500
 ASK_TEXT = "Напиши вопрос текстом, пожалуйста. Вложения я пока не читаю."
@@ -99,7 +101,7 @@ class MessageRouter:
         self._group = group_id
         self._answer = answer_text
         self._transport = transport
-        self._done: set[tuple[int, str, int]] = set()
+        self._done: OrderedDict[tuple[int, str, int], None] = OrderedDict()
         self._pending: dict[tuple[int, str, int], Delivery] = {}
 
     def _reply(self, question: str) -> tuple[str, ...]:
@@ -146,7 +148,9 @@ class MessageRouter:
                 break
             delivery.next_part += 1
         self._pending.pop(key)
-        self._done.add(key)
+        self._done[key] = None
+        if len(self._done) > DONE_LIMIT:
+            self._done.popitem(last=False)
 
     def retry_pending(self) -> None:
         for key in tuple(self._pending):

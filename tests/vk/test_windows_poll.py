@@ -37,4 +37,5 @@ class WindowsPollTest(unittest.TestCase):
         with self.assertRaises(HTTPError) as result:
             windows_vk_poll(self.request, 35)
         self.assertEqual(result.exception.code, 403)
+        self.addCleanup(result.exception.close)
         self.assertNotIn("synthetic-key", str(result.exception))

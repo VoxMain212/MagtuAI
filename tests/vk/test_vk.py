@@ -1,10 +1,11 @@
 from collections import deque
+from http.client import IncompleteRead
 import subprocess
 import sys
 from urllib.error import URLError
 from urllib.parse import parse_qs, urlsplit
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from magtuai.vk import VkConfig, run_vk
 from magtuai.vk.client import PollSession, VkClient, VkError
@@ -90,6 +91,22 @@ class RouterTests(unittest.TestCase):
         self.assertNotEqual(calls[0][2], calls[1][2])
         self.answer.assert_called_once()
 
+    @patch("magtuai.vk.runner.DONE_LIMIT", 2)
+    def test_fifo_eviction_keeps_recent_duplicates_and_pending_delivery(self):
+        self.transport.send.side_effect = [VkError("messages.send", "network", retryable=True)] + [None] * 5
+        with self.assertLogs("magtuai.vk", "WARNING"):
+            self.router.event(msg())
+        for ident in (14, 15, 16, 15, 16):
+            self.router.event(msg(conversation_message_id=ident))
+        self.assertEqual(len(self.router._done), 2)
+        self.assertEqual(self.answer.call_count, 4)
+        self.router.retry_pending()
+        self.assertEqual(self.transport.send.call_args_list[0], self.transport.send.call_args_list[-1])
+        self.assertEqual(self.answer.call_count, 4)
+        self.router.event(msg(conversation_message_id=14))
+        self.assertEqual(self.answer.call_count, 5)
+        self.assertEqual(len(self.router._done), 2)
+
     def test_perm_failure_is_not_retried(self):
         self.transport.send.side_effect = VkError("messages.send", 901)
         with self.assertLogs("magtuai.vk", "WARNING"):
@@ -110,6 +127,31 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(payloads[0]["random_id"], ["91"])
         self.assertEqual(wire.call_args.args[0].get_method(), "POST")
         self.assertEqual(sleep.call_count, 2)
+
+    def test_truncated_send_reuses_payload_and_answer(self):
+        wire = Mock(side_effect=[IncompleteRead(b"partial"), {"response": 1}])
+        answer = Mock(return_value="OK")
+        router = MessageRouter(CONFIG.group_id, answer, VkClient(CONFIG, request=wire, sleep=Mock()))
+        router.event(msg())
+        answer.assert_called_once()
+        self.assertEqual(wire.call_count, 2)
+        self.assertEqual(wire.call_args_list[0].args[0].data, wire.call_args_list[1].args[0].data)
+
+    def test_truncated_poll_recovers_after_retry_limit(self):
+        wire = Mock(side_effect=[
+            {"response": {"server": "https://lp.vk.com/test", "key": "private", "ts": 2}},
+            *[IncompleteRead(b"private") for _ in range(3)],
+            {"ts": "3", "updates": [msg()]}, {"response": 1}, KeyboardInterrupt(),
+        ])
+        answer, retry_sleep, recovery_sleep = Mock(return_value="OK"), Mock(), Mock()
+        client = VkClient(CONFIG, request=wire, sleep=retry_sleep)
+        with self.assertRaises(KeyboardInterrupt), self.assertLogs("magtuai.vk", "WARNING") as logs:
+            _run(CONFIG, answer, client, sleep=recovery_sleep)
+        self.assertNotIn("private", str(logs.output))
+        self.assertEqual(retry_sleep.call_count, 2)
+        recovery_sleep.assert_called_once_with(1.0)
+        self.assertEqual(len({c.args[0].full_url for c in wire.call_args_list[1:5]}), 1)
+        answer.assert_called_once()
 
     def test_network_failure_hides_exception_details(self):
         wire = Mock(side_effect=URLError("private fake token"))
@@ -157,7 +199,6 @@ class TransportTests(unittest.TestCase):
         transport.send.assert_called_once()
 
     def test_public_loop_accepts_interrupt(self):
-        from unittest.mock import patch
         with patch("magtuai.vk.runner.VkClient") as client:
             client.return_value.session.side_effect = KeyboardInterrupt
             self.assertIsNone(run_vk(CONFIG, lambda _: "unused"))
