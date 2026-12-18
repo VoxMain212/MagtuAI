@@ -50,6 +50,20 @@ class TestPublicCorpus(unittest.TestCase):
                             [h["context"]["chunk"]["chunk_id"] for h in found[:len(wanted)]],
                             wanted,
                         )
+                for question, wanted, amount in (
+                    ("Сколько платят за все пятёрки в бакалавриате МГТУ?",
+                     "u2_profcom_scholarship_calc_excellent", "5 836,97"),
+                    ("Сколько составляет стипендия за одну четвёрку и остальные пятёрки?",
+                     "u2_profcom_scholarship_calc_mixed", "4 806,91"),
+                ):
+                    with self.subTest(question=question):
+                        found = {h["context"]["chunk"]["chunk_id"]: h["context"]
+                                 for h in retriever.search(question, k=5)}
+                        self.assertIn(wanted, found)
+                        self.assertIn(amount, found[wanted]["chunk"]["text"])
+                        self.assertIn("а не утверждённая сумма", found[wanted]["chunk"]["text"])
+                        self.assertEqual(found[wanted]["source"]["url"],
+                                         "https://profcom.magtu.ru/stipend_calculator/")
                 self.assertIn("u2_distant_contacts_office", [
                     h["context"]["chunk"]["chunk_id"]
                     for h in retriever.search("Куда обращаться по дистанционному обучению?", k=5)

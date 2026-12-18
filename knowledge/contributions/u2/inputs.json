@@ -271,5 +271,11 @@
     "url": "https://distant.magtu.ru/?page_id=359",
     "topic": "services",
     "manual_only": true
+  },
+  {
+    "source_id": "u2_profcom_scholarship_calc",
+    "url": "https://profcom.magtu.ru/stipend_calculator/",
+    "topic": "financial_support",
+    "manual_only": true
   }
 ]
