@@ -57,8 +57,20 @@ def main() -> None:
                                index=None if args.fixture else path)
         if args.action == "run-vk":
             if args.offline:
-                return offline_demo(Fixture(contracts.directory / "example.v1.json").question,
-                                    service.answer_text)
+                sample = Fixture(contracts.directory / "example.v1.json")
+                sample_status = None
+
+                def offline_answer(question: str) -> str:
+                    nonlocal sample_status
+                    result = service.answer_detailed(question)
+                    if question == sample.question:
+                        sample_status = result["answer"]["status"]
+                    return result["rendered_text"]
+
+                offline_demo(sample.question, offline_answer)
+                if sample_status != "answered":
+                    vk.exit(1, "Контрольный вопрос не получил ответ по источнику.\n")
+                return
             config = VkConfig.from_env()
             if args.fixture:
                 def demo_answer(question: str) -> str:
