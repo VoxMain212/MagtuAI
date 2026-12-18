@@ -6,10 +6,9 @@ import json
 from pathlib import Path
 from typing import cast
 
-from ..contracts import Contracts
+from ..contracts import Contracts, default_directory
 from ..types import Chunk, Source
 
-CONTRACT_DIR = Path(__file__).resolve().parents[3] / "contracts"
 
 
 def canonical_json(value: object) -> str:
@@ -73,7 +72,7 @@ def load_active(kb_dir: Path, *, as_of: date) -> tuple[list[Source], list[Chunk]
     """Validate every input record before selecting the reproducible active slice."""
     if type(as_of) is not date:
         raise ValueError("as_of must be a date")
-    contract = Contracts(CONTRACT_DIR)
+    contract = Contracts(default_directory())
     sources = cast(list[Source], _read_records(kb_dir / "sources.jsonl", contract, "Source", "source_id"))
     chunks = cast(list[Chunk], _read_records(kb_dir / "chunks.jsonl", contract, "Chunk", "chunk_id"))
     all_ids = {row["source_id"] for row in sources}
