@@ -22,6 +22,21 @@
     "topic": "structure"
   },
   {
+    "source_id": "u2_dept_aem",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-avtomatizirovannogo-elektroprivoda-i-mekhatroniki.html",
+    "topic": "structure"
+  },
+  {
+    "source_id": "u2_dept_epp",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektrosnabzheniya-promyshlennykh-predpriyatij.html",
+    "topic": "structure"
+  },
+  {
+    "source_id": "u2_dept_tes",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-teplotekhnicheskikh-i-energeticheskikh-sistem.html",
+    "topic": "structure"
+  },
+  {
     "source_id": "u2_dormitories",
     "url": "https://magtu.ru/srednee-professionalnoe-obrazovanie/obshchezhitiya-mgtu.html",
     "topic": "student_life"
@@ -41,6 +56,11 @@
     "source_id": "u2_grants",
     "url": "https://magtu.ru/sveden/grants.html",
     "topic": "financial_support"
+  },
+  {
+    "source_id": "u2_ieias",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem.html",
+    "topic": "structure"
   },
   {
     "source_id": "u2_jobs",
@@ -87,8 +107,23 @@
     "topic": "financial_support"
   },
   {
+    "source_id": "u2_staff_asu",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-avtomatizirovannykh-sistem-upravleniya/sostav-kafedry.html",
+    "topic": "staff"
+  },
+  {
     "source_id": "u2_staff_biit",
     "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-biznes-informatiki-i-informatsionnykh-tekhnologij/%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2-%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D1%8B.html",
+    "topic": "staff"
+  },
+  {
+    "source_id": "u2_staff_eem",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektroniki-i-mikroelektroniki/sostav-kafedry.html",
+    "topic": "staff"
+  },
+  {
+    "source_id": "u2_staff_epp",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektrosnabzheniya-promyshlennykh-predpriyatij/sostav-kafedry.html",
     "topic": "staff"
   },
   {
@@ -99,6 +134,11 @@
   {
     "source_id": "u2_staff_index",
     "url": "https://magtu.ru/sveden/employees.html",
+    "topic": "staff"
+  },
+  {
+    "source_id": "u2_staff_tes",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-teplotekhnicheskikh-i-energeticheskikh-sistem/sostav-kafedry.html",
     "topic": "staff"
   },
   {
@@ -125,6 +165,11 @@
   {
     "source_id": "u2_university",
     "url": "https://magtu.ru/sveden/common.html",
+    "topic": "structure"
+  },
+  {
+    "source_id": "u2_university_structure",
+    "url": "https://magtu.ru/sveden/struct.html",
     "topic": "structure"
   }
 ]
