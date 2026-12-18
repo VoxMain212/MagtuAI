@@ -35,7 +35,7 @@
     "model_temperature": 0,
     "model_context_tokens": 8192,
     "model_max_output_tokens": 400,
-    "answer_timeout_seconds": 60,
+    "answer_timeout_seconds": 180,
     "vk_api_version": "5.199",
     "vk_response_max_chars": 3500
   },

@@ -78,9 +78,56 @@ def refusal() -> GeneratorOutput:
     return {"status": "insufficient", "text": REFUSAL, "evidence": []}
 
 
+def missing_details(question: str) -> str | None:
+    """Ask for missing parameters only on short, unqualified requests."""
+    words = re.findall(r"\w+", question.casefold())
+    terms = set(words) - {"подскажите", "пожалуйста", "мне", "в", "мгту", "можно", "нужно"}
+    if (terms & {"куда", "где", "кому"} and "заявление" in terms
+            and terms <= {"куда", "где", "кому", "заявление", "подать", "отнести",
+                          "отправить", "подавать", "сдать", "направить"}):
+        return "Уточните, пожалуйста, на что вы хотите подать заявление в МГТУ?"
+    if (terms & {"занятия", "пары", "пара", "лекции", "лекция"}
+            and ({"во", "сколько"} <= terms or "когда" in terms)
+            and terms <= {"занятия", "пары", "пара", "лекции", "лекция", "первая", "первые",
+                          "у", "меня", "нас", "мои", "моя", "наши", "наша", "начинаются",
+                          "начинается", "начнутся", "начнется", "начнётся", "будет", "будут",
+                          "во", "сколько", "когда"}):
+        return "Уточните, пожалуйста, номер группы и день, на который нужно расписание занятий."
+    return None
+
+
 def generation_item(context: ContextChunk) -> GenerationItem:
     chunk = context["chunk"]
     return {"chunk_id": chunk["chunk_id"], "text": chunk["text"]}
+
+
+def _source_excerpt(quote: str, source: str) -> str:
+    """Recover a literal source span, never a paraphrase."""
+    if quote in source:
+        return quote
+    flattened = source.replace("\n", " ")
+    start = flattened.find(quote)
+    if start < 0 and re.match(r"[А-ЯЁ][а-яё]", quote):
+        # A sentence taken from after a colon may be capitalized by the model.
+        start = flattened.find(": " + quote[0].lower() + quote[1:])
+        if start >= 0:
+            start += 2
+    if start >= 0:
+        return source[start:start + len(quote)]
+    # For long records copied in full, recover the whole original even if
+    # the model spaced an abbreviation or dropped one adjacent preposition.
+    # No partial match, changed number, negation or new word is accepted.
+    if 100 <= len(source) <= 950:
+        def compact(text: str) -> str:
+            return re.sub(r"(?<=[а-яё]\.) +(?=\d)", "", text)
+
+        original, candidate = compact(flattened), compact(quote)
+        if original == candidate:
+            return source
+        for pair in re.finditer(r"\b[вск] ([вск] )(?=[а-яё])", original):
+            if candidate == original[:pair.start(1)] + original[pair.end(1):]:
+                return source
+    raise ValueError("Quote is absent from the provided context")
 
 
 def render_grounded(output: GeneratorOutput, context: Sequence[GenerationItem]) -> GeneratorOutput:
@@ -96,12 +143,21 @@ def render_grounded(output: GeneratorOutput, context: Sequence[GenerationItem]) 
 
     by_id = {item["chunk_id"]: item["text"] for item in context}
     excerpts = []
+    verified = []
     for item in evidence:
         quote = item["quote"]
-        if not quote.strip() or quote not in by_id.get(item["chunk_id"], ""):
+        source = by_id.get(item["chunk_id"], "")
+        if status == "answered":
+            quote = _source_excerpt(quote, source)
+        if not quote.strip() or quote not in source:
             raise ValueError("Quote is absent from the provided context")
-        if contains_override(quote) or LINK_OR_MARKUP.search(unicodedata.normalize("NFKC", quote)):
+        # A copied table row can end with a separate URL cell. Only remove
+        # it after checking the entire original quote against its own source.
+        if status == "answered" and quote in source.splitlines():
+            quote = re.sub(r"[ \t]+\|[ \t]+https://[^\s|<>]+$", "", quote)
+        if not quote.strip() or contains_override(quote) or LINK_OR_MARKUP.search(unicodedata.normalize("NFKC", quote)):
             raise ValueError("Quote contains instructions, a link or markup")
+        verified.append({"chunk_id": item["chunk_id"], "quote": quote})
         excerpts.append(quote.strip())
 
     # Ollama may emit evidence before choosing a non-factual status. Validate
@@ -114,4 +170,4 @@ def render_grounded(output: GeneratorOutput, context: Sequence[GenerationItem]) 
         text = CONFLICT + "\n\n" + "\n".join(f"• {quote}" for quote in excerpts)
     else:
         text = "\n\n".join(excerpts)
-    return {"status": status, "text": text, "evidence": evidence}
+    return {"status": status, "text": text, "evidence": verified}
