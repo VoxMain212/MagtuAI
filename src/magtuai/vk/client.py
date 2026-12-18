@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass, field
 import json
+import os
+import subprocess
 import time
 from typing import Any, Callable
 from urllib.error import HTTPError, URLError
@@ -35,10 +37,43 @@ class NoRedirects(HTTPRedirectHandler):
 
 
 def request_json(request: Request, timeout: float) -> Any:
+    if (os.name == "nt" and request.get_method() == "GET"
+        and urlsplit(request.full_url).hostname == "lp.vk.com"):
+        return windows_vk_poll(request, timeout)
     with build_opener(NoRedirects()).open(request, timeout=timeout) as response:
         body = response.read(MAX_JSON_BYTES + 1)
     if len(body) > MAX_JSON_BYTES:
         raise ValueError("JSON response too large")
+    return json.loads(body)
+
+
+def windows_vk_poll(request: Request, timeout: float) -> Any:
+    """Use Windows' native TLS for the VK endpoint, with verification enabled."""
+    url = request.full_url
+    parts = urlsplit(url)
+    if (parts.scheme != "https" or parts.netloc.lower() != "lp.vk.com"
+        or any(c in url for c in ('"', '\\', '\r', '\n'))):
+        raise ValueError("invalid VK polling URL")
+    curl = os.path.join(os.environ["SystemRoot"], "System32", "curl.exe")
+    # The ephemeral Long Poll key stays off the command line and out of logs.
+    try:
+        result = subprocess.run(
+            [curl, "-q", "--config", "-", "--proto", "=https", "--silent",
+             "--connect-timeout", "10", "--max-time", str(timeout),
+             "--max-filesize", str(MAX_JSON_BYTES), "--write-out", "\n%{http_code}"],
+            input=f'url = "{url}"\n'.encode("ascii"), stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL, timeout=timeout + 2,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+    except subprocess.TimeoutExpired:
+        raise TimeoutError("native VK poll timed out") from None
+    if result.returncode:
+        raise OSError(result.returncode, "native VK poll failed")
+    body, _, status = result.stdout.rpartition(b"\n")
+    if not status.isdigit() or len(body) > MAX_JSON_BYTES:
+        raise ValueError("invalid native VK response")
+    if int(status) != 200:
+        raise HTTPError(None, int(status), "native VK poll HTTP error", None, None)
     return json.loads(body)
 
 
@@ -78,8 +113,19 @@ class VkClient:
             result = self._request(req, timeout)
         except HTTPError as e:
             raise VkError(stage, e.code, retryable=e.code == 429 or 500 <= e.code <= 599) from None
-        except (URLError, OSError):
-            raise VkError(stage, "network", retryable=True) from None
+        except (URLError, OSError) as exc:
+            code = "network"
+            if stage == "long_poll":
+                reason = exc.reason if isinstance(exc, URLError) else exc
+                kind = type(reason).__name__ if isinstance(reason, OSError) else "URLError"
+                number = getattr(reason, "winerror", None)
+                if type(number) is not int:
+                    number = getattr(reason, "errno", None)
+                host = urlsplit(req.full_url).hostname
+                code = f"network/{kind}/{host}"
+                if type(number) is int:
+                    code += f"/{number}"
+            raise VkError(stage, code, retryable=True) from None
         except (ValueError, RecursionError):
             raise VkError(stage, "invalid_json", retryable=True) from None
         if not isinstance(result, dict):
