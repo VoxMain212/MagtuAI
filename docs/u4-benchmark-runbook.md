@@ -1,24 +1,22 @@
 # У4: как воспроизвести benchmark
 
-После установки можно заменить `python -m magtuai.evaluation` на `magtuai benchmark` во всех командах прогона и подсчёта. Подмодули telemetry и performance запускаются отдельно. Нужен Python 3.12 и установленный `jsonschema>=4.22,<5` (см. [README](../README.md)). Данные, отчёты и неопубликованный holdout держим в `var/` либо вне репозитория.
+Установите проект в активированный venv: `python -m pip install -e .`. Ниже используется общий CLI `magtuai`. Если исполняемый файл не в PATH, равнозначный запуск — `python -m magtuai benchmark`. Подмодули telemetry и performance запускаются отдельно. Нужен Python 3.12 и установленный `jsonschema>=4.22,<5` (см. [README](../README.md)). Данные, отчёты и неопубликованный holdout держим в `var/` либо вне репозитория.
 
 ## 1. Контроль без Ollama (PowerShell)
 
 Из корня проекта, в двух терминалах с активированным venv:
 
 ```powershell
-$env:PYTHONPATH = "src"
-python -m magtuai.api --mode fixture
+magtuai api --mode fixture
 ```
 
 ```powershell
-$env:PYTHONPATH = "src"
 $f = "benchmark/contributions/u4/fixture"
-python -m magtuai.evaluation run --suite "$f/cases.jsonl" --metadata "$f/run.json" --output var/benchmark/fixture-001
-python -m magtuai.evaluation score --run var/benchmark/fixture-001 --reviews "$f/reviews.jsonl"
+magtuai benchmark run --suite "$f/cases.jsonl" --metadata "$f/run.json" --output var/benchmark/fixture-001
+magtuai benchmark score --run var/benchmark/fixture-001 --reviews "$f/reviews.jsonl"
 ```
 
-В Bash замените присваивание на `export PYTHONPATH=src` и `f=benchmark/contributions/u4/fixture`. Каждый прогон пишется в новый каталог. Результат включает снимок входного JSONL, Run, health, наблюдения, ошибки и отдельные клиентские времена. Это проверка формата и арифметики, а не оценка университета или модели. В `score` передаётся файл финальных ручных Review, по одной оценке на случай. Пустой файл допустим для расчёта поиска и статусов; неполные ручные оценки не дают итогового балла качества. Технический сбой не считается отказом.
+В Bash используйте `f=benchmark/contributions/u4/fixture`. Каждый прогон пишется в новый каталог. Результат включает снимок входного JSONL, Run, health, наблюдения, ошибки и отдельные клиентские времена. Это проверка формата и арифметики, а не оценка университета или модели. В `score` передаётся файл финальных ручных Review, по одной оценке на случай. Пустой файл допустим для расчёта поиска и статусов; неполные ручные оценки не дают итогового балла качества. Технический сбой не считается отказом.
 
 ## 2. Сравнение генерации на одинаковых входах
 
@@ -27,10 +25,9 @@ python -m magtuai.evaluation score --run var/benchmark/fixture-001 --reviews "$f
 Базовая модель: `qwen3:4b-instruct-2507-q4_K_M`; кандидат другой семьи: [`gemma3:4b`](https://ollama.com/library/gemma3:4b). Загрузите модели заранее и сверьте теги через `ollama list`. Для учебных машин с меньшим объёмом RAM запасной кандидат: [`qwen2.5:3b`](https://ollama.com/library/qwen2.5:3b). Это кандидаты на запуск, а не готовые результаты.
 
 ```powershell
-$env:PYTHONPATH = "src"
 $env:ANSWER_TIMEOUT_SECONDS = "180"
 $env:OLLAMA_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
-python -m magtuai.api --mode ollama
+magtuai api --mode ollama
 # Перед вторым прогоном остановите API, освободите предыдущую модель,
 # установите $env:OLLAMA_MODEL = "gemma3:4b" и запустите ту же команду.
 ```
@@ -38,18 +35,18 @@ python -m magtuai.api --mode ollama
 В другом терминале проверьте `Invoke-RestMethod http://127.0.0.1:8080/healthz`. Для каждой модели создайте отдельный JSON по схеме Run: уникальный run_id, фактический commit, время и дата, хеш снимка/источника контекста, фактические тег и digest модели (полный digest в локальном `GET http://127.0.0.1:11434/api/tags`), Python/Ollama/SQLite, версия промпта и параметры из health/манифеста, таймаут серверного процесса и описание ПК. Для учебного контекста ставьте `is_synthetic: true`, даже при реальной генерации. Benchmark digest вычисляется по входным байтам. Таймаут HTTP-клиента должен быть чуть длиннее таймаута генерации.
 
 ```powershell
-python -m magtuai.evaluation generate --suite var/fixed-inputs.jsonl --metadata var/qwen-run.json --output var/benchmark/gen-qwen
-python -m magtuai.evaluation generate --suite var/fixed-inputs.jsonl --metadata var/gemma-run.json --output var/benchmark/gen-gemma
-python -m magtuai.evaluation compare-generation var/benchmark/gen-qwen var/benchmark/gen-gemma
+magtuai benchmark generate --suite var/fixed-inputs.jsonl --metadata var/qwen-run.json --output var/benchmark/gen-qwen
+magtuai benchmark generate --suite var/fixed-inputs.jsonl --metadata var/gemma-run.json --output var/benchmark/gen-gemma
+magtuai benchmark compare-generation var/benchmark/gen-qwen var/benchmark/gen-gemma
 ```
 
 Проходы делают **в разные периоды работы API**, при соответствующем теге. Сводка даёт задержки успешных HTTP-запросов, число сбоев, точные ответы и расхождения по case_id. Это не автоматический судья качества и не метрика поиска. Fixture и программный отказ на пустом входе учитываются отдельно. API v1 не сообщает, был ли вызов модели. Без [отдельной телеметрии](#5-подтверждение-фактического-вызова-ollama) прочие ответы помечаются `unknown`. Не делать вывод о «галлюцинации» лишь по различию текстов. Проверяющий отдельно оценивает содержательные критерии, доказательства и причины расхождения.
 
 ## 3. Сквозной прогон после интеграции
 
-Общий запуск API с индексом уже добавлен У1. После получения проверенного снимка У2 и сборки его индекса запустите `python -m magtuai.api --mode ollama --index var/index.sqlite3` (в Bash можно использовать `./scripts/magtuai.sh api --mode ollama --rag`). Рабочий режим: `mode=ollama`, `answer_configured=true`, `answer_source=configured`. Для встроенного поиска сравните `knowledge_digest` из `/healthz` с digest снимка; у внешней функции он может быть `null`, тогда дополнительно проверьте трассу и метаданные. Digest модели подтверждает оператор по локальному `/api/tags`. Повторите `run` с проверенным набором и Run и отдельно посчитайте holdout. Изменившийся известный digest в трассе пишется как сбой. Для иных API нужен адаптер по интерфейсу `health()/answer()/generate()`, перевод контракта и отдельный контрольный прогон; неподтверждённые трассы оставляем неизвестными, а не подставляем.
+Общий запуск API с индексом уже добавлен У1. После получения проверенного снимка У2 и сборки его индекса запустите `magtuai api --mode ollama --index var/index.sqlite3` (в Bash можно использовать `./scripts/magtuai.sh api --mode ollama --rag`). Рабочий режим: `mode=ollama`, `answer_configured=true`, `answer_source=configured`. Для встроенного поиска сравните `knowledge_digest` из `/healthz` с digest снимка; у внешней функции он может быть `null`, тогда дополнительно проверьте трассу и метаданные. Digest модели подтверждает оператор по локальному `/api/tags`. Повторите `run` с проверенным набором и Run и отдельно посчитайте holdout. Изменившийся известный digest в трассе пишется как сбой. Для иных API нужен адаптер по интерфейсу `health()/answer()/generate()`, перевод контракта и отдельный контрольный прогон; неподтверждённые трассы оставляем неизвестными, а не подставляем.
 
-Покрытие потребностей считайте отдельно: `python -m magtuai.evaluation coverage --checklist var/coverage-checked.csv`. До ручной проверки всех 50 пунктов итоговой доли нет; проверенная часть выводится отдельно.
+Покрытие потребностей считайте отдельно: `magtuai benchmark coverage --checklist var/coverage-checked.csv`. До ручной проверки всех 50 пунктов итоговой доли нет; проверенная часть выводится отдельно.
 
 Рубрика оценки: для ответа проверьте каждый обязательный критерий по первоисточнику; разбейте фактический текст на утверждения и отметьте, какие подтверждает **переданный** контекст. Наличие факта на сайте не подтверждает его, если он не был передан. Для отказа/уточнения/конфликта проверьте действие, а не только статус. Для конфликтов нужны подтверждения обеих сторон. Храните оценки У3 отдельно, после разбора сохраняйте один итоговый Review. В заметке укажите причину: пробел корпуса, ранжирование, отсечение контекста, ошибочный ответ, ложный отказ или сбой.
 
@@ -67,18 +64,19 @@ python -m magtuai.evaluation compare-generation var/benchmark/gen-qwen var/bench
 В PowerShell, оставив Ollama на 11434, запустите в одном терминале новый файл журнала на каждый эксперимент:
 
 ```powershell
-$env:PYTHONPATH = "src"
 python -m magtuai.evaluation.telemetry --port 11435 --ollama-port 11434 --log var/probe-qwen3.jsonl
 ```
 
-В терминале API: `$env:OLLAMA_BASE_URL = "http://127.0.0.1:11435"`, выбранный `OLLAMA_MODEL` и прежняя команда `python -m magtuai.api --mode ollama`. Перед запуском второго тега остановите API и частный прокси, выгрузите первый тег (`ollama stop <тег>`), создайте новый журнал и отдельный Run с новым ID. Порядок и байты вводов одинаковы. Повторяющиеся идентичные запросы внутри прогона с телеметрией не допускаются: они мешают однозначной привязке событий.
+В терминале API: `$env:OLLAMA_BASE_URL = "http://127.0.0.1:11435"`, выбранный `OLLAMA_MODEL` и прежняя команда `magtuai api --mode ollama`. Перед запуском второго тега остановите API и частный прокси, выгрузите первый тег (`ollama stop <тег>`), создайте новый журнал и отдельный Run с новым ID. Порядок и байты вводов одинаковы. Повторяющиеся идентичные запросы внутри прогона с телеметрией не допускаются: они мешают однозначной привязке событий.
 
 ```powershell
-python -m magtuai.evaluation generate --suite benchmark/contributions/u4/generation-demo/inputs.jsonl --metadata var/qwen3-run.json --output var/benchmark/review-qwen3 --telemetry var/probe-qwen3.jsonl
+magtuai benchmark generate --suite benchmark/contributions/u4/generation-demo/inputs.jsonl --metadata var/qwen3-run.json --output var/benchmark/review-qwen3 --telemetry var/probe-qwen3.jsonl
 # Повторите с метаданными второго тега, новым журналом и новым output.
-python -m magtuai.evaluation compare-generation var/benchmark/review-qwen3 var/benchmark/review-qwen2
+magtuai benchmark compare-generation var/benchmark/review-qwen3 var/benchmark/review-qwen2
 ```
 
 Успешные HTTP-ответы делятся на `model_confirmed` (совпали запрос и тег, Ollama завершила генерацию с ненулевым числом токенов), `no_model_empty_context` (известный программный отказ при пустом вводе), `unknown` (нет достаточного подтверждения) или `fixture`. Сводка даёт число, медиану и p95 **отдельно** для каждой группы и отдельно серверное время самой Ollama при наличии её счётчиков. Журнал не содержит вопроса, контекста и ответа, только хеш ввода и числовые/служебные поля. Подтверждённое обращение к Ollama с некорректным итогом MagtuAI учитывается как сбой, а не как успешный замер; оно остаётся в диагностике. Инструмент не изменяет HTTP-контракт У1. Для портируемого серверного поля происхождения потребуется отдельное согласование с У1.
 
 Связанные материалы: [отчёт У4](u4-benchmark-report.md), [протокол измерения RAM](u4-ram-measurements.md), [три случая HTTP 502 для У1](u4-http-502-handoff.md), [вклад и наблюдаемые интервалы работы](u4-contribution-log.md).
+
+Для повторного сравнения с прежним промптом используйте точные [входы и рубрику](../benchmark/contributions/u4/generation-demo/), храните каждый промпт в отдельной серии и запускайте `compare-generation` **внутри** одной версии. Качество между версиями сравнивайте по одинаковой рубрике; настройки и код могут отличаться. [Результаты v3](../benchmark/contributions/u4/generation-demo/v3/).
