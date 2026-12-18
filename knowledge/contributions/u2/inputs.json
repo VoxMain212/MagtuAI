@@ -93,6 +93,12 @@
     "topic": "documents"
   },
   {
+    "source_id": "u2_oop_2026",
+    "url": "https://www.magtu.ru/oop/",
+    "topic": "academic_process",
+    "manual_only": true
+  },
+  {
     "source_id": "u2_portals",
     "url": "https://magtu.ru/sveden/informatizatsiya/it-resheniya/informatsionnye-resursy-i-portaly.html",
     "topic": "services"
@@ -124,6 +130,12 @@
     "source_id": "u2_scholarship_types",
     "url": "https://magtu.ru/sveden/grants/svedeniya-o-vidakh-stipendij/podrobnee-o-vidakh-stipendii.html",
     "topic": "financial_support"
+  },
+  {
+    "source_id": "u2_staff_aem_2025",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-avtomatizirovannogo-elektroprivoda-i-mekhatroniki/sostav-kafedry.html",
+    "topic": "staff",
+    "manual_only": true
   },
   {
     "source_id": "u2_staff_asu",
