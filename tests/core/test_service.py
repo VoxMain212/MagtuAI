@@ -33,6 +33,35 @@ class RagServiceTests(unittest.TestCase):
         self.assertEqual(result["context"], [])
         generator.generate.assert_not_called()
 
+    def test_short_ambiguous_requests_keep_hits_but_send_no_context(self):
+        retriever = Mock(knowledge_digest=self.fixture.knowledge_digest)
+        retriever.search.return_value = self.fixture.hits
+        generator = Mock()
+        service = RagService(retriever, generator)
+        for question, needed in [
+            ("Когда у нас первая пара?", ("группы", "день")),
+            ("Кому отнести заявление?", ("на что",)),
+        ]:
+            answer = service.answer(question)
+            self.assertEqual(answer["status"], "clarify")
+            for term in needed:
+                self.assertIn(term, answer["text"])
+            self.assertTrue(answer["trace"]["hits"])
+            self.assertFalse(answer["trace"]["context_chunk_ids"])
+            self.assertFalse(answer["citations"])
+        generator.generate.assert_not_called()
+
+    def test_specific_questions_are_not_intercepted(self):
+        retriever = Mock(knowledge_digest=self.fixture.knowledge_digest)
+        retriever.search.return_value = self.fixture.hits
+        generator = Mock(wraps=self.fixture)
+        service = RagService(retriever, generator)
+        for question in ("Куда подать заявление на перевод?", "Когда пары у группы А-15 завтра?",
+                         "Во сколько начинаются занятия в другом университете?"):
+            service.answer(question)
+            generator.generate.assert_called_once()
+            generator.reset_mock()
+
     def test_context_limit_keeps_full_search_trace(self):
         first = self.fixture.hits[0]
         chunk = first["context"]["chunk"]

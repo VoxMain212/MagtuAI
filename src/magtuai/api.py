@@ -8,7 +8,7 @@ from time import perf_counter
 
 from jsonschema import ValidationError
 
-from .contracts import Contracts
+from .contracts import Contracts, default_directory
 from .application import index_path, make_generator, make_service
 from .types import IndexUnavailable
 from .grounding import PROMPT_VERSION
@@ -142,15 +142,16 @@ def create_server(contract_dir, *, mode, port=8080, answer_backend=None, fixture
     return HTTPServer(("127.0.0.1", port), Handler)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_arguments(parser):
     parser.add_argument("--mode", choices=("fixture", "ollama"), default="fixture")
     parser.add_argument("--port", type=int, default=8080)
-    parser.add_argument("--contracts", type=Path, default=Path("contracts"))
+    parser.add_argument("--contracts", type=Path, default=default_directory())
     parser.add_argument("--fixture-retrieval", action="store_true", help="Run Ollama with the synthetic corpus")
     parser.add_argument("--rag", action="store_true", help="Подключить индекс У2 из KB_INDEX_PATH")
     parser.add_argument("--index", type=Path, help="Подключить указанный индекс У2")
-    args = parser.parse_args()
+
+
+def execute(parser, args):
     try:
         server = create_server(
             args.contracts, mode=args.mode, port=args.port, fixture_retrieval=args.fixture_retrieval,
@@ -164,6 +165,12 @@ def main():
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_arguments(parser)
+    execute(parser, parser.parse_args())
 
 
 if __name__ == "__main__":

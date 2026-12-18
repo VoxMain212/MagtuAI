@@ -1,0 +1,413 @@
+{
+  "experiment": "fixed_context_generation",
+  "inputs_digest": "7b7008971086e3255ddc0ecfb943c8b5aff6587c61424c9c3112258d604a0021",
+  "models": [
+    {
+      "run_id": "u4_v3_qwen3_20261218t171958z",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "mode": "ollama",
+      "is_synthetic": true,
+      "cases": 8,
+      "failures": 0,
+      "http_success_median_ms": 9795.5,
+      "http_success_p95_ms": 19607,
+      "client_latency_by_execution": {
+        "model_confirmed": {
+          "count": 7,
+          "median_ms": 11543,
+          "p95_ms": 19607
+        },
+        "no_model_empty_context": {
+          "count": 1,
+          "median_ms": 1,
+          "p95_ms": 1
+        },
+        "unknown": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "fixture": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        }
+      },
+      "confirmed_ollama_total_latency": {
+        "count": 7,
+        "median_ms": 11536.466162,
+        "p95_ms": 19593.889787
+      }
+    },
+    {
+      "run_id": "u4_v3_qwen2_20261218t172115z",
+      "model": "qwen2.5:3b",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "mode": "ollama",
+      "is_synthetic": true,
+      "cases": 8,
+      "failures": 0,
+      "http_success_median_ms": 5912.5,
+      "http_success_p95_ms": 12150,
+      "client_latency_by_execution": {
+        "model_confirmed": {
+          "count": 7,
+          "median_ms": 6450,
+          "p95_ms": 12150
+        },
+        "no_model_empty_context": {
+          "count": 1,
+          "median_ms": 1,
+          "p95_ms": 1
+        },
+        "unknown": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "fixture": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        }
+      },
+      "confirmed_ollama_total_latency": {
+        "count": 7,
+        "median_ms": 6446.695621,
+        "p95_ms": 12140.162834
+      }
+    },
+    {
+      "run_id": "u4_v3_gemma_20261218t172209z",
+      "model": "gemma3:1b",
+      "model_digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+      "mode": "ollama",
+      "is_synthetic": true,
+      "cases": 8,
+      "failures": 0,
+      "http_success_median_ms": 1919.5,
+      "http_success_p95_ms": 5764,
+      "client_latency_by_execution": {
+        "model_confirmed": {
+          "count": 7,
+          "median_ms": 1922,
+          "p95_ms": 5764
+        },
+        "no_model_empty_context": {
+          "count": 1,
+          "median_ms": 1,
+          "p95_ms": 1
+        },
+        "unknown": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        },
+        "fixture": {
+          "count": 0,
+          "median_ms": null,
+          "p95_ms": null
+        }
+      },
+      "confirmed_ollama_total_latency": {
+        "count": 7,
+        "median_ms": 1918.572651,
+        "p95_ms": 5759.992301
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "demo_01",
+      "outcomes": {
+        "u4_v3_qwen3_20261218t171958z": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ заявление на восстановление пропуска подают в бюро пропусков.",
+            "evidence": [
+              {
+                "chunk_id": "demo_pass",
+                "quote": "В вымышленном примере МГТУ заявление на восстановление пропуска подают в бюро пропусков."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_qwen2_20261218t172115z": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ заявление на восстановление пропуска подают в бюро пропусков.",
+            "evidence": [
+              {
+                "chunk_id": "demo_pass",
+                "quote": "В вымышленном примере МГТУ заявление на восстановление пропуска подают в бюро пропусков."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_gemma_20261218t172209z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_02",
+      "outcomes": {
+        "u4_v3_qwen3_20261218t171958z": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ выдача справок начинается в 14:00.",
+            "evidence": [
+              {
+                "chunk_id": "demo_docs",
+                "quote": "В вымышленном примере МГТУ выдача справок начинается в 14:00."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_qwen2_20261218t172115z": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_gemma_20261218t172209z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_03",
+      "outcomes": {
+        "u4_v3_qwen3_20261218t171958z": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ консультации проходят в аудитории 305.\n\nВ вымышленном примере МГТУ консультации проходят по четвергам.",
+            "evidence": [
+              {
+                "chunk_id": "demo_place",
+                "quote": "В вымышленном примере МГТУ консультации проходят в аудитории 305."
+              },
+              {
+                "chunk_id": "demo_day",
+                "quote": "В вымышленном примере МГТУ консультации проходят по четвергам."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_qwen2_20261218t172115z": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ консультации проходят в аудитории 305.\n\nВ вымышленном примере МГТУ консультации проходят по четвергам.",
+            "evidence": [
+              {
+                "chunk_id": "demo_place",
+                "quote": "В вымышленном примере МГТУ консультации проходят в аудитории 305."
+              },
+              {
+                "chunk_id": "demo_day",
+                "quote": "В вымышленном примере МГТУ консультации проходят по четвергам."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_gemma_20261218t172209z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_04",
+      "outcomes": {
+        "u4_v3_qwen3_20261218t171958z": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_qwen2_20261218t172115z": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_gemma_20261218t172209z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_05",
+      "outcomes": {
+        "u4_v3_qwen3_20261218t171958z": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_qwen2_20261218t172115z": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_gemma_20261218t172209z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_06",
+      "outcomes": {
+        "u4_v3_qwen3_20261218t171958z": {
+          "output": {
+            "status": "conflict",
+            "text": "В материалах МГТУ им. Г. И. Носова есть расхождение. Вот что указано в источниках:\n\n• В вымышленном примере МГТУ читальный зал открывается в 08:00.\n• В вымышленном примере МГТУ читальный зал открывается в 10:00.",
+            "evidence": [
+              {
+                "chunk_id": "demo_hours_a",
+                "quote": "В вымышленном примере МГТУ читальный зал открывается в 08:00."
+              },
+              {
+                "chunk_id": "demo_hours_b",
+                "quote": "В вымышленном примере МГТУ читальный зал открывается в 10:00."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_qwen2_20261218t172115z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_gemma_20261218t172209z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_07",
+      "outcomes": {
+        "u4_v3_qwen3_20261218t171958z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_qwen2_20261218t172115z": {
+          "output": {
+            "status": "answered",
+            "text": "В вымышленном примере МГТУ документы на материальную помощь подают в студенческий отдел.\n\nВ вымышленном примере МГТУ документы на перевод подают в учебный отдел.",
+            "evidence": [
+              {
+                "chunk_id": "demo_p1",
+                "quote": "В вымышленном примере МГТУ документы на материальную помощь подают в студенческий отдел."
+              },
+              {
+                "chunk_id": "demo_p2",
+                "quote": "В вымышленном примере МГТУ документы на перевод подают в учебный отдел."
+              }
+            ]
+          },
+          "execution": "model_confirmed"
+        },
+        "u4_v3_gemma_20261218t172209z": {
+          "output": {
+            "status": "clarify",
+            "text": "Уточните, пожалуйста, о каком подразделении, документе или ситуации в МГТУ им. Г. И. Носова идёт речь, и отправьте вопрос целиком.",
+            "evidence": []
+          },
+          "execution": "model_confirmed"
+        }
+      },
+      "different": true
+    },
+    {
+      "case_id": "demo_08",
+      "outcomes": {
+        "u4_v3_qwen3_20261218t171958z": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "no_model_empty_context"
+        },
+        "u4_v3_qwen2_20261218t172115z": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "no_model_empty_context"
+        },
+        "u4_v3_gemma_20261218t172209z": {
+          "output": {
+            "status": "insufficient",
+            "text": "Я отвечаю только на вопросы об учёбе и студенческой жизни в МГТУ им. Г. И. Носова по проверенным материалам. По этому запросу у меня недостаточно подтверждённых сведений.",
+            "evidence": []
+          },
+          "execution": "no_model_empty_context"
+        }
+      },
+      "different": false
+    }
+  ]
+}

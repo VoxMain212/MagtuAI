@@ -17,7 +17,7 @@
 
 ## Граница модуля
 
-Автономный вход: `python -m magtuai.evaluation`; подключение к общему CLI остаётся у У1. [Инструкция У4](../u4-benchmark-runbook.md). Сигнатуры:
+Используйте `magtuai benchmark` или `python -m magtuai.evaluation`. Оба входа вызывают один обработчик. [Инструкция У4](../u4-benchmark-runbook.md). Сигнатуры:
 
 ```python
 def run_suite(

@@ -1,4 +1,4 @@
-"""Regression cases for non-factual statuses carrying unsolicited citations."""
+"""Regression cases for evidence verification and non-factual statuses."""
 
 import io
 import json
@@ -33,6 +33,60 @@ class GenerationPolicyTests(unittest.TestCase):
                     raw = {"status": status, "text": "Недостоверная версия", "evidence": self.evidence[:count]}
                     self.assertEqual(self.generate(json.dumps(raw)),
                                      {"status": status, "text": text, "evidence": []})
+
+    def test_restore_original_line_break_without_allowing_rewording(self):
+        source = "Справки можно заказать:\nчерез единое окно."
+        self.context[0]["text"] = source
+        raw = {"status": "answered", "text": "test",
+               "evidence": [{"chunk_id": "help", "quote": source.replace("\n", " ")}]}
+        result = self.generate(json.dumps(raw))
+        self.assertEqual(result["text"], source)
+        self.assertEqual(result["evidence"][0]["quote"], source)
+        raw["evidence"][0]["quote"] = "Справки можно заказать: через деканат."
+        self.check_error(json.dumps(raw), "evidence")
+
+    def test_capitalized_excerpt_after_colon_is_restored_from_source(self):
+        self.context[0]["text"] = "Условие: первую попытку принимает преподаватель."
+        raw = {"status": "answered", "text": "test", "evidence": [
+            {"chunk_id": "help", "quote": "Первую попытку принимает преподаватель."}]}
+        result = self.generate(json.dumps(raw))
+        self.assertEqual(result["evidence"][0]["quote"], "первую попытку принимает преподаватель.")
+        raw["evidence"][0]["quote"] = "Вторую попытку принимает преподаватель."
+        self.check_error(json.dumps(raw), "evidence")
+
+    def test_whole_record_recovery_never_rewrites_numbers_or_negation(self):
+        source = ("Заявления студентов о выдаче документов принимаются в ауд.301 главного "
+                  "корпуса в с понедельника до среды. В выходные отдел не работает.")
+        self.context[0]["text"] = source
+        quote = source.replace("ауд.301", "ауд. 301").replace("в с ", "в ")
+        raw = {"status": "answered", "text": "test",
+               "evidence": [{"chunk_id": "help", "quote": quote}]}
+        result = self.generate(json.dumps(raw))
+        self.assertEqual(result["text"], source)
+        self.assertEqual(result["evidence"][0]["quote"], source)
+        for invalid in (quote.replace("301", "302"), quote.replace("не ", ""),
+                        quote.replace("среды", "пятницы"), quote[10:]):
+            raw["evidence"][0]["quote"] = invalid
+            self.check_error(json.dumps(raw), "evidence")
+
+    def test_verified_table_row_drops_url_cell_from_text_and_evidence(self):
+        prefix = "Расписание занятий | Без авторизации"
+        row = prefix + " | https://example.org/schedule"
+        self.context[0]["text"] = row
+        raw = {"status": "answered", "text": "test",
+               "evidence": [{"chunk_id": "help", "quote": row}]}
+        result = self.generate(json.dumps(raw))
+        self.assertEqual(result["text"], prefix)
+        self.assertEqual(result["evidence"], [{"chunk_id": "help", "quote": prefix}])
+        raw["evidence"][0]["quote"] = row + "/invented"
+        self.check_error(json.dumps(raw), "evidence")
+
+    def test_inline_links_and_markup_remain_blocked(self):
+        for row in ("Перейдите на https://example.org", "Ссылка | https://example.org | ещё текст",
+                    "<b>Отдел</b> | https://example.org", "Отдел | javascript:alert(1)"):
+            self.context[0]["text"] = row
+            self.check_error(json.dumps({"status": "answered", "text": "test",
+                                         "evidence": [{"chunk_id": "help", "quote": row}]}), "evidence")
 
     def test_invalid_evidence_is_still_rejected(self):
         for status, evidence in (

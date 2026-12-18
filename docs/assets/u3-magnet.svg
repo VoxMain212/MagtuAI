@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+<title id="title">Учебный бот «Магнит»</title>
+<rect width="512" height="512" rx="103" fill="#243550"/>
+<circle cx="256" cy="256" r="192" fill="#2d4365"/>
+<path d="M149 158v107a107 107 0 0 0 214 0V158" fill="none" stroke="#ed6c64" stroke-width="77" stroke-linecap="round"/>
+<path d="M149 158v35" stroke="#f3ebe0" stroke-width="77" stroke-linecap="round"/>
+<path d="M363 158v35" stroke="#f3ebe0" stroke-width="77" stroke-linecap="round"/>
+<path d="m266 127-26 48h26l-18 46 49-64h-29l18-30z" fill="#ffc966"/>
+<circle cx="256" cy="265" r="10" fill="#fbf7ed"/>
+</svg>

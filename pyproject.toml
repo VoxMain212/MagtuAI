@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "magtuai"
+version = "0.1.0"
+description = "Локальный прототип RAG-ассистента студентов МГТУ им. Г. И. Носова"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["jsonschema>=4.22,<5"]
+
+[project.scripts]
+magtuai = "magtuai.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/magtuai"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"contracts/manifest.v1.json" = "magtuai/_data/manifest.v1.json"
+"contracts/schema.v1.json" = "magtuai/_data/schema.v1.json"
+"contracts/example.v1.json" = "magtuai/_data/example.v1.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/magtuai", "contracts/*.json", "README.md", "pyproject.toml"]

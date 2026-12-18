@@ -3,13 +3,12 @@
 from hashlib import sha256
 import json
 import math
-from pathlib import Path
 
-from ..contracts import Contracts
+from ..contracts import Contracts, default_directory
 
 
 def contracts():
-    return Contracts(Path(__file__).resolve().parents[3] / "contracts")
+    return Contracts(default_directory())
 
 
 def digest(raw):

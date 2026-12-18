@@ -4,6 +4,13 @@ import json
 from pathlib import Path
 
 
+def default_directory() -> Path:
+    """Use packaged contracts in a wheel or the source tree in development."""
+    package = Path(__file__).resolve().parent
+    bundled = package / "_data"
+    return bundled if bundled.is_dir() else package.parents[1] / "contracts"
+
+
 class Contracts:
     def __init__(self, directory: Path) -> None:
         self.directory = directory

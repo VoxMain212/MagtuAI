@@ -35,7 +35,7 @@
     "model_temperature": 0,
     "model_context_tokens": 8192,
     "model_max_output_tokens": 400,
-    "answer_timeout_seconds": 60,
+    "answer_timeout_seconds": 180,
     "vk_api_version": "5.199",
     "vk_response_max_chars": 3500
   },
@@ -51,16 +51,16 @@
     "fixture_api": "PYTHONPATH=src python -m magtuai.api --mode fixture",
     "ollama_fixture_api": "PYTHONPATH=src python -m magtuai.api --mode ollama --fixture-retrieval",
     "ollama_chat": "./scripts/chat.sh",
-    "prompt_check": "./scripts/check-prompt.sh"
+    "prompt_check": "./scripts/check-prompt.sh",
+    "vk_demo": "magtuai run-vk --offline --fixture",
+    "vk_ollama_demo": "magtuai run-vk --offline --fixture --generator ollama",
+    "benchmark": "magtuai benchmark run --suite benchmark/contributions/u4/fixture/cases.jsonl --metadata benchmark/contributions/u4/fixture/run.json --output var/benchmark/fixture-001",
+    "score": "magtuai benchmark score --run var/benchmark/fixture-001 --reviews benchmark/contributions/u4/fixture/reviews.jsonl"
   },
   "commands_requiring_knowledge_module": {
     "index": "PYTHONPATH=src python -m magtuai index build",
     "local_answer": "PYTHONPATH=src python -m magtuai ask 'Где посмотреть расписание экзаменов?'",
+    "vk": "magtuai run-vk --live",
     "indexed_api": "PYTHONPATH=src python -m magtuai.api --mode ollama --rag"
-  },
-  "planned_commands": {
-    "vk": "python -m magtuai run-vk",
-    "benchmark": "python -m magtuai benchmark run --suite benchmark/cases.jsonl --metadata var/benchmark-metadata.json --output var/benchmark/run-001",
-    "score": "python -m magtuai benchmark score --run var/benchmark/run-001 --reviews benchmark/reviews/run-001.jsonl"
   }
 }
