@@ -15,6 +15,7 @@ from magtuai.api import create_server
 from magtuai.contracts import default_directory
 from magtuai.core.fixture import Fixture
 from magtuai.core.service import RagService
+from magtuai.types import ModelUnavailable
 
 SUITE = Path(__file__).resolve().parents[1] / "benchmark/contributions/u4/fixture"
 
@@ -36,6 +37,22 @@ class CliTests(unittest.TestCase):
             self.assertIn("https://example.org/schedule", result)
             self.assertEqual(result.count("Ответ "), 3)
             live.assert_not_called()
+
+    def test_offline_vk_exits_nonzero_when_model_cannot_answer(self):
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch("magtuai.ollama.OllamaGenerator.generate",
+                  side_effect=ModelUnavailable("synthetic outage")) as generate,
+            redirect_stdout(io.StringIO()) as out,
+            redirect_stderr(io.StringIO()) as err,
+            patch("sys.argv", ["magtuai", "run-vk", "--offline", "--fixture", "--generator", "ollama"]),
+            self.assertRaises(SystemExit) as exc,
+        ):
+            main()
+        self.assertEqual(exc.exception.code, 1)
+        self.assertEqual(generate.call_count, 1)
+        self.assertEqual(out.getvalue().count("Ответ "), 3)
+        self.assertIn("Контрольный вопрос не получил ответ", err.getvalue())
 
     def test_live_fixture_is_labelled_and_index_uses_service_callback(self):
         env = {"VK_GROUP_ID": "42", "VK_GROUP_TOKEN": "synthetic-only"}
