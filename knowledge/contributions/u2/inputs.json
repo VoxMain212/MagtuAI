@@ -17,6 +17,11 @@
     "manual_only": true
   },
   {
+    "source_id": "u2_department_biit",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-biznes-informatiki-i-informatsionnykh-tekhnologij.html",
+    "topic": "structure"
+  },
+  {
     "source_id": "u2_dormitories",
     "url": "https://magtu.ru/srednee-professionalnoe-obrazovanie/obshchezhitiya-mgtu.html",
     "topic": "student_life"
