@@ -243,5 +243,23 @@
     "source_id": "u2_university_structure",
     "url": "https://magtu.ru/sveden/struct.html",
     "topic": "structure"
+  },
+  {
+    "source_id": "u2_dormitory_fees_2026",
+    "url": "https://magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19771-prikaz-10-30-552-ot-13-08-2026-g-ob-oplate-za-prozhivanie-v-obshchezhitiyakh-universiteta.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_dormitory_move_in",
+    "url": "https://www.mtg.magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19429-pamyatka-po-zaseleniyu-v-obshchezhitiya.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_dormitory_schedule_2026",
+    "url": "https://magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19427-grafik-zaseleniya-2026-2027.html",
+    "topic": "student_life",
+    "manual_only": true
   }
 ]
