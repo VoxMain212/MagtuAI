@@ -67,5 +67,26 @@ class CliTests(unittest.TestCase):
             self.assertEqual(rows[0]["context"], expected["observation"]["context"])
             score = json.loads(self.cli("benchmark", "score", "--run", output,
                                         "--reviews", SUITE / "reviews.jsonl"))
-            self.assertEqual(score["overall"]["scenario_success"]["numerator"], 3)
+            summary = score["overall"]
+            self.assertEqual(summary["scenario_success"], {"numerator": 3, "denominator": 3, "value": 1})
+            self.assertEqual(summary["technical_failure_rate"]["numerator"], 0)
+            for metric in ("recall_at_5", "mrr_at_5", "context_recall"):
+                with self.subTest(metric=metric):
+                    self.assertEqual(summary[metric], {"numerator": 1, "denominator": 1, "value": 1})
+            self.assertEqual(set(score["by_split"]), {"dev", "holdout"})
             self.assertTrue(score["is_synthetic"])
+
+            empty = Path(temp) / "empty-reviews.jsonl"
+            empty.touch()
+            partial = json.loads(self.cli("benchmark", "score", "--run", output, "--reviews", empty))["overall"]
+            self.assertEqual(partial["recall_at_5"]["value"], 1)
+            for metric in ("correctness", "hallucinations", "scenario_success"):
+                with self.subTest(metric=metric):
+                    self.assertIsNone(partial[metric]["value"])
+
+    def test_benchmark_coverage_does_not_count_unchecked_as_gaps(self):
+        report = json.loads(self.cli("benchmark", "coverage", "--checklist", SUITE.parent / "coverage-checklist.csv"))
+        self.assertEqual(report["overall"]["not_checked"], 50)
+        self.assertEqual(report["overall"]["gap"], 0)
+        self.assertIsNone(report["overall"]["coverage_final"])
+        self.assertEqual(len(report["by_topic"]), 10)
