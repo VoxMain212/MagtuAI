@@ -1,5 +1,11 @@
 [
   {
+    "source_id": "u2_academic_leave_regulation",
+    "url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18935-poryadok-predostavleniya-akademicheskogo-otpuska-2026.html",
+    "topic": "academic_process",
+    "manual_only": true
+  },
+  {
     "source_id": "u2_academic_rules",
     "url": "https://magtu.ru/sveden/document.html",
     "topic": "academic_process"
@@ -8,6 +14,12 @@
     "source_id": "u2_accessibility",
     "url": "https://magtu.ru/sveden/objects.html",
     "topic": "navigation"
+  },
+  {
+    "source_id": "u2_attestation_regulation",
+    "url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18898-smk-pvd-3-2-77-26-versiya-1-poryadok-organizatsii-i-provedeniya-promezhutochnoj-attestatsii-obuchayushchikhsya-v-universitete.html",
+    "topic": "academic_process",
+    "manual_only": true
   },
   {
     "source_id": "u2_bell_archive",
