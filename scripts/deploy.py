@@ -101,7 +101,7 @@ def main():
             if not PYTHON.is_file():
                 run(sys.executable, "-I", "-m", "venv", ROOT / ".venv")
             run(PYTHON, "-I", "-c", "import sys; assert sys.version_info >= (3, 12)")
-            run(PYTHON, "-I", "-m", "pip", "install", ".")
+            run(PYTHON, "-I", "-m", "pip", "install", "--no-cache-dir", ".")
             check_install()
             print("MagtuAI установлен.", flush=True)
             return 0

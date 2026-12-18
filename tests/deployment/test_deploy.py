@@ -20,6 +20,16 @@ class DeployTest(unittest.TestCase):
         with patch.object(sys, "argv", [str(SCRIPT), *args]):
             return deploy.main()
 
+    @patch.object(deploy, "check_install")
+    @patch.object(deploy, "run")
+    @patch.object(deploy, "PYTHON")
+    def test_bootstrap_reuses_venv_and_bypasses_pip_cache(self, python, run, install):
+        python.is_file.return_value = True
+        self.assertEqual(self.invoke("bootstrap"), 0)
+        self.assertFalse(any("venv" in call.args for call in run.call_args_list))
+        run.assert_any_call(python, "-I", "-m", "pip", "install", "--no-cache-dir", ".")
+        install.assert_called_once_with()
+
     def test_help_public_entrypoint(self):
         result = subprocess.run([sys.executable, str(SCRIPT), "--help"],
                                 check=True, capture_output=True)
