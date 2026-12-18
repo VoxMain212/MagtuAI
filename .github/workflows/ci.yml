@@ -1,0 +1,57 @@
+name: MagtuAI CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installed-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/dist" .
+          python -m pip install "$RUNNER_TEMP"/dist/magtuai-*.whl
+      - name: Validate contracts and test installed package
+        run: |
+          python contracts/check.py
+          python -m unittest discover -s tests -v
+      - name: Run offline VK example outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: magtuai run-vk --offline --fixture
+      - name: Verify reproducible index from installed package
+        run: |
+          if [[ ! -f knowledge/sources.jsonl && ! -f knowledge/chunks.jsonl && ! -f src/magtuai/knowledge/index.py ]]; then
+            echo "Pilot corpus and index builder have not landed yet."
+            exit 0
+          fi
+          test -s knowledge/sources.jsonl
+          test -s knowledge/chunks.jsonl
+          export KB_DIR="$PWD/knowledge"
+          cd "$RUNNER_TEMP"
+          first=$(magtuai index build --as-of 2026-12-18 --index first.sqlite3)
+          second=$(magtuai index build --as-of 2026-12-18 --index second.sqlite3)
+          test "$first" = "$second"
+          python - "$first" <<'PY'
+          import sys
+          from pathlib import Path
+          from magtuai.application import load_index
+
+          for path in ("first.sqlite3", "second.sqlite3"):
+              index = load_index(Path(path))
+              if index.knowledge_digest != sys.argv[1]:
+                  raise SystemExit(f"Unexpected digest in {path}")
+          PY
