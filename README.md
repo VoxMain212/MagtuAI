@@ -37,8 +37,6 @@ ANSWER_TIMEOUT_SECONDS=180 magtuai run-vk --offline --fixture --generator ollama
 
 ## Работа команды
 
-[Промпт для агента участника](docs/agent-prompt.md) можно передать целиком. Замените `[НОМЕР РАБОТНИКА]` на У1, У2, У3 или У4 либо оставьте поле пустым, чтобы агент уточнил роль.
-
 [План и распределение ролей](docs/team-plan.md) · [У1 — ядро](docs/tasks/u1-core.md) · [У2 — база и поиск](docs/tasks/u2-knowledge.md) · [У3 — VK](docs/tasks/u3-vk.md) · [У4 — оценка](docs/tasks/u4-evaluation.md)
 
 [Проверка без модели](docs/runbook.md) доступна на синтетическом примере. Адаптер VK и клиент benchmark подключены к общему CLI. Параметры из `.env.example` служат образцом. CLI и API читают переменные окружения процесса.
@@ -59,4 +57,4 @@ ANSWER_TIMEOUT_SECONDS=180 magtuai run-vk --offline --fixture --generator ollama
 | [Запуск и демонстрация](docs/runbook.md) | Подготовка локальной среды, ВКонтакте и проверка готовности |
 | [Шаблон итогового отчёта](docs/report-template.md) | Артефакты и фактические показатели для защиты |
 
-[Проверка интеграции У1](docs/integration.md) · [Задание агенту У3](docs/handoff-u3.md) · [Задание агенту У4](docs/handoff-u4.md)
+[Проверка интеграции У1](docs/integration.md)
