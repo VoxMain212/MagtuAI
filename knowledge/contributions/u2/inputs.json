@@ -1,0 +1,120 @@
+[
+  {
+    "source_id": "u2_academic_rules",
+    "url": "https://magtu.ru/sveden/document.html",
+    "topic": "academic_process"
+  },
+  {
+    "source_id": "u2_buildings",
+    "url": "https://magtu.ru/139-sluzhebnaya/13194-skhema-korpusov.html",
+    "topic": "navigation",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_career",
+    "url": "https://career.magtu.ru/o-nas/",
+    "topic": "career",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_dormitories",
+    "url": "https://magtu.ru/srednee-professionalnoe-obrazovanie/obshchezhitiya-mgtu.html",
+    "topic": "student_life"
+  },
+  {
+    "source_id": "u2_eios",
+    "url": "https://www.econ.magtu.ru/sveden/objects/purposeeios.html",
+    "topic": "schedule",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_faq",
+    "url": "https://magtu.ru/faq.html",
+    "topic": "documents"
+  },
+  {
+    "source_id": "u2_grants",
+    "url": "https://magtu.ru/sveden/grants.html",
+    "topic": "financial_support"
+  },
+  {
+    "source_id": "u2_jobs",
+    "url": "https://career.magtu.ru/studentu/vakansii-i-stazhirovki/",
+    "topic": "career",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_library",
+    "url": "https://www.fil.magtu.ru/sveden/objects/purposelib.html",
+    "topic": "services",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_one_stop",
+    "url": "https://magtu.ru/sveden/struct/strukturnye-podrazdeleniya/upravleniya/upravlenie-kommunikatsij-i-marketinga/tsentr-edinogo-okna.html",
+    "topic": "documents"
+  },
+  {
+    "source_id": "u2_portals",
+    "url": "https://magtu.ru/sveden/informatizatsiya/it-resheniya/informatsionnye-resursy-i-portaly.html",
+    "topic": "services"
+  },
+  {
+    "source_id": "u2_practice",
+    "url": "https://career.magtu.ru/studentu/praktika/",
+    "topic": "career",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_programs",
+    "url": "https://magtu.ru/sveden/education/eduop.html",
+    "topic": "academic_process"
+  },
+  {
+    "source_id": "u2_public_contacts",
+    "url": "https://ojs.magtu.ru/abit/contacts.php",
+    "topic": "staff",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_scholarship_types",
+    "url": "https://magtu.ru/sveden/grants/svedeniya-o-vidakh-stipendij/podrobnee-o-vidakh-stipendii.html",
+    "topic": "financial_support"
+  },
+  {
+    "source_id": "u2_staff_iib",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-informatiki-i-informatsionnoj-bezopasnosti/sostav-kafedry.html",
+    "topic": "staff"
+  },
+  {
+    "source_id": "u2_staff_index",
+    "url": "https://magtu.ru/sveden/employees.html",
+    "topic": "staff"
+  },
+  {
+    "source_id": "u2_staff_vtp",
+    "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-vychislitelnoj-tekhniki-i-programmirovaniya/sostav-kafedry.html",
+    "topic": "staff"
+  },
+  {
+    "source_id": "u2_student_clubs",
+    "url": "https://magtu.ru/abit/8013-studencheskie-organizatsii.html",
+    "topic": "student_life"
+  },
+  {
+    "source_id": "u2_timetable",
+    "url": "https://timetable.magtu.ru/",
+    "topic": "schedule"
+  },
+  {
+    "source_id": "u2_transfer",
+    "url": "https://ojs.magtu.ru/abit/perevod.php",
+    "topic": "academic_process",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_university",
+    "url": "https://magtu.ru/sveden/common.html",
+    "topic": "structure"
+  }
+]
