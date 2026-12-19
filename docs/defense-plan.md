@@ -11,14 +11,14 @@
 
 ## Ноутбук У3 после перезагрузки
 
-Заранее распакуйте релиз 1.0.0 в отдельную папку, сохраните рабочую копию предыдущей версии. При первой установке выполните `.\deploy.cmd bootstrap` по [инструкции](deployment.md). Запустите Ollama с моделью `qwen3:4b-instruct-2507-q4_K_M`. Остановите прежний Long Poll и API. В PowerShell из корня релиза выполните
+Для проверки новых сведений распакуйте [текущую main](https://github.com/VoxMain212/MagtuAI/archive/refs/heads/main.zip) в отдельную папку. Сохраните рабочую версию 1.0.0 в резерве. Старый индекс не знает имени ректора. В новой папке выполните `.\deploy.cmd bootstrap` по [инструкции](deployment.md). Запустите Ollama с моделью `qwen3:4b-instruct-2507-q4_K_M`. Остановите прежний Long Poll и API. В PowerShell из корня новой копии выполните
 
 ```powershell
 $ErrorActionPreference = 'Stop'
 .\deploy.cmd index --as-of 2026-12-19
 if ($LASTEXITCODE -ne 0) { throw 'Index build failed' }
 $expected = .\.venv\Scripts\python.exe scripts/snapshot.py --check knowledge/snapshot.json
-if ($LASTEXITCODE -ne 0 -or $expected -ne 'c3b09da76429d2e09142e72e92d2483c96c028faf9c8ae709c2ee62e58f87a58') { throw 'Unexpected corpus' }
+if ($LASTEXITCODE -ne 0 -or $expected -ne 'c8a1e54e43e15b0ce4a29a581e962d0f303c87baeccfdca0d8ba9a365a06441d') { throw 'Unexpected corpus' }
 .\.venv\Scripts\python.exe -I -c "import sys; from magtuai.application import index_path,load_index; from magtuai.contracts import Contracts,default_directory; sys.exit(0 if load_index(index_path(Contracts(default_directory()))).knowledge_digest == sys.argv[1] else 1)" $expected
 if ($LASTEXITCODE -ne 0) { throw 'Wrong SQLite index' }
 .\deploy.cmd doctor --warmup
@@ -41,6 +41,8 @@ try {
 ```
 
 В [протоколе](u3-defense-pc.md) отметьте версию, холодный и повторный запросы, время до получения сообщения, отдельно время на проверку источника. После смены базы повторите ответ со ссылкой, отказ при нехватке данных, отказ вне темы и проверку восстановления в согласованное окно. Прежние [13 сценариев](u3-live-vk-final.md) относятся к предыдущей сборке.
+
+После запуска спросите «Как зовут ректора МГТУ?». Ожидается Дмитрий Вячеславович Терентьев со ссылкой на [руководство](https://www.magtu.ru/sveden/managers.html). Указанная дата сборки нужна для воспроизведения. Перед показом проверьте актуальность расписания. Результаты эксперимента на слайдах относятся к старому корпусу. Для исходного релиза используйте [инструкцию версии 1.0.0](https://github.com/VoxMain212/MagtuAI/blob/v1.0.0/docs/defense-plan.md).
 
 ## Основной показ
 
