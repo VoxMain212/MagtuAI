@@ -30,6 +30,7 @@ class PostreleaseSearchTests(unittest.TestCase):
             "Где можно попробовать себя как волонтёр?": "u2_volunteer_center_activity",
             "Какой есть КВН в МГТУ?": "u2_kvn1934_activities",
             "Что такое Движение Первых?": "u2_first_movement_projects",
+            "Где можно перекусить на Южке?": "u2_campus_catering_south",
         }
         with TemporaryDirectory() as directory:
             index = Path(directory) / "index.sqlite"

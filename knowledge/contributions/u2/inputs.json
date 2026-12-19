@@ -379,5 +379,11 @@
     "url": "https://www.usmt.magtu.ru/abit/72-art-platforma-mgtu-im-g-i-nosova.html",
     "topic": "student_life",
     "manual_only": true
+  },
+  {
+    "source_id": "u2_campus_catering",
+    "url": "https://www.magtu.ru/sveden/catering.html",
+    "topic": "student_life",
+    "manual_only": true
   }
 ]
