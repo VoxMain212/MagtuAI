@@ -103,3 +103,24 @@ class DeployTest(unittest.TestCase):
                 deploy.check_model(manifest)
                 opener.return_value.open.assert_called_once_with(
                     "http://127.0.0.1:11434/api/tags", timeout=5)
+
+    def test_explicit_cpu_warmup_needs_installed_model(self):
+        manifest = json.loads(deploy.MANIFEST.read_text(encoding="utf-8"))
+        model = manifest["defaults"]["model"]
+        with patch.dict(deploy.os.environ, {}, clear=True), patch.object(deploy, "build_opener") as opener:
+            send = opener.return_value.open
+            send.side_effect = [
+                io.BytesIO(b'{"models":[]}'),
+                io.BytesIO(json.dumps({"models": [{"name": model}]}).encode()),
+                io.BytesIO(json.dumps({"model": model, "done": True}).encode()),
+            ]
+            with self.assertRaisesRegex(ValueError, "не найдена"):
+                deploy.check_model(manifest, warmup=True)
+            self.assertEqual(send.call_count, 1)
+            deploy.check_model(manifest, warmup=True)
+            request = send.call_args.args[0]
+            self.assertEqual(request.full_url, "http://127.0.0.1:11434/api/chat")
+            payload = json.loads(request.data)
+            self.assertEqual(payload["messages"], [])
+            self.assertEqual(payload["options"]["num_gpu"], 0)
+            self.assertEqual(payload["model"], model)

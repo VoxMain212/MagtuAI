@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +38,7 @@ def check_install():
     run(PYTHON, "-I", "-c", "import sys, magtuai; assert sys.version_info >= (3, 12)")
 
 
-def check_model(manifest):
+def check_model(manifest, *, warmup=False):
     host = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
     addr = urlsplit(host)
     if (addr.scheme != "http" or addr.hostname not in {"127.0.0.1", "localhost"}
@@ -50,9 +50,9 @@ def check_model(manifest):
                               manifest["defaults"]["answer_timeout_seconds"]))
     if not 0 < timeout <= 600:
         raise ValueError("ANSWER_TIMEOUT_SECONDS должен быть больше 0 и не больше 600.")
+    client = build_opener(ProxyHandler({}), NoRedirect())
     try:
-        with build_opener(ProxyHandler({}), NoRedirect()).open(
-                host.rstrip("/") + "/api/tags", timeout=5) as response:
+        with client.open(host.rstrip("/") + "/api/tags", timeout=5) as response:
             tags = json.load(response)
     except (OSError, ValueError):
         raise ValueError("Локальный Ollama недоступен. Запустите Ollama и повторите.") from None
@@ -62,6 +62,17 @@ def check_model(manifest):
             for item in models):
         raise ValueError("Настроенная модель не найдена в Ollama. Установите её отдельно.")
     print("Ollama: настроенная модель присутствует.", flush=True)
+    if warmup:
+        payload = {"model": model, "messages": [], "stream": False, "keep_alive": "10m",
+                   "options": {"num_gpu": 0, "num_ctx": manifest["defaults"]["model_context_tokens"]}}
+        request = Request(host.rstrip("/") + "/api/chat", json.dumps(payload).encode(),
+                          {"Content-Type": "application/json"})
+        with client.open(request, timeout=timeout) as response:
+            result = json.load(response)
+        if (not isinstance(result, dict) or result.get("done") is not True
+                or result.get("model") != model):
+            raise ValueError("Ollama не подтвердила загрузку выбранной модели.")
+        print("Модель загружена в память для показа.", flush=True)
 
 
 def check_kb(manifest):
@@ -86,6 +97,7 @@ def main():
     doctor = commands.add_parser("doctor", help="Проверить среду")
     doctor.add_argument("--fixture", action="store_true", help="Не требовать индекс")
     doctor.add_argument("--vk", action="store_true", help="Проверить настройки VK без сети VK")
+    doctor.add_argument("--warmup", action="store_true", help="Загрузить локальную модель в память перед показом")
     index = commands.add_parser("index", help="Собрать индекс")
     index.add_argument("--as-of", metavar="YYYY-MM-DD")
     api = commands.add_parser("api", help="Запустить API на loopback")
@@ -116,7 +128,7 @@ def main():
             if args.as_of:
                 argv.extend(["--as-of", args.as_of])
         else:
-            check_model(manifest)
+            check_model(manifest, warmup=args.command == "doctor" and args.warmup)
             fixture = args.fixture or (args.command == "vk" and not args.live)
             if not fixture:
                 check_index()
