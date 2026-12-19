@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-19",
-  "knowledge_digest": "fa512185353a769c856ff9ac16e0d876205c02543645c662c8ed7ff5a2a7bb76",
+  "knowledge_digest": "ba42d89c91eeb7aa8886f3d7bd2eede5091ccdf3fdff535bca3f23dcedc3c29d",
   "total": {
     "sources": 69,
     "chunks": 306
@@ -8,8 +8,8 @@
   "active": {
     "sources": 66,
     "chunks": 284,
-    "characters": 55857,
-    "words": 6394
+    "characters": 55986,
+    "words": 6413
   },
   "by_source_topic": {
     "academic_process": {
