@@ -1,11 +1,13 @@
 """Compose retrieval, grounded generation and a traceable answer."""
 
 import json
+import logging
 from typing import Sequence
 
 from ..grounding import (
     REFUSAL, contains_override, generation_item, missing_details, other_university, render_grounded,
 )
+from ..knowledge.schedule import PORTAL, changes_request
 from ..types import (
     Answer,
     AnswerDetails,
@@ -24,6 +26,7 @@ from ..types import (
 )
 from .render import render_answer
 
+CHANGES_GAP = "По доступным материалам не могу подтвердить, где публикуют замены занятий и переносы пар."
 MAX_QUESTION_CHARS = 1500
 TEMPORARY_FAILURE = "Сейчас не удалось подготовить ответ. Пожалуйста, попробуйте немного позже."
 
@@ -49,7 +52,13 @@ class RagService:
 
     def answer_text(self, question: str) -> str:
         """Render a single service pass for the VK transport."""
-        return self.answer_detailed(question)["rendered_text"]
+        details = self.answer_detailed(question)
+        trace = details["answer"]["trace"]
+        if trace["error_code"]:
+            logging.getLogger(__name__).warning(
+                "RAG unavailable code=%s digest=%s", trace["error_code"], trace["knowledge_digest"]
+            )
+        return details["rendered_text"]
 
     def answer_detailed(self, question: str) -> AnswerDetails:
         if len(question) > MAX_QUESTION_CHARS or not question.strip():
@@ -86,6 +95,16 @@ class RagService:
         if not context or any(contains_override(item["chunk"]["text"]) for item in context):
             return self._details("insufficient", REFUSAL, trace)
 
+        changes = changes_request(question)
+        if changes and len(context) == 1 and context[0]["chunk"]["chunk_id"] == PORTAL:
+            # The current directory confirms only the timetable. Do not infer a
+            # replacements feed or an exam route from a general timetable link.
+            if changes == "changes":
+                return self._details("insufficient", CHANGES_GAP, trace)
+            question = "Где посмотреть расписание занятий по номеру группы?"
+        else:
+            changes = None
+
         clarification = missing_details(question)
         if clarification:
             return self._details("clarify", clarification, trace)
@@ -104,7 +123,10 @@ class RagService:
             citations = self._citations(result, context)
         except (ValueError, KeyError, TypeError):
             return self._unavailable(trace, "invalid_output", context)
-        return self._details(result["status"], result["text"], trace, context, citations)
+        text = result["text"]
+        if changes == "both" and result["status"] == "answered":
+            text += "\n\n" + CHANGES_GAP
+        return self._details(result["status"], text, trace, context, citations)
 
     @staticmethod
     def _citations(result: GeneratorOutput, context: Sequence[ContextChunk]) -> list[Citation]:

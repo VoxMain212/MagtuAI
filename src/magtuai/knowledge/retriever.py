@@ -36,6 +36,20 @@ _SUFFIXES = re.compile(
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
+def _personal_scholarship(question: str) -> bool:
+    """A public rate cannot establish the amount paid to an individual."""
+    if not re.search(r"\bстипенди[яиюей]\w*\b", question):
+        return False
+    if not re.search(r"\b(?:у меня|моя|мою|моей|мне|сво[яю]|своей|личн\w*)\b", question):
+        return False
+    if re.search(r"\b(?:если|оценк\w*|пятерк\w*|четверк\w*|балл\w*|будет|"
+                 r"магистр\w*|аспирант\w*|бакалавр\w*|социальн\w*|конкурс\w*|"
+                 r"повышенн\w*|оформ\w*|потеря\w*|лиш\w*|списк\w*|место|когда|почему)\b", question):
+        return False
+    return bool(re.search(r"\b(?:какая|какую|какой|сколько|размер\w*|сумм\w*|"
+                          r"начисл\w*|узнать|посмотреть|проверить)\b", question))
+
+
 def _stem(token: str) -> str:
     first_vowel = _VOWEL.search(token)
     if len(token) < 4 or not first_vowel or not _RUSSIAN.fullmatch(token):
@@ -105,8 +119,10 @@ class SQLiteRetriever:
                     if selected:
                         if len(selected) == 3 and k == 1:
                             selected = selected[-1:]
-                        return self._schedule_rows(cursor, selected, k)
+                        return self._selected_rows(cursor, selected, k)
                     words = question.casefold().replace("ё", "е")
+                    if _personal_scholarship(words):
+                        return self._selected_rows(cursor, ("u2_how_to_get_scholarship_personal",), k)
                     master_only = (
                         re.search(r"\bмагистр\w*", words)
                         and re.search(r"\b(?:стипенди\w*|пгас|гас|гсс)\b", words)
@@ -136,7 +152,7 @@ class SQLiteRetriever:
                 raise IndexUnavailable(f"knowledge index read failed: {exc}") from exc
 
     @staticmethod
-    def _schedule_rows(cursor: sqlite3.Cursor, selected: tuple[str, ...], k: int) -> list[RetrievedChunk]:
+    def _selected_rows(cursor: sqlite3.Cursor, selected: tuple[str, ...], k: int) -> list[RetrievedChunk]:
         rows = []
         for rank, chunk_id in enumerate(selected[:k], start=1):
             row = cursor.execute("""
@@ -147,5 +163,5 @@ class SQLiteRetriever:
                 rows.append({"context": {"chunk": json.loads(row[0]), "source": json.loads(row[1])},
                              "rank": len(rows) + 1, "score": 1.0 / rank})
         if not rows and len(selected) > k:
-            return SQLiteRetriever._schedule_rows(cursor, selected[-1:], k)
+            return SQLiteRetriever._selected_rows(cursor, selected[-1:], k)
         return rows

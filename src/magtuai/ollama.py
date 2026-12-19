@@ -62,6 +62,15 @@ class OllamaGenerator:
         self.endpoint = base_url.rstrip("/") + "/api/chat"
         self.opener = build_opener(ProxyHandler({}), NoRedirect())
         self.validator = contracts.validator("GeneratorOutput")
+        # Raw prose is discarded. Reserve the token budget for evidence, while
+        # keeping the public response schema unchanged for validated excerpts.
+        self.output_format = {
+            **self.validator.schema,
+            "properties": {
+                **self.validator.schema["properties"],
+                "text": {"type": "string", "enum": ["-"]},
+            },
+        }
 
     def generate(self, question: str, context: Sequence[ContextChunk]) -> GeneratorOutput:
         try:
@@ -77,7 +86,7 @@ class OllamaGenerator:
         payload = {
             "model": self.model,
             "stream": False,
-            "format": self.validator.schema,
+            "format": self.output_format,
             "options": self.options,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},

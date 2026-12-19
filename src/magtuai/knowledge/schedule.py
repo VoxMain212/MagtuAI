@@ -21,6 +21,8 @@ def schedule_lookup(question: str) -> tuple[str, ...] | None:
     """Return exact day chunk IDs and portal fallback; None means regular search."""
     q = unicodedata.normalize("NFKC", question).casefold().replace("ё", "е")
     q = q.translate(str.maketrans("‐‑‒–—−", "------"))
+    if changes_request(question):
+        return (PORTAL,)
     groups = set(_GROUP.findall(q))
     if not groups or not _INTENT.search(q) or re.search(r"\b(?:экзамен\w*|зачет\w*|сесси\w*|апелляц\w*)\b", q):
         return None
@@ -35,3 +37,21 @@ def schedule_lookup(question: str) -> tuple[str, ...] | None:
         return (PORTAL,)
     selected = sorted(subs or {"1", "2"})
     return (*(f"{GROUP_PREFIX}apib_24_1_{s}_{next(iter(weeks))}_{next(iter(days))}" for s in selected), PORTAL)
+
+
+def changes_request(question: str) -> str | None:
+    """Distinguish a request for changes alone from one for both services."""
+    q = unicodedata.normalize("NFKC", question).casefold().replace("ё", "е")
+    if not re.search(r"\b(?:расписани\w*|пар[ыауе]?|заняти\w*|урок\w*)\b", q):
+        return None
+    if re.search(r"\b(?:экзамен\w*|зачет\w*|сесси\w*|консультаци\w*|апелляц\w*)\b", q):
+        return None
+    changes = re.search(r"\b(?:замен(?:[аыуе]|ами|ах|ой|ам)?|перенос(?:ы|ах|е|ов|ами|а)?|изменени(?:я|ях|й|ями|е|и))\b", q)
+    if not changes:
+        return None
+    schedule = re.search(r"\bрасписани\w*\b", q)
+    if schedule:
+        left, right = sorted((schedule, changes), key=lambda m: m.start())
+        if re.search(r"\b(?:и|а|также|плюс)\b|[?,;/+]", q[left.end():right.start()]):
+            return "both"
+    return "changes"

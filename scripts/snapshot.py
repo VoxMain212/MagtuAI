@@ -1,10 +1,13 @@
 """Report or verify the public knowledge snapshot, independent of any benchmark."""
 import argparse
 from collections import Counter
+from contextlib import closing
 from datetime import date
 import json
 from pathlib import Path
 
+from magtuai.application import index_path, load_index
+from magtuai.contracts import Contracts, default_directory
 from magtuai.knowledge.corpus import load_active
 
 
@@ -37,12 +40,21 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--as-of", type=date.fromisoformat)
     mode.add_argument("--check", type=Path)
+    parser.add_argument("--installed-index", action="store_true",
+                        help="Verify the configured SQLite index against the selected corpus")
     args = parser.parse_args()
+    if args.installed_index and not args.check:
+        parser.error("--installed-index requires --check")
     if args.check:
         expected = json.loads(args.check.read_text(encoding="utf-8"))
         actual = report(args.kb, date.fromisoformat(expected["as_of"]))
         if actual != expected:
             raise SystemExit(f"Snapshot mismatch. Current digest: {actual['knowledge_digest']}")
+        if args.installed_index:
+            path = index_path(Contracts(default_directory()))
+            with closing(load_index(path)) as index:
+                if index.knowledge_digest != actual["knowledge_digest"]:
+                    raise SystemExit(f"Wrong SQLite snapshot. Rebuild index --as-of {actual['as_of']}")
         print(actual["knowledge_digest"])
     else:
         print(json.dumps(report(args.kb, args.as_of), indent=2, ensure_ascii=False))

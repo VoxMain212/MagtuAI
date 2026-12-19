@@ -26,6 +26,23 @@ class GenerationPolicyTests(unittest.TestCase):
         with patch.object(self.model.opener, "open", return_value=io.BytesIO(json.dumps(reply).encode())):
             return self.model.generate_from_items("Куда подать заявление?", self.context)
 
+    def test_cited_effective_date_warning_is_retained_once(self):
+        caveat = "Дата вступления этой редакции положения в силу не подтверждена."
+        raw = {"status": "answered", "text": "-", "evidence": self.evidence[:1]}
+        self.context[1]["text"] += " " + caveat
+        self.assertNotIn(caveat, self.generate(json.dumps(raw))["text"])
+        self.context[0]["text"] += " " + caveat
+        result = self.generate(json.dumps(raw))
+        self.assertEqual(result["text"].count(caveat), 1)
+        self.assertEqual(result["evidence"][-1], {"chunk_id": "help", "quote": caveat})
+        self.assertEqual(self.generate(json.dumps(result)), result)
+
+    def test_ollama_format_saves_budget_for_evidence_only(self):
+        self.assertEqual(self.model.output_format["properties"]["text"]["enum"], ["-"])
+        self.assertNotIn("enum", self.model.validator.schema["properties"]["text"])
+        result = self.generate(json.dumps({"status": "answered", "text": "-", "evidence": self.evidence[:1]}))
+        self.assertEqual(result["text"], self.evidence[0]["quote"])
+
     def test_nonfactual_response_never_displays_model_text_or_extra_evidence(self):
         for status, text in (("clarify", CLARIFICATION), ("insufficient", REFUSAL)):
             for count in (1, 2):

@@ -36,3 +36,15 @@ class ServiceLinkTests(TestCase):
         self.assertNotIn(self.classes, render_answer(self.answer, self.context))
         self.answer["status"] = "conflict"
         self.assertNotIn(self.exams, render_answer(self.answer, self.context))
+
+    def test_bill_link_is_bound_to_its_own_cited_directory(self):
+        bill = "https://newlms.magtu.ru/report/magtu_bill_quittance_for_student/"
+        url = "https://magtu.ru/servisy-sajta/generator-kvitantsij.html"
+        self.context[0]["chunk"]["text"] = f"Квитанция {bill}."
+        self.assertNotIn(bill, render_answer(self.answer, self.context))
+        self.context[0]["source"]["url"] = url
+        self.answer["citations"][0]["url"] = url
+        self.assertIn(bill, render_answer(self.answer, self.context))
+        self.assertNotIn(self.exams, render_answer(self.answer, self.context))
+        self.context[0]["chunk"]["text"] = bill + "?other"
+        self.assertNotIn(bill, render_answer(self.answer, self.context))
