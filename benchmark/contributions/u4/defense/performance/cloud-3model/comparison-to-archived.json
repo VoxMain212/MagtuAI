@@ -1,0 +1,20 @@
+[
+  {
+    "model": "qwen3",
+    "compared": 8,
+    "identical_status_text_citations": 8,
+    "differing_case_ids": []
+  },
+  {
+    "model": "qwen2",
+    "compared": 8,
+    "identical_status_text_citations": 8,
+    "differing_case_ids": []
+  },
+  {
+    "model": "gemma",
+    "compared": 8,
+    "identical_status_text_citations": 8,
+    "differing_case_ids": []
+  }
+]

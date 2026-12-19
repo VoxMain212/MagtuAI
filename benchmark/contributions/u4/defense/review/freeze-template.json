@@ -1,0 +1,47 @@
+{
+  "benchmark_version": "u4-defense-v1",
+  "benchmark_commit": "<40 lowercase hex; benchmark checkout HEAD>",
+  "project_commit": "<40 lowercase hex; approved core checkout HEAD>",
+  "corpus_commit": "<40 lowercase hex; approved sources/chunks>",
+  "as_of": "<approved YYYY-MM-DD>",
+  "knowledge_digest": "<approved 64 lowercase hex; active index>",
+  "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "<64 lowercase hex from local Ollama /api/tags>",
+  "prompt_version": "<from API /healthz>",
+  "semantic_leakage_audit": "<private signed audit reference>",
+  "review_protocol": "defense/review/README.md",
+  "u1_confirmation": {
+    "author": "VoxMain212",
+    "reference": "<verified GitHub issue/release permalink or direct authenticated confirmation>",
+    "project_commit": "<same approved commit>",
+    "corpus_commit": "<same approved commit>",
+    "knowledge_digest": "<same approved digest>",
+    "as_of": "<same approved date>"
+  },
+  "runtime": {
+    "os": null,
+    "cpu": null,
+    "ram_gib": null,
+    "ollama_version": null,
+    "python_version": null,
+    "sqlite_version": null,
+    "server_timeout_seconds": 420,
+    "client_timeout_seconds": 430,
+    "num_parallel": 1
+  },
+  "options": {
+    "k": 5,
+    "context_max_chars": 4000,
+    "num_ctx": 8192,
+    "num_predict": 400,
+    "num_gpu": 0,
+    "temperature": 0
+  },
+  "sha256": {
+    "dev": "<64 lowercase hex>",
+    "holdout": "<64 lowercase hex>",
+    "sources": "<64 lowercase hex>",
+    "chunks": "<64 lowercase hex>",
+    "public_1": "<public exposed dataset bytes; enumerate additional public_N>"
+  }
+}

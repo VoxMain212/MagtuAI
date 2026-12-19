@@ -1,0 +1,135 @@
+{
+  "machine": "cloud",
+  "hardware": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "arch": "x86_64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logical": 9,
+    "physical": 9,
+    "affinity": 9,
+    "ram_bytes": 10451402752
+  },
+  "startup_to_health_ready_ms": 758,
+  "model_disk_bytes_ollama": 1929912432,
+  "effective_ollama_options": {
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 400,
+    "num_gpu": 0
+  },
+  "client_timeout_seconds": 430,
+  "sampling_wait_seconds": 0.25,
+  "memory_measure": "PSS",
+  "memory_scope": "local API + Ollama + probe + descendants",
+  "ram_bytes": {
+    "idle_loaded": {
+      "n": 19,
+      "mean": 2556409856,
+      "median": 2556409856,
+      "p95_nearest_rank": 2556409856,
+      "min": 2556409856,
+      "max": 2556409856
+    },
+    "idle_unloaded": {
+      "n": 20,
+      "mean": 74629120,
+      "median": 74629120.0,
+      "p95_nearest_rank": 74629120,
+      "min": 74629120,
+      "max": 74629120
+    },
+    "workload": {
+      "n": 186,
+      "mean": 2374496580.8172045,
+      "median": 2554465280.0,
+      "p95_nearest_rank": 2555227136,
+      "min": 73896960,
+      "max": 2555231232
+    }
+  },
+  "attempts": 8,
+  "first_model": {
+    "case_id": "demo_01",
+    "first_confirmed_model_http_ms": 13594,
+    "model_load_ms": 4817.699433,
+    "technical": false
+  },
+  "first_http_ms": 13594,
+  "technical_failures": 0,
+  "group_ms": {
+    "model_confirmed": {
+      "n": 7,
+      "mean": 6996.428571428572,
+      "median": 6753,
+      "p95_nearest_rank": 13594,
+      "min": 2647,
+      "max": 13594
+    },
+    "model_warm": {
+      "n": 6,
+      "mean": 5896.833333333333,
+      "median": 6376.5,
+      "p95_nearest_rank": 8120,
+      "min": 2647,
+      "max": 8120
+    },
+    "program_without_context": {
+      "n": 1,
+      "mean": 1,
+      "median": 1,
+      "p95_nearest_rank": 1,
+      "min": 1,
+      "max": 1
+    }
+  },
+  "requests": [
+    {
+      "case_id": "demo_01",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 13594
+    },
+    {
+      "case_id": "demo_02",
+      "status": "insufficient",
+      "group": "model_confirmed",
+      "client_ms": 2647
+    },
+    {
+      "case_id": "demo_03",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 6753
+    },
+    {
+      "case_id": "demo_04",
+      "status": "insufficient",
+      "group": "model_confirmed",
+      "client_ms": 6000
+    },
+    {
+      "case_id": "demo_05",
+      "status": "insufficient",
+      "group": "model_confirmed",
+      "client_ms": 4991
+    },
+    {
+      "case_id": "demo_06",
+      "status": "clarify",
+      "group": "model_confirmed",
+      "client_ms": 6870
+    },
+    {
+      "case_id": "demo_07",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 8120
+    },
+    {
+      "case_id": "demo_08",
+      "status": "insufficient",
+      "group": "program_without_context",
+      "client_ms": 1
+    }
+  ]
+}
