@@ -3,7 +3,7 @@
 import json
 from typing import Sequence
 
-from ..grounding import REFUSAL, contains_override, generation_item, render_grounded
+from ..grounding import REFUSAL, contains_override, generation_item, missing_details, render_grounded
 from ..types import (
     Answer,
     AnswerDetails,
@@ -84,6 +84,9 @@ class RagService:
         if not context or any(contains_override(item["chunk"]["text"]) for item in context):
             return self._details("insufficient", REFUSAL, trace)
 
+        clarification = missing_details(question)
+        if clarification:
+            return self._details("clarify", clarification, trace)
         trace["context_chunk_ids"] = [item["chunk"]["chunk_id"] for item in context]
         try:
             result = self.generator.generate(question, context)

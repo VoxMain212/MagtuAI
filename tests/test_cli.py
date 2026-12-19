@@ -15,6 +15,7 @@ from magtuai.api import create_server
 from magtuai.contracts import default_directory
 from magtuai.core.fixture import Fixture
 from magtuai.core.service import RagService
+from magtuai.types import ModelUnavailable
 
 SUITE = Path(__file__).resolve().parents[1] / "benchmark/contributions/u4/fixture"
 
@@ -36,6 +37,22 @@ class CliTests(unittest.TestCase):
             self.assertIn("https://example.org/schedule", result)
             self.assertEqual(result.count("Ответ "), 3)
             live.assert_not_called()
+
+    def test_offline_vk_exits_nonzero_when_model_cannot_answer(self):
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch("magtuai.ollama.OllamaGenerator.generate",
+                  side_effect=ModelUnavailable("synthetic outage")) as generate,
+            redirect_stdout(io.StringIO()) as out,
+            redirect_stderr(io.StringIO()) as err,
+            patch("sys.argv", ["magtuai", "run-vk", "--offline", "--fixture", "--generator", "ollama"]),
+            self.assertRaises(SystemExit) as exc,
+        ):
+            main()
+        self.assertEqual(exc.exception.code, 1)
+        self.assertEqual(generate.call_count, 1)
+        self.assertEqual(out.getvalue().count("Ответ "), 3)
+        self.assertIn("Контрольный вопрос не получил ответ", err.getvalue())
 
     def test_live_fixture_is_labelled_and_index_uses_service_callback(self):
         env = {"VK_GROUP_ID": "42", "VK_GROUP_TOKEN": "synthetic-only"}
@@ -67,5 +84,26 @@ class CliTests(unittest.TestCase):
             self.assertEqual(rows[0]["context"], expected["observation"]["context"])
             score = json.loads(self.cli("benchmark", "score", "--run", output,
                                         "--reviews", SUITE / "reviews.jsonl"))
-            self.assertEqual(score["overall"]["scenario_success"]["numerator"], 3)
+            summary = score["overall"]
+            self.assertEqual(summary["scenario_success"], {"numerator": 3, "denominator": 3, "value": 1})
+            self.assertEqual(summary["technical_failure_rate"]["numerator"], 0)
+            for metric in ("recall_at_5", "mrr_at_5", "context_recall"):
+                with self.subTest(metric=metric):
+                    self.assertEqual(summary[metric], {"numerator": 1, "denominator": 1, "value": 1})
+            self.assertEqual(set(score["by_split"]), {"dev", "holdout"})
             self.assertTrue(score["is_synthetic"])
+
+            empty = Path(temp) / "empty-reviews.jsonl"
+            empty.touch()
+            partial = json.loads(self.cli("benchmark", "score", "--run", output, "--reviews", empty))["overall"]
+            self.assertEqual(partial["recall_at_5"]["value"], 1)
+            for metric in ("correctness", "hallucinations", "scenario_success"):
+                with self.subTest(metric=metric):
+                    self.assertIsNone(partial[metric]["value"])
+
+    def test_benchmark_coverage_does_not_count_unchecked_as_gaps(self):
+        report = json.loads(self.cli("benchmark", "coverage", "--checklist", SUITE.parent / "coverage-checklist.csv"))
+        self.assertEqual(report["overall"]["not_checked"], 50)
+        self.assertEqual(report["overall"]["gap"], 0)
+        self.assertIsNone(report["overall"]["coverage_final"])
+        self.assertEqual(len(report["by_topic"]), 10)
