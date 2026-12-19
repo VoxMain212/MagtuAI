@@ -22,6 +22,11 @@ QUOTE = "Размер государственной академической 
 
 
 def main():
+    global QUESTION, CHUNK, URL, QUOTE
+    if len(sys.argv) == 7:
+        QUESTION, CHUNK, URL, QUOTE = sys.argv[3:7]
+    elif len(sys.argv) != 3:
+        raise SystemExit("usage: check-installed-rag.py INDEX DIGEST [QUESTION CHUNK URL QUOTE]")
     index = Path(sys.argv[1]).resolve()
     digest = sys.argv[2]
     with closing(open_retriever(index)) as retriever:
