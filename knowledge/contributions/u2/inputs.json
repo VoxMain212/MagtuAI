@@ -313,5 +313,71 @@
     "url": "https://lib.magtu.ru/doc/poisk-v-elektronnoi-biblioteke.pdf",
     "topic": "services",
     "manual_only": true
+  },
+  {
+    "source_id": "u2_culture_organizers",
+    "url": "https://www.magtu.ru/vneuchebnaya-deyatelnost/studencheskie-organizatsii/institut-kultorgov.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_profcom_organization",
+    "url": "https://www.mtg.magtu.ru/campus/profsojuzy/pervichnaya-profsoyuznaya-organizatsiya-studentov-i-aspirantov-mgtu-im-g-i-nosova.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_student_science",
+    "url": "https://magtu.ru/vneuchebnaya-deyatelnost/studencheskie-organizatsii/studencheskoe-nauchnoe-obshchestvo.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_student_teams",
+    "url": "https://www.magtu.ru/novosti/novosti-universiteta/19468-v-mgtu-im-g-i-nosova-otmetili-zavershenie-iii-trudovogo-semestra-2026-goda.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_arts_platform",
+    "url": "https://www.magtu.ru/sveden/struct/rektorat/69-svedeniya-ob-obrazovatelnoj-organizatsii/struktura-i-organy-upravleniya-obrazovatelnoj-organizatsiej/informatsiya-o-strukturnykh-podrazdeleniyakh/upravleniya.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_diamonds_festival",
+    "url": "https://www.pifk.magtu.ru/novosti/vneuchebnaya-deyatelnost/18057-vesna-vremya-rastsveta-novykh-talantov.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_volunteer_center",
+    "url": "https://www.mtg.magtu.ru/abit/8681-volontjorskij-tsentr-po-zovu-serdtsa.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_student_media",
+    "url": "https://www.magtu.ru/abit/8679-studencheskij-mediatsentr-mgtu.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_first_movement",
+    "url": "https://www.mtg.magtu.ru/abit/17200-dvizhenie-pervykh-mgtu.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_kvn1934",
+    "url": "https://www.mtg.magtu.ru/abit/13031-studencheskij-klub-kvn.html",
+    "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_arts_collectives",
+    "url": "https://www.usmt.magtu.ru/abit/72-art-platforma-mgtu-im-g-i-nosova.html",
+    "topic": "student_life",
+    "manual_only": true
   }
 ]
