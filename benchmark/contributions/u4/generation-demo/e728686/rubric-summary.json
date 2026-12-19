@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "confirmed_model_calls": 7,
+    "passed": 7,
+    "eligible": 7,
+    "accepted_case_ids": [
+      "demo_01",
+      "demo_02",
+      "demo_03",
+      "demo_04",
+      "demo_05",
+      "demo_06",
+      "demo_07"
+    ],
+    "unchanged_outputs": 8,
+    "transport_failures": 0,
+    "median_ms": 8053,
+    "p95_ms": 15393,
+    "first_client_ms": 15393,
+    "first_ollama_load_ms": 2809.763312,
+    "conflict": "conflict"
+  },
+  {
+    "tag": "qwen2.5:3b",
+    "confirmed_model_calls": 7,
+    "passed": 4,
+    "eligible": 7,
+    "accepted_case_ids": [
+      "demo_01",
+      "demo_03",
+      "demo_04",
+      "demo_05"
+    ],
+    "unchanged_outputs": 8,
+    "transport_failures": 0,
+    "median_ms": 5601,
+    "p95_ms": 11192,
+    "first_client_ms": 11192,
+    "first_ollama_load_ms": 2034.082768,
+    "conflict": "clarify"
+  },
+  {
+    "tag": "gemma3:1b",
+    "confirmed_model_calls": 7,
+    "passed": 1,
+    "eligible": 7,
+    "accepted_case_ids": [
+      "demo_07"
+    ],
+    "unchanged_outputs": 8,
+    "transport_failures": 0,
+    "median_ms": 1599,
+    "p95_ms": 4018,
+    "first_client_ms": 4018,
+    "first_ollama_load_ms": 1284.062346,
+    "conflict": "clarify"
+  }
+]
