@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="362" viewBox="0 0 1040 362">
+<rect width="100%" height="100%" fill="#f3f6f7"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
+<text x="36" y="40" font-size="26">Генерация и отказ в повторном пилоте</text>
+<text x="36" y="70" font-size="14">Открытый RAG • Старый замороженный индекс • Числитель и знаменатель в подписи</text>
+<rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
+<text x="58" y="96" font-size="16">После обновления</text>
+<text x="36" y="136" font-size="16">Ответы (18/22)</text>
+<rect x="304" y="120" width="437.73" height="16" rx="4" fill="#12665f"/>
+<text x="749.7272727272727" y="134" font-size="14">81,82 %</text>
+<text x="36" y="188" font-size="16">Опора на контекст (50/50)</text>
+<rect x="304" y="172" width="535.00" height="16" rx="4" fill="#12665f"/>
+<text x="847.0" y="186" font-size="14">100 %</text>
+<text x="36" y="240" font-size="16">Отказ/уточнение (6/6)</text>
+<rect x="304" y="224" width="535.00" height="16" rx="4" fill="#12665f"/>
+<text x="847.0" y="238" font-size="14">100 %</text>
+<text x="36" y="292" font-size="16">Без тех. сбоя (28/28)</text>
+<rect x="304" y="276" width="535.00" height="16" rx="4" fill="#12665f"/>
+<text x="847.0" y="290" font-size="14">100 %</text>
+</g>
+</svg>

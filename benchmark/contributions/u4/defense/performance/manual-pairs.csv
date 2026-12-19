@@ -1,0 +1,1 @@
+pair_id,case_id,family_id,operator_code,mode,run_id,corpus_digest,elapsed_s,timeout_s,found,assistant_status,assistant_accepted,fallback_s,source_or_rubric,evidence_note

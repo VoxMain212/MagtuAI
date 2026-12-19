@@ -1,0 +1,138 @@
+{
+  "run_id": "u4_retest_20261219t112853z",
+  "is_synthetic": false,
+  "benchmark_digest": "836dc95fe8e1edbaf1185ccbae9d25ef081ab735dac4cb7bf5eaa013a616c36f",
+  "overall": {
+    "cases": 28,
+    "status_counts": {
+      "answered": 21,
+      "clarify": 2,
+      "insufficient": 5
+    },
+    "technical_error_counts": {},
+    "review_coverage": {
+      "numerator": 28,
+      "denominator": 28,
+      "value": 1.0
+    },
+    "missing_review_case_ids": [],
+    "recall_at_5": {
+      "numerator": 20.5,
+      "denominator": 22,
+      "value": 0.9318181818181818
+    },
+    "hit_rate_at_5": {
+      "numerator": 21,
+      "denominator": 22,
+      "value": 0.9545454545454546
+    },
+    "multi_evidence_all_annotated_in_search_at_5": {
+      "numerator": 6,
+      "denominator": 7,
+      "value": 0.8571428571428571
+    },
+    "mrr_at_5": {
+      "numerator": 19.5,
+      "denominator": 22,
+      "value": 0.8863636363636364
+    },
+    "context_recall": {
+      "numerator": 20.5,
+      "denominator": 22,
+      "value": 0.9318181818181818
+    },
+    "multi_evidence_all_annotated_in_context": {
+      "numerator": 6,
+      "denominator": 7,
+      "value": 0.8571428571428571
+    },
+    "correctness": {
+      "numerator": 18,
+      "denominator": 22,
+      "value": 0.8181818181818182
+    },
+    "false_refusals": {
+      "numerator": 1,
+      "denominator": 22,
+      "value": 0.045454545454545456
+    },
+    "faithfulness": {
+      "numerator": 50,
+      "denominator": 50,
+      "value": 1.0
+    },
+    "all_claims_supported": {
+      "numerator": 21,
+      "denominator": 21,
+      "value": 1.0
+    },
+    "hallucinations": {
+      "numerator": 0,
+      "denominator": 28,
+      "value": 0.0
+    },
+    "hallucinations_without_sufficient_answer": {
+      "numerator": 0,
+      "denominator": 6,
+      "value": 0.0
+    },
+    "correct_non_answer_handling": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0
+    },
+    "handling_by_expected_status": {
+      "insufficient": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "clarify": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "conflict": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "unsupported_claims_when_information_missing": {
+      "numerator": 0,
+      "denominator": 4,
+      "value": 0.0
+    },
+    "technical_success_rate": {
+      "numerator": 28,
+      "denominator": 28,
+      "value": 1.0
+    },
+    "technical_failure_rate": {
+      "numerator": 0,
+      "denominator": 28,
+      "value": 0.0
+    },
+    "scenario_success": {
+      "numerator": 24,
+      "denominator": 28,
+      "value": 0.8571428571428571
+    },
+    "nontechnical_server_latency_ms": {
+      "count": 28,
+      "median": 10940.5,
+      "p95": 26006
+    },
+    "fully_correct_answers": {
+      "numerator": 18,
+      "denominator": 22,
+      "value": 0.8181818181818182
+    },
+    "partly_correct_answers": {
+      "numerator": 3,
+      "denominator": 22,
+      "value": 0.13636363636363635,
+      "unclassified_case_ids": []
+    }
+  }
+}

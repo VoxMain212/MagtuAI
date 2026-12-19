@@ -1,0 +1,26 @@
+{
+  "benchmark_version": "u4-7ba72785-v1",
+  "approval": "https://github.com/VoxMain212/MagtuAI/blob/291146bab523930135efec5eb7c60aa1d5a8ec28/docs/acceptance.md",
+  "project_commit": "db6415e328d460e04b1f15caa70fa510fb6dd265",
+  "corpus_commit": "372984b27c1f43d38b7d35283f6dbf17636e06f5",
+  "as_of": "2026-12-19",
+  "knowledge_digest": "7ba7278504f3f53d859ec46499d869e847c7eb97b43a66b4dc6f21727258f448",
+  "dev_count": 30,
+  "holdout_count": 70,
+  "holdout_families": 51,
+  "public_exposed_cases_screened": 179,
+  "direct_question_topics": 10,
+  "known_real_conflicts": 0,
+  "sha256": {
+    "sources": "fd0408849dac8c89415c1cd19b0b8cfaffbf1144433eac4ed2bf592de11d3e70",
+    "chunks": "f3f6ee27f3b31ac643894b727b9fbb2739949b6857d71b1112633d30f6d7cef6",
+    "dev": "62d1caf3fcf7db1a42a27c54d069156621d0db31c7b822fb736ec0c49ae63182",
+    "holdout": "8718f5012d230604412a62d335b3cdd6eb41e6f74660e89c97b2cefa6368d411",
+    "public_inventory": "2d457ca4e34b415b8f7449d7004a98ad75108a53af67f11f19de03bf89a8a461"
+  },
+  "benchmark_commit": "dcacf28b187513db78001746e4b17b7b1312ce7b",
+  "frozen_at": "2026-12-19T12:13:54.811212+00:00",
+  "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "prompt_version": "magtu-nosov-grounded-v3"
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470">
+<rect width="100%" height="100%" fill="#f3f6f7"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
+<text x="36" y="40" font-size="26">Поиск в открытой и закрытой выборках</text>
+<text x="36" y="70" font-size="14">Один утверждённый снимок • Разные выборки и состав вопросов</text>
+<rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
+<text x="58" y="96" font-size="16">Открытый dev (n=30)</text>
+<rect x="254" y="84" width="16" height="12" rx="3" fill="#417eab"/>
+<text x="276" y="96" font-size="16">Закрытый тест (n=70)</text>
+<text x="36" y="136" font-size="16">Recall@5</text>
+<rect x="304" y="120" width="535.00" height="16" rx="4" fill="#12665f"/>
+<text x="847.0" y="134" font-size="14">100 %</text>
+<rect x="304" y="147" width="508.25" height="16" rx="4" fill="#417eab"/>
+<text x="820.25" y="161" font-size="14">95 %</text>
+<text x="36" y="215" font-size="16">MRR@5</text>
+<rect x="304" y="199" width="513.60" height="16" rx="4" fill="#12665f"/>
+<text x="825.6" y="213" font-size="14">96 %</text>
+<rect x="304" y="226" width="498.22" height="16" rx="4" fill="#417eab"/>
+<text x="810.21875" y="240" font-size="14">93,12 %</text>
+<text x="36" y="294" font-size="16">HitRate@5</text>
+<rect x="304" y="278" width="535.00" height="16" rx="4" fill="#12665f"/>
+<text x="847.0" y="292" font-size="14">100 %</text>
+<rect x="304" y="305" width="508.25" height="16" rx="4" fill="#417eab"/>
+<text x="820.25" y="319" font-size="14">95 %</text>
+<text x="36" y="373" font-size="16">Context Recall</text>
+<rect x="304" y="357" width="535.00" height="16" rx="4" fill="#12665f"/>
+<text x="847.0" y="371" font-size="14">100 %</text>
+<rect x="304" y="384" width="508.25" height="16" rx="4" fill="#417eab"/>
+<text x="820.25" y="398" font-size="14">95 %</text>
+</g>
+</svg>

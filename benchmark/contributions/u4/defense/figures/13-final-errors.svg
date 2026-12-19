@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="414" viewBox="0 0 1040 414">
+<rect width="100%" height="100%" fill="#f3f6f7"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
+<text x="36" y="40" font-size="26">Где возникли незачтённые случаи</text>
+<text x="36" y="70" font-size="14">Закрытый набор • Один первичный диагноз на неуспешный кейс</text>
+<rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
+<text x="58" y="96" font-size="16">Наблюдения</text>
+<text x="36" y="136" font-size="16">Технический сбой</text>
+<rect x="304" y="120" width="535.00" height="16" rx="4" fill="#12665f"/>
+<text x="847.0" y="134" font-size="14">8 кейсов</text>
+<text x="36" y="188" font-size="16">Поиск</text>
+<rect x="304" y="172" width="133.75" height="16" rx="4" fill="#12665f"/>
+<text x="445.75" y="186" font-size="14">2 кейсов</text>
+<text x="36" y="240" font-size="16">Передача контекста</text>
+<rect x="304" y="224" width="0.00" height="16" rx="4" fill="#12665f"/>
+<text x="312" y="238" font-size="14">0 кейсов</text>
+<text x="36" y="292" font-size="16">Генерация и критерии</text>
+<rect x="304" y="276" width="535.00" height="16" rx="4" fill="#12665f"/>
+<text x="847.0" y="290" font-size="14">8 кейсов</text>
+<text x="36" y="344" font-size="16">Отказ / уточнение</text>
+<rect x="304" y="328" width="200.62" height="16" rx="4" fill="#12665f"/>
+<text x="512.625" y="342" font-size="14">3 кейсов</text>
+</g>
+</svg>

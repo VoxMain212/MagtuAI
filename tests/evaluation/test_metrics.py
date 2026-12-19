@@ -67,7 +67,7 @@ class ScoreRunTests(unittest.TestCase):
         )
 
     def test_manual_arithmetic_and_split(self):
-        a = self.case("first", relevant_chunk_ids=["example_schedule_01", "second_relevant"])
+        a = self.case("first", category="multi_evidence", relevant_chunk_ids=["example_schedule_01", "second_relevant"])
         b = self.case("missing", split="holdout")
         c = self.case("refusal", expected="insufficient", split="holdout", topic=None)
         d = self.case("false_refusal", split="holdout")
@@ -99,6 +99,11 @@ class ScoreRunTests(unittest.TestCase):
         self.assertAlmostEqual(group["recall_at_5"]["value"], 1 / 6)
         self.assertAlmostEqual(group["mrr_at_5"]["value"], 1 / 6)
         self.assertAlmostEqual(group["context_recall"]["value"], 1 / 6)
+        self.assertEqual(group["hit_rate_at_5"], {"numerator": 1, "denominator": 3, "value": 1 / 3})
+        self.assertEqual(group["multi_evidence_all_annotated_in_search_at_5"]["value"], 0)
+        self.assertEqual(group["multi_evidence_all_annotated_in_context"]["denominator"], 1)
+        self.assertEqual(group["technical_success_rate"]["value"], .6)
+        self.assertEqual(group["unsupported_claims_when_information_missing"]["value"], 0)
         self.assertEqual(group["correctness"]["value"], 0)
         self.assertAlmostEqual(group["false_refusals"]["value"], 1 / 3)
         self.assertEqual(group["faithfulness"]["value"], 0.5)

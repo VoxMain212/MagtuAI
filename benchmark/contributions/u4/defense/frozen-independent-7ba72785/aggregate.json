@@ -1,0 +1,323 @@
+{
+  "run_id": "u4_defense_20261219_121620_474146",
+  "benchmark_digest": "8718f5012d230604412a62d335b3cdd6eb41e6f74660e89c97b2cefa6368d411",
+  "manifest": {
+    "run_id": "u4_defense_20261219_121620_474146",
+    "contract_version": "1.0.0",
+    "started_at": "2026-12-19T12:16:20.474146+00:00",
+    "as_of": "2026-12-19",
+    "code_commit": "db6415e328d460e04b1f15caa70fa510fb6dd265",
+    "knowledge_digest": "7ba7278504f3f53d859ec46499d869e847c7eb97b43a66b4dc6f21727258f448",
+    "benchmark_digest": "8718f5012d230604412a62d335b3cdd6eb41e6f74660e89c97b2cefa6368d411",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "python_version": "3.12.16",
+    "sqlite_version": "3.55.0",
+    "ollama_version": "0.40.23",
+    "prompt_version": "magtu-nosov-grounded-v3",
+    "is_synthetic": false,
+    "hardware": "{\"os\": \"Linux-6.18.64-x86_64-with-glibc2.41\", \"arch\": \"x86_64\", \"cpu\": \"AMD EPYC 9V45 96-Core Processor\", \"logical\": 9, \"physical\": 9, \"affinity\": 9, \"ram_bytes\": 10451402752}",
+    "settings": {
+      "k": 5,
+      "context_max_chars": 4000,
+      "model_context_tokens": 8192,
+      "max_output_tokens": 400,
+      "temperature": 0,
+      "timeout_seconds": 420
+    }
+  },
+  "paired_human_review": "pending; no results represented here",
+  "scope": "untuned frozen holdout, human-independent review not yet performed; U4 AI-assisted scoring",
+  "raw_sha256": {
+    "cases.jsonl": "8718f5012d230604412a62d335b3cdd6eb41e6f74660e89c97b2cefa6368d411",
+    "observations.jsonl": "4969211edb001a53178cec7a77c2828480fce88a05a93ef8d715349c7869782d",
+    "failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timings.jsonl": "be455fc511473890b3e21bcf8affb1aba756857a3a28c4d3727daec355746fef",
+    "run.json": "6dbb56537dee6686f6e12c841d1c051a1eb9208e66ba6bdaa2eef1362076184a",
+    "health.json": "a0a02a1dbace94a205aed3489d2134ebc0789dcdc881e35e7ae56d5526fd18ed"
+  },
+  "overall": {
+    "cases": 70,
+    "status_counts": {
+      "answered": 34,
+      "clarify": 1,
+      "insufficient": 27,
+      "unavailable": 8
+    },
+    "technical_error_counts": {
+      "invalid_output": 7,
+      "model_unavailable": 1
+    },
+    "review_coverage": {
+      "numerator": 62,
+      "denominator": 62,
+      "value": 1.0
+    },
+    "recall_at_5": {
+      "numerator": 38.0,
+      "denominator": 40,
+      "value": 0.95
+    },
+    "hit_rate_at_5": {
+      "numerator": 38,
+      "denominator": 40,
+      "value": 0.95
+    },
+    "multi_evidence_all_annotated_in_search_at_5": {
+      "numerator": 14,
+      "denominator": 15,
+      "value": 0.9333333333333333
+    },
+    "mrr_at_5": {
+      "numerator": 37.25,
+      "denominator": 40,
+      "value": 0.93125
+    },
+    "context_recall": {
+      "numerator": 38.0,
+      "denominator": 40,
+      "value": 0.95
+    },
+    "multi_evidence_all_annotated_in_context": {
+      "numerator": 14,
+      "denominator": 15,
+      "value": 0.9333333333333333
+    },
+    "correctness": {
+      "numerator": 27,
+      "denominator": 40,
+      "value": 0.675
+    },
+    "false_refusals": {
+      "numerator": 5,
+      "denominator": 40,
+      "value": 0.125
+    },
+    "faithfulness": {
+      "numerator": 130,
+      "denominator": 130,
+      "value": 1.0
+    },
+    "all_claims_supported": {
+      "numerator": 33,
+      "denominator": 33,
+      "value": 1.0
+    },
+    "hallucinations": {
+      "numerator": 0,
+      "denominator": 70,
+      "value": 0.0
+    },
+    "hallucinations_without_sufficient_answer": {
+      "numerator": 0,
+      "denominator": 30,
+      "value": 0.0
+    },
+    "correct_non_answer_handling": {
+      "numerator": 22,
+      "denominator": 30,
+      "value": 0.7333333333333333
+    },
+    "handling_by_expected_status": {
+      "insufficient": {
+        "numerator": 22,
+        "denominator": 23,
+        "value": 0.9565217391304348
+      },
+      "clarify": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "conflict": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "unsupported_claims_when_information_missing": {
+      "numerator": 0,
+      "denominator": 23,
+      "value": 0.0
+    },
+    "technical_success_rate": {
+      "numerator": 62,
+      "denominator": 70,
+      "value": 0.8857142857142857
+    },
+    "technical_failure_rate": {
+      "numerator": 8,
+      "denominator": 70,
+      "value": 0.11428571428571428
+    },
+    "scenario_success": {
+      "numerator": 49,
+      "denominator": 70,
+      "value": 0.7
+    },
+    "nontechnical_server_latency_ms": {
+      "count": 62,
+      "median": 12638.0,
+      "p95": 25173
+    },
+    "fully_correct_answers": {
+      "numerator": 27,
+      "denominator": 40,
+      "value": 0.675
+    },
+    "partly_correct_answers": {
+      "numerator": 4,
+      "denominator": 40,
+      "value": 0.1
+    }
+  },
+  "failed_case_primary_diagnoses": {
+    "generation_or_rubric_with_full_context": 8,
+    "nonanswer_action_or_unsupported_claim": 3,
+    "retrieval_missing_annotated": 2,
+    "technical": 8
+  },
+  "by_category": {
+    "ambiguous": {
+      "actual_answered": 2,
+      "hallucination": 0,
+      "technical": 5,
+      "total": 7
+    },
+    "direct": {
+      "actual_answered": 19,
+      "actual_insufficient": 3,
+      "hallucination": 0,
+      "pass": 18,
+      "technical": 1,
+      "total": 23
+    },
+    "kb_gap": {
+      "actual_clarify": 1,
+      "actual_insufficient": 14,
+      "hallucination": 0,
+      "pass": 14,
+      "total": 15
+    },
+    "multi_evidence": {
+      "actual_answered": 11,
+      "actual_insufficient": 2,
+      "hallucination": 0,
+      "pass": 8,
+      "technical": 2,
+      "total": 15
+    },
+    "out_of_scope": {
+      "actual_insufficient": 8,
+      "hallucination": 0,
+      "pass": 8,
+      "total": 8
+    },
+    "rephrased": {
+      "actual_answered": 2,
+      "hallucination": 0,
+      "pass": 1,
+      "total": 2
+    }
+  },
+  "context_size": {
+    "traced_observations": 70,
+    "empty": 4,
+    "chunk_count_max": 5,
+    "text_chars_min": 0,
+    "text_chars_median": 999.5,
+    "text_chars_max": 2361
+  },
+  "performance": {
+    "machine": "cloud",
+    "hardware": {
+      "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "logical": 9,
+      "physical": 9,
+      "affinity": 9,
+      "ram_bytes": 10451402752
+    },
+    "startup_to_health_ready_ms": 758,
+    "model_disk_bytes_ollama": 2497293803,
+    "effective_ollama_options": {
+      "temperature": 0,
+      "num_ctx": 8192,
+      "num_predict": 400,
+      "num_gpu": 0
+    },
+    "client_timeout_seconds": 430,
+    "sampling_wait_seconds": 0.25,
+    "memory_measure": "PSS",
+    "memory_scope": "local API + Ollama + probe + descendants",
+    "ram_bytes": {
+      "idle_loaded": {
+        "n": 19,
+        "mean": 4548506624,
+        "median": 4548506624,
+        "p95_nearest_rank": 4548506624,
+        "min": 4548506624,
+        "max": 4548506624
+      },
+      "idle_unloaded": {
+        "n": 20,
+        "mean": 74346700.8,
+        "median": 74388480.0,
+        "p95_nearest_rank": 74388480,
+        "min": 73552896,
+        "max": 74388480
+      },
+      "workload": {
+        "n": 3761,
+        "mean": 6126190320.821058,
+        "median": 6128386048,
+        "p95_nearest_rank": 8090696704,
+        "min": 56125440,
+        "max": 8374558720
+      }
+    },
+    "attempts": 70,
+    "first_http_ms": 36139,
+    "technical_failures": 8,
+    "group_ms": {
+      "model_confirmed": {
+        "n": 58,
+        "mean": 15137.206896551725,
+        "median": 13869.0,
+        "p95_nearest_rank": 25212,
+        "min": 4497,
+        "max": 36139
+      },
+      "model_warm": {
+        "n": 57,
+        "mean": 14768.754385964912,
+        "median": 13316,
+        "p95_nearest_rank": 25174,
+        "min": 4497,
+        "max": 28765
+      },
+      "technical_failure": {
+        "n": 8,
+        "mean": 25536.5,
+        "median": 29357.0,
+        "p95_nearest_rank": 46758,
+        "min": 400,
+        "max": 46758
+      },
+      "program_without_context": {
+        "n": 4,
+        "mean": 1,
+        "median": 1.0,
+        "p95_nearest_rank": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "first_confirmed_model": {
+      "first_confirmed_model_http_ms": 36139,
+      "model_load_ms": 6833.602142,
+      "technical": false
+    }
+  }
+}

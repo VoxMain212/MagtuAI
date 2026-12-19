@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="391" viewBox="0 0 1040 391">
+<rect width="100%" height="100%" fill="#f3f6f7"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
+<text x="36" y="40" font-size="26">Время ответа трёх моделей</text>
+<text x="36" y="70" font-size="14">Сравнение v3 • 7 подтверждённых генераций на модель • CPU облака</text>
+<rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
+<text x="58" y="96" font-size="16">Медиана</text>
+<rect x="254" y="84" width="16" height="12" rx="3" fill="#417eab"/>
+<text x="276" y="96" font-size="16">p95</text>
+<text x="36" y="136" font-size="16">Qwen3 4B</text>
+<rect x="304" y="120" width="279.89" height="16" rx="4" fill="#12665f"/>
+<text x="591.8905346586112" y="134" font-size="14">8,05 с</text>
+<rect x="304" y="147" width="535.00" height="16" rx="4" fill="#417eab"/>
+<text x="847.0" y="161" font-size="14">15,39 с</text>
+<text x="36" y="215" font-size="16">Qwen2.5 3B</text>
+<rect x="304" y="199" width="194.67" height="16" rx="4" fill="#12665f"/>
+<text x="506.6686805690898" y="213" font-size="14">5,6 с</text>
+<rect x="304" y="226" width="388.99" height="16" rx="4" fill="#417eab"/>
+<text x="700.9898005586955" y="240" font-size="14">11,19 с</text>
+<text x="36" y="294" font-size="16">Gemma 3 1B</text>
+<rect x="304" y="278" width="55.57" height="16" rx="4" fill="#12665f"/>
+<text x="367.5749366595206" y="292" font-size="14">1,6 с</text>
+<rect x="304" y="305" width="139.65" height="16" rx="4" fill="#417eab"/>
+<text x="451.649840836744" y="319" font-size="14">4,02 с</text>
+</g>
+</svg>

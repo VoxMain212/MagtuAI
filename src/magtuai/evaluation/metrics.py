@@ -77,12 +77,14 @@ def _summarize(cases, observations, failures, reviews):
             relevant = set(case["relevant_chunk_ids"])
             first_hits = [hit for hit in trace.get("hits", []) if hit["rank"] <= 5]
             matched = [hit for hit in first_hits if hit["chunk_id"] in relevant]
+            counters["hits"] += bool(matched)
             counters["recall"] += len({hit["chunk_id"] for hit in matched}) / len(relevant)
             counters["mrr"] += 1 / min(hit["rank"] for hit in matched) if matched else 0
             context_hits = set(trace.get("context_chunk_ids", [])) & relevant
             counters["context_recall"] += len(context_hits) / len(relevant)
             if case["category"] == "multi_evidence":
                 counters["multi"] += 1
+                counters["multi_all_annotated_in_search"] += {hit["chunk_id"] for hit in matched} == relevant
                 counters["multi_all_annotated"] += context_hits == relevant
             if status == "answered":
                 if review is None or review["correctness"] is None:
@@ -94,6 +96,9 @@ def _summarize(cases, observations, failures, reviews):
         else:
             group = refusal_groups[expected]
             group["eligible"] += 1
+            if expected == "insufficient" and not technical:
+                group["unreviewed_hallucination"] += review is None
+                group["hallucinated"] += bool(review and review["has_hallucination"])
             if status == expected:
                 group["unknown"] += review is None
                 if review is not None and review["handling_correct"]:
@@ -125,6 +130,8 @@ def _summarize(cases, observations, failures, reviews):
         "review_coverage": _ratio(c["reviewed"], c["reviewable"]),
         "missing_review_case_ids": needs_review,
         "recall_at_5": _ratio(c["recall"], c["sufficient"]),
+        "hit_rate_at_5": _ratio(c["hits"], c["sufficient"]),
+        "multi_evidence_all_annotated_in_search_at_5": _ratio(c["multi_all_annotated_in_search"], c["multi"]),
         "mrr_at_5": _ratio(c["mrr"], c["sufficient"]),
         "context_recall": _ratio(c["context_recall"], c["sufficient"]),
         "multi_evidence_all_annotated_in_context": _ratio(c["multi_all_annotated"], c["multi"]),
@@ -144,6 +151,11 @@ def _summarize(cases, observations, failures, reviews):
             status: _ratio(group["correct"], group["eligible"], complete=not group["unknown"])
             for status, group in refusal_groups.items()
         },
+        "unsupported_claims_when_information_missing": _ratio(
+            refusal_groups["insufficient"]["hallucinated"], refusal_groups["insufficient"]["eligible"],
+            complete=not refusal_groups["insufficient"]["unreviewed_hallucination"],
+        ),
+        "technical_success_rate": _ratio(len(cases)-c["technical"], len(cases)),
         "technical_failure_rate": _ratio(c["technical"], len(cases)),
         "scenario_success": _ratio(
             c["successful"], len(cases), complete=not (c["unknown_correctness"] or c["unknown_handling"]),

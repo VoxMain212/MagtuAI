@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="312" viewBox="0 0 1040 312">
+<rect width="100%" height="100%" fill="#f3f6f7"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
+<text x="36" y="40" font-size="26">Повтор открытого пилота</text>
+<text x="36" y="70" font-size="14">Те же 28 вопросов и тот же индекс • b8d2230d</text>
+<rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
+<text x="58" y="96" font-size="16">До</text>
+<rect x="254" y="84" width="16" height="12" rx="3" fill="#417eab"/>
+<text x="276" y="96" font-size="16">После</text>
+<text x="36" y="136" font-size="16">Успешные сценарии</text>
+<rect x="304" y="120" width="324.82" height="16" rx="4" fill="#12665f"/>
+<text x="636.8214285714286" y="134" font-size="14">17 из 28</text>
+<rect x="304" y="147" width="458.57" height="16" rx="4" fill="#417eab"/>
+<text x="770.5714285714286" y="161" font-size="14">24 из 28</text>
+<text x="36" y="215" font-size="16">Технические сбои</text>
+<rect x="304" y="199" width="114.64" height="16" rx="4" fill="#12665f"/>
+<text x="426.6428571428571" y="213" font-size="14">6 из 28</text>
+<rect x="304" y="226" width="0.00" height="16" rx="4" fill="#417eab"/>
+<text x="312" y="240" font-size="14">0 из 28</text>
+</g>
+</svg>
