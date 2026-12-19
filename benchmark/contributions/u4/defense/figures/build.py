@@ -89,12 +89,44 @@ def build(out):
         chart(out,"09-memory","Память при одинаковой нагрузке","Суммарный PSS API, Ollama, runner и наблюдателя • Только Linux-облако",
               tags,"GiB",[(label,[r[ph][stat]/2**30 for r in mem]) for label,ph,stat in
                            (("Пик нагрузки","workload","max"),("Загруженный простой","idle_loaded","median"))])
-    with (DEF/"economics"/"scenarios.csv").open(encoding="utf-8") as f:
+    econ=DEF/"economics"/"approved-open-scenarios.csv"
+    econ=econ if econ.exists() else DEF/"economics"/"scenarios.csv"
+    with econ.open(encoding="utf-8") as f:
         rows=list(DictReader(f))
-    chart(out,"10-economics","Прогнозная цена одной попытки","Не фактический бюджет. Три набора допущений, рубли на запрос",
+    anchor=float(rows[0]["warm_service_s"])
+    chart(out,"10-economics","Прогнозная цена одной попытки",
+          f"Рубли на запрос • Сценарий при среднем {anchor:.2f} с, не фактический бюджет".replace(".",","),
           ["100 запросов/сутки","500 запросов/сутки","1000 запросов/сутки"],"₽",
           [(label,[float(r["local_rub_attempt"]) for r in rows if r["scenario"]==scope])
            for label,scope in (("Базовый","base"),("Консервативный","conservative"),("Оптимистичный","optimistic"))])
+
+    freeze=DEF/"frozen-independent-7ba72785"/"aggregate.json"
+    if freeze.exists():
+        a=j(DEF/"approved-open-7ba72785-2026-12-19"/"score-overall.json")["overall"]
+        closed=j(freeze)
+        b=closed["overall"]
+        scope="Один утверждённый снимок • Разные выборки и состав вопросов"
+        search=[("Recall@5","recall_at_5"),("MRR@5","mrr_at_5"),
+                ("HitRate@5","hit_rate_at_5"),("Context Recall","context_recall")]
+        qa=[("Правильные ответы","correctness"),("Опора на контекст","faithfulness"),
+            ("Отказ и уточнение","correct_non_answer_handling"),("Успешные сценарии","scenario_success")]
+        for n,title,items in (("11-final-search","Поиск в открытой и закрытой выборках",search),
+                              ("12-final-quality","Качество RAG на утверждённой версии",qa)):
+            chart(out,n,title,scope,[label for label,_ in items],"%",[
+              (f"Открытый dev (n={a['cases']})", [100*a[k]["value"] for _,k in items]),
+              (f"Закрытый тест (n={b['cases']})", [100*b[k]["value"] for _,k in items])],100)
+        rc=closed["failed_case_primary_diagnoses"]
+        err=[("Технический сбой","technical"),("Поиск","retrieval_missing_annotated"),
+             ("Передача контекста","context_missing_annotated"),("Генерация и критерии","generation_or_rubric_with_full_context"),
+             ("Отказ / уточнение","nonanswer_action_or_unsupported_claim")]
+        chart(out,"13-final-errors","Где возникли незачтённые случаи","Закрытый набор • Один первичный диагноз на неуспешный кейс",
+              [label for label,_ in err],"кейсов",[("Наблюдения",[rc.get(k,0) for _,k in err])])
+        names=["Открытый dev","Закрытый набор"]
+        ap=j(DEF/"approved-open-7ba72785-2026-12-19"/"summary.json")["group_ms"]["model_warm"]
+        bp=closed["performance"]["group_ms"]["model_warm"]
+        chart(out,"14-final-cpu","Тёплый отклик реального RAG","Только подтверждённые успешные генерации • Linux-облако",
+              names,"с",[("Медиана",[v["median"]/1000 for v in (ap,bp)]),
+                          ("p95",[v["p95_nearest_rank"]/1000 for v in (ap,bp)])])
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

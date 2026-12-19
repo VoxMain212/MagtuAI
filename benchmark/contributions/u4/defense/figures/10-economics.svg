@@ -2,7 +2,7 @@
 <rect width="100%" height="100%" fill="#f3f6f7"/>
 <g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
 <text x="36" y="40" font-size="26">Прогнозная цена одной попытки</text>
-<text x="36" y="70" font-size="14">Не фактический бюджет. Три набора допущений, рубли на запрос</text>
+<text x="36" y="70" font-size="14">Рубли на запрос • Сценарий при среднем 18,30 с, не фактический бюджет</text>
 <rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
 <text x="58" y="96" font-size="16">Базовый</text>
 <rect x="254" y="84" width="16" height="12" rx="3" fill="#417eab"/>
@@ -10,25 +10,25 @@
 <rect x="472" y="84" width="16" height="12" rx="3" fill="#c26735"/>
 <text x="494" y="96" font-size="16">Оптимистичный</text>
 <text x="36" y="136" font-size="16">100 запросов/сутки</text>
-<rect x="304" y="120" width="191.18" height="16" rx="4" fill="#12665f"/>
-<text x="503.1824473794816" y="134" font-size="14">3,22 ₽</text>
+<rect x="304" y="120" width="191.19" height="16" rx="4" fill="#12665f"/>
+<text x="503.1932829839717" y="134" font-size="14">3,22 ₽</text>
 <rect x="304" y="147" width="535.00" height="16" rx="4" fill="#417eab"/>
-<text x="847.0" y="161" font-size="14">9,01 ₽</text>
-<rect x="304" y="174" width="89.82" height="16" rx="4" fill="#c26735"/>
-<text x="401.8210099154218" y="188" font-size="14">1,51 ₽</text>
+<text x="847.0" y="161" font-size="14">9,02 ₽</text>
+<rect x="304" y="174" width="89.83" height="16" rx="4" fill="#c26735"/>
+<text x="401.82949933596285" y="188" font-size="14">1,51 ₽</text>
 <text x="36" y="242" font-size="16">500 запросов/сутки</text>
-<rect x="304" y="226" width="38.31" height="16" rx="4" fill="#12665f"/>
-<text x="350.31218794735696" y="240" font-size="14">0,65 ₽</text>
-<rect x="304" y="253" width="107.16" height="16" rx="4" fill="#417eab"/>
-<text x="419.1580517535991" y="267" font-size="14">1,81 ₽</text>
-<rect x="304" y="280" width="18.01" height="16" rx="4" fill="#c26735"/>
-<text x="330.00579454982096" y="294" font-size="14">0,3 ₽</text>
+<rect x="304" y="226" width="38.35" height="16" rx="4" fill="#12665f"/>
+<text x="350.3484859618271" y="240" font-size="14">0,65 ₽</text>
+<rect x="304" y="253" width="107.23" height="16" rx="4" fill="#417eab"/>
+<text x="419.2293140588597" y="267" font-size="14">1,81 ₽</text>
+<rect x="304" y="280" width="18.03" height="16" rx="4" fill="#c26735"/>
+<text x="330.02624567215565" y="294" font-size="14">0,3 ₽</text>
 <text x="36" y="348" font-size="16">1000 запросов/сутки</text>
-<rect x="304" y="332" width="19.20" height="16" rx="4" fill="#12665f"/>
-<text x="331.20340551834136" y="346" font-size="14">0,32 ₽</text>
-<rect x="304" y="359" width="57.03" height="16" rx="4" fill="#417eab"/>
-<text x="369.0309797087897" y="373" font-size="14">0,96 ₽</text>
-<rect x="304" y="386" width="9.03" height="16" rx="4" fill="#c26735"/>
-<text x="321.0288926291209" y="400" font-size="14">0,15 ₽</text>
+<rect x="304" y="332" width="19.24" height="16" rx="4" fill="#12665f"/>
+<text x="331.2428863340591" y="346" font-size="14">0,32 ₽</text>
+<rect x="304" y="359" width="82.68" height="16" rx="4" fill="#417eab"/>
+<text x="394.6769904050731" y="373" font-size="14">1,39 ₽</text>
+<rect x="304" y="386" width="9.05" height="16" rx="4" fill="#c26735"/>
+<text x="321.0508389641798" y="400" font-size="14">0,15 ₽</text>
 </g>
 </svg>
