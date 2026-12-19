@@ -128,7 +128,7 @@ def _source_excerpt(quote: str, source: str) -> str:
         return quote
     flattened = source.replace("\n", " ")
     start = flattened.find(quote)
-    if start < 0 and re.match(r"[А-ЯЁ][а-яё]", quote):
+    if start < 0 and re.match(r"(?:[А-ЯЁ][а-яё]|[ВКСУО] [а-яё])", quote):
         # A sentence taken from after a colon may be capitalized by the model.
         start = flattened.find(": " + quote[0].lower() + quote[1:])
         if start >= 0:

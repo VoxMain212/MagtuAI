@@ -54,6 +54,15 @@ class GenerationPolicyTests(unittest.TestCase):
         raw["evidence"][0]["quote"] = "Вторую попытку принимает преподаватель."
         self.check_error(json.dumps(raw), "evidence")
 
+    def test_one_letter_preposition_after_colon_preserves_exact_source(self):
+        self.context[0]["text"] = "Инструкция: в строке поиска укажите название."
+        raw = {"status": "answered", "text": "test", "evidence": [
+            {"chunk_id": "help", "quote": "В строке поиска укажите название."}]}
+        result = self.generate(json.dumps(raw))
+        self.assertEqual(result["evidence"][0]["quote"], "в строке поиска укажите название.")
+        raw["evidence"][0]["quote"] = "В строке поиска укажите пароль."
+        self.check_error(json.dumps(raw), "evidence")
+
     def test_whole_record_recovery_never_rewrites_numbers_or_negation(self):
         source = ("Заявления студентов о выдаче документов принимаются в ауд.301 главного "
                   "корпуса в с понедельника до среды. В выходные отдел не работает.")
