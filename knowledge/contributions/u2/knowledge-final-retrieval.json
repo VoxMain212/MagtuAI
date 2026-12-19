@@ -1,0 +1,170 @@
+{
+  "fixture": "benchmark/contributions/u4/corpus-pilot-2026-12-18/cases.jsonl",
+  "baseline_commit": "291146bab523930135efec5eb7c60aa1d5a8ec28",
+  "candidate_data_commit": "2f8c20c0c01f02c8ff22a6b1f69048bd9ad604a3",
+  "baseline": {
+    "digest": "7ba7278504f3f53d859ec46499d869e847c7eb97b43a66b4dc6f21727258f448",
+    "k": 5,
+    "annotated_cases": 22,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9545454545454546,
+    "cases_with_a_hit": 22,
+    "cases_with_first_rank": 20,
+    "cases_with_all_hits": 22
+  },
+  "candidate": {
+    "digest": "c3b09da76429d2e09142e72e92d2483c96c028faf9c8ae709c2ee62e58f87a58",
+    "k": 5,
+    "annotated_cases": 22,
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9545454545454546,
+    "cases_with_a_hit": 22,
+    "cases_with_first_rank": 20,
+    "cases_with_all_hits": 22
+  },
+  "matched_ranks": [
+    {
+      "case_id": "u4_pilot_01",
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "case_id": "u4_pilot_02",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_03",
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "case_id": "u4_pilot_04",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_05",
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "case_id": "u4_pilot_06",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_07",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_08",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_09",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_10",
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "case_id": "u4_pilot_11",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_12",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_13",
+      "ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_14",
+      "ranks": [
+        1,
+        3
+      ]
+    },
+    {
+      "case_id": "u4_pilot_15",
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_16",
+      "ranks": [
+        1,
+        3
+      ]
+    },
+    {
+      "case_id": "u4_pilot_17",
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "case_id": "u4_pilot_18",
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "case_id": "u4_pilot_19",
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "case_id": "u4_pilot_20",
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "case_id": "u4_pilot_21",
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "case_id": "u4_pilot_22",
+      "ranks": [
+        1
+      ]
+    }
+  ]
+}
