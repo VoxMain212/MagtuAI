@@ -179,6 +179,20 @@ def execute(a, tag, folder, hw):
         start_ms = round((time.monotonic() - launched) * 1000)
         if request(p1, "/api/ps")["models"]:
             raise ValueError("Cold test requires no loaded weights")
+        expected = getattr(a, "expected_freeze", None)
+        if expected is not None:
+            runtime = expected["runtime"]
+            effective = h["options"] | {"k": 5, "context_max_chars": 4000}
+            if (h["prompt_version"] != expected["prompt_version"]
+                    or model["digest"] != expected["model_digest"]
+                    or effective != expected["options"]
+                    or platform.python_version() != runtime["python_version"]
+                    or sqlite3.sqlite_version != runtime["sqlite_version"]
+                    or request(p1, "/api/version")["version"] != runtime["ollama_version"]
+                    or hw["cpu"] != runtime["cpu"] or hw["os"] != runtime["os"]
+                    or abs(hw["ram_bytes"] / 2**30 - runtime["ram_gib"]) > .01
+                    or runtime["num_parallel"] != 1):
+                raise ValueError("Actual environment differs from frozen manifest")
         suite_digest = sha256(a.suite.read_bytes()).hexdigest()
         digest = a.knowledge_digest or sha256(json.dumps(
             {c["chunk_id"]: c["text"] for r in read_rows(a.suite) for c in r["context"]},
