@@ -1,21 +1,21 @@
 {
-  "main_commit": "e72868690619a44fa2a9c762e1e3a5147b3c3447",
-  "corpus_commit": "0b8048a",
+  "main_commit": "db6415e328d460e04b1f15caa70fa510fb6dd265",
+  "corpus_commit": "372984b27c1f43d38b7d35283f6dbf17636e06f5",
   "as_of": "2026-12-19",
-  "knowledge_digest": "c92144eeab05825990e31e1b820b6ccd2695ae687cbc48ce526484563a7db1ad",
-  "nominal_active_sources": 48,
-  "nominal_active_chunks": 256,
+  "knowledge_digest": "7ba7278504f3f53d859ec46499d869e847c7eb97b43a66b4dc6f21727258f448",
+  "nominal_active_sources": 49,
+  "nominal_active_chunks": 257,
   "scope_excluded_source_ids": [
     "u2_library"
   ],
-  "potentially_in_scope_active_sources": 47,
-  "potentially_in_scope_active_chunks": 255,
+  "potentially_in_scope_active_sources": 48,
+  "potentially_in_scope_active_chunks": 256,
   "method": "technical inventory by Source.topic; evidence usable across topics; scope exclusion was audited for filial library only; 50 independent information needs manually assessed",
   "overall": {
     "needs": 50,
     "fully": 24,
-    "partial": 19,
-    "absent": 7,
+    "partial": 20,
+    "absent": 6,
     "strict_coverage": 0.48
   },
   "by_topic": [
@@ -129,14 +129,14 @@
     },
     {
       "topic": "student_life",
-      "active_sources": 5,
-      "active_chunks": 9,
-      "main_scope_sources": 5,
-      "main_scope_chunks": 9,
+      "active_sources": 6,
+      "active_chunks": 10,
+      "main_scope_sources": 6,
+      "main_scope_chunks": 10,
       "needs": 5,
       "fully": 1,
-      "partial": 2,
-      "absent": 2,
+      "partial": 3,
+      "absent": 1,
       "strict_coverage": 0.2
     }
   ]

@@ -49,11 +49,13 @@ def chart(out, file, title, foot, labels, units, series, limit=None):
 
 def build(out):
     out.mkdir(parents=True,exist_ok=True)
-    cov=j(DEF/"coverage"/"by-topic.json")["by_topic"]
+    inventory=j(DEF/"coverage"/"by-topic.json")
+    cov=inventory["by_topic"]
+    snap=inventory["knowledge_digest"][:8]
     labels=[TOPIC[r["topic"]] for r in cov]
-    chart(out,"01-topics","Активные источники по десяти темам","Снимок c92144ee, 19.12.2026 • Техническая инвентаризация",labels,"",
+    chart(out,"01-topics","Активные источники по десяти темам",f"Снимок {snap}, 19.12.2026 • Техническая инвентаризация",labels,"",
           [("Источники",[r["active_sources"] for r in cov])])
-    chart(out,"02-needs","Что покрывают материалы МГТУ","Снимок c92144ee • 50 потребностей, по пять на направление",labels,"из 5",
+    chart(out,"02-needs","Что покрывают материалы МГТУ",f"Снимок {snap} • 50 потребностей, по пять на направление",labels,"из 5",
           [(ru,[r[k] for r in cov]) for ru,k in (("Полностью","fully"),("Частично","partial"),("Отсутствует","absent"))],5)
     models=j(U4/"generation-demo"/"e728686"/"rubric-summary.json")
     tags=["Qwen3 4B","Qwen2.5 3B","Gemma 3 1B"]

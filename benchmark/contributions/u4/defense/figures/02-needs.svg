@@ -2,7 +2,7 @@
 <rect width="100%" height="100%" fill="#f3f6f7"/>
 <g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
 <text x="36" y="40" font-size="26">Что покрывают материалы МГТУ</text>
-<text x="36" y="70" font-size="14">Снимок c92144ee • 50 потребностей, по пять на направление</text>
+<text x="36" y="70" font-size="14">Снимок 7ba72785 • 50 потребностей, по пять на направление</text>
 <rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
 <text x="58" y="96" font-size="16">Полностью</text>
 <rect x="254" y="84" width="16" height="12" rx="3" fill="#417eab"/>
@@ -75,9 +75,9 @@
 <text x="36" y="1090" font-size="16">Внеучебная жизнь</text>
 <rect x="304" y="1074" width="107.00" height="16" rx="4" fill="#12665f"/>
 <text x="419.0" y="1088" font-size="14">1 из 5</text>
-<rect x="304" y="1101" width="214.00" height="16" rx="4" fill="#417eab"/>
-<text x="526.0" y="1115" font-size="14">2 из 5</text>
-<rect x="304" y="1128" width="214.00" height="16" rx="4" fill="#c26735"/>
-<text x="526.0" y="1142" font-size="14">2 из 5</text>
+<rect x="304" y="1101" width="321.00" height="16" rx="4" fill="#417eab"/>
+<text x="633.0" y="1115" font-size="14">3 из 5</text>
+<rect x="304" y="1128" width="107.00" height="16" rx="4" fill="#c26735"/>
+<text x="419.0" y="1142" font-size="14">1 из 5</text>
 </g>
 </svg>

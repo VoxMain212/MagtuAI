@@ -2,7 +2,7 @@
 <rect width="100%" height="100%" fill="#f3f6f7"/>
 <g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
 <text x="36" y="40" font-size="26">Активные источники по десяти темам</text>
-<text x="36" y="70" font-size="14">Снимок c92144ee, 19.12.2026 • Техническая инвентаризация</text>
+<text x="36" y="70" font-size="14">Снимок 7ba72785, 19.12.2026 • Техническая инвентаризация</text>
 <rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
 <text x="58" y="96" font-size="16">Источники</text>
 <text x="36" y="136" font-size="16">Структура вуза</text>
@@ -33,7 +33,7 @@
 <rect x="304" y="536" width="297.22" height="16" rx="4" fill="#12665f"/>
 <text x="609.2222222222222" y="550" font-size="14">5 </text>
 <text x="36" y="604" font-size="16">Внеучебная жизнь</text>
-<rect x="304" y="588" width="297.22" height="16" rx="4" fill="#12665f"/>
-<text x="609.2222222222222" y="602" font-size="14">5 </text>
+<rect x="304" y="588" width="356.67" height="16" rx="4" fill="#12665f"/>
+<text x="668.6666666666667" y="602" font-size="14">6 </text>
 </g>
 </svg>

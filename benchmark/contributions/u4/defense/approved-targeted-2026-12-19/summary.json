@@ -1,0 +1,97 @@
+{
+  "machine": "cloud",
+  "hardware": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "arch": "x86_64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logical": 9,
+    "physical": 9,
+    "affinity": 9,
+    "ram_bytes": 10451402752
+  },
+  "startup_to_health_ready_ms": 777,
+  "model_disk_bytes_ollama": 2497293803,
+  "effective_ollama_options": {
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 400,
+    "num_gpu": 0
+  },
+  "client_timeout_seconds": 430,
+  "sampling_wait_seconds": 0.25,
+  "memory_measure": "PSS",
+  "memory_scope": "local API + Ollama + probe + descendants",
+  "ram_bytes": {
+    "idle_loaded": {
+      "n": 18,
+      "mean": 4048289792,
+      "median": 4048289792.0,
+      "p95_nearest_rank": 4048289792,
+      "min": 4048289792,
+      "max": 4048289792
+    },
+    "idle_unloaded": {
+      "n": 20,
+      "mean": 75248640,
+      "median": 75248640.0,
+      "p95_nearest_rank": 75248640,
+      "min": 75248640,
+      "max": 75248640
+    },
+    "workload": {
+      "n": 248,
+      "mean": 3597628672,
+      "median": 4045656064.0,
+      "p95_nearest_rank": 4047037440,
+      "min": 74494976,
+      "max": 4047045632
+    }
+  },
+  "attempts": 3,
+  "first_model": {
+    "case_id": "u4_prov_09",
+    "first_confirmed_model_http_ms": 35696,
+    "model_load_ms": 10401.781289,
+    "technical": false
+  },
+  "first_http_ms": 35696,
+  "technical_failures": 2,
+  "group_ms": {
+    "model_confirmed": {
+      "n": 1,
+      "mean": 35696,
+      "median": 35696,
+      "p95_nearest_rank": 35696,
+      "min": 35696,
+      "max": 35696
+    },
+    "technical_failure": {
+      "n": 2,
+      "mean": 15538,
+      "median": 15538.0,
+      "p95_nearest_rank": 16261,
+      "min": 14815,
+      "max": 16261
+    }
+  },
+  "requests": [
+    {
+      "case_id": "u4_prov_09",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 35696
+    },
+    {
+      "case_id": "u4_prov_17",
+      "status": "unavailable",
+      "group": "technical_failure",
+      "client_ms": 16261
+    },
+    {
+      "case_id": "u4_prov_29",
+      "status": "unavailable",
+      "group": "technical_failure",
+      "client_ms": 14815
+    }
+  ]
+}

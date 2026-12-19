@@ -1,0 +1,160 @@
+[
+  {
+    "case_id": "u4_prov_09",
+    "question": "Где посмотреть расписание занятий и где отдельно посмотреть расписание экзаменов? Нужна ли авторизация?",
+    "criteria": [
+      "Занятия: публичный сервис без авторизации; экзамены: индивидуальный авторизованный доступ через образовательный портал."
+    ],
+    "status": "answered",
+    "error_code": null,
+    "rendered": "расписание экзаменов доступно на образовательном портале МГТУ в сервисе «Расписание экзаменов». Для индивидуального просмотра нужна авторизация.\n\nв реестре ЭИОС учебные пары и расписание занятий высшего образования отнесены к открытому сервису\n\nДля просмотра этого ресурса авторизация не нужна.\n\nРасписание экзаменов — https://newlms.magtu.ru/report/magtu_timetable_exams/\nРасписание занятий — https://timetable.magtu.ru/\n\nИсточник: Электронная информационно-образовательная среда МГТУ — https://magtu.ru/sveden/objects/purposeeios.html",
+    "citations": [
+      {
+        "source_id": "u2_eios",
+        "title": "Электронная информационно-образовательная среда МГТУ",
+        "url": "https://magtu.ru/sveden/objects/purposeeios.html",
+        "evidence": [
+          {
+            "chunk_id": "u2_eios_exams",
+            "quote": "расписание экзаменов доступно на образовательном портале МГТУ в сервисе «Расписание экзаменов». Для индивидуального просмотра нужна авторизация."
+          },
+          {
+            "chunk_id": "u2_eios_classes",
+            "quote": "в реестре ЭИОС учебные пары и расписание занятий высшего образования отнесены к открытому сервису"
+          },
+          {
+            "chunk_id": "u2_eios_classes",
+            "quote": "Для просмотра этого ресурса авторизация не нужна."
+          }
+        ]
+      }
+    ],
+    "hits": [
+      {
+        "chunk_id": "u2_eios_exams",
+        "rank": 1,
+        "score": 22.00001964298422
+      },
+      {
+        "chunk_id": "u2_eios_classes",
+        "rank": 2,
+        "score": 20.540118489574848
+      },
+      {
+        "chunk_id": "u2_timetable_search",
+        "rank": 3,
+        "score": 13.814384420415728
+      },
+      {
+        "chunk_id": "u2_academic_leave_regulation_return",
+        "rank": 4,
+        "score": 7.0063642442005865
+      },
+      {
+        "chunk_id": "u2_magtu_campus_exam",
+        "rank": 5,
+        "score": 6.476402991978692
+      }
+    ],
+    "context_ids": [
+      "u2_eios_exams",
+      "u2_eios_classes",
+      "u2_timetable_search",
+      "u2_academic_leave_regulation_return",
+      "u2_magtu_campus_exam"
+    ],
+    "elapsed_ms": 35694
+  },
+  {
+    "case_id": "u4_prov_17",
+    "question": "С кем студенту МГТУ сначала согласовать место и период практики?",
+    "criteria": [
+      "Учебный офис либо ответственный за практику на факультете."
+    ],
+    "status": "unavailable",
+    "error_code": "invalid_output",
+    "rendered": "Сейчас не удалось подготовить ответ. Пожалуйста, попробуйте немного позже.",
+    "citations": [],
+    "hits": [
+      {
+        "chunk_id": "u2_practice_company",
+        "rank": 1,
+        "score": 18.140320564204245
+      },
+      {
+        "chunk_id": "u2_practice_first_step",
+        "rank": 2,
+        "score": 8.745184273008492
+      },
+      {
+        "chunk_id": "u2_magtu_campus_purpose",
+        "rank": 3,
+        "score": 7.626103899964548
+      },
+      {
+        "chunk_id": "u2_attestation_regulation_sign_up",
+        "rank": 4,
+        "score": 7.04983262182146
+      },
+      {
+        "chunk_id": "u2_practice_deliverables",
+        "rank": 5,
+        "score": 6.860733042210577
+      }
+    ],
+    "context_ids": [
+      "u2_practice_company",
+      "u2_practice_first_step",
+      "u2_magtu_campus_purpose",
+      "u2_attestation_regulation_sign_up",
+      "u2_practice_deliverables"
+    ],
+    "elapsed_ms": 16255
+  },
+  {
+    "case_id": "u4_prov_29",
+    "question": "Если я выбрал компанию для практики, что передать руководителю после согласования и где посмотреть требования к заданию и отчёту?",
+    "criteria": [
+      "Подписанный экземпляр договора либо письмо-акцепт; задание и отчёт оформляются по программе практики; единого дедлайна не выводит."
+    ],
+    "status": "unavailable",
+    "error_code": "invalid_output",
+    "rendered": "Сейчас не удалось подготовить ответ. Пожалуйста, попробуйте немного позже.",
+    "citations": [],
+    "hits": [
+      {
+        "chunk_id": "u2_practice_deliverables",
+        "rank": 1,
+        "score": 17.423751056664386
+      },
+      {
+        "chunk_id": "u2_practice_company",
+        "rank": 2,
+        "score": 11.951734969111403
+      },
+      {
+        "chunk_id": "u2_practice_first_step",
+        "rank": 3,
+        "score": 9.772060056211568
+      },
+      {
+        "chunk_id": "u2_career_support",
+        "rank": 4,
+        "score": 8.098960480492382
+      },
+      {
+        "chunk_id": "u2_buildings_map",
+        "rank": 5,
+        "score": 6.320129376235251
+      }
+    ],
+    "context_ids": [
+      "u2_practice_deliverables",
+      "u2_practice_company",
+      "u2_practice_first_step",
+      "u2_career_support",
+      "u2_buildings_map"
+    ],
+    "elapsed_ms": 14814
+  }
+]
