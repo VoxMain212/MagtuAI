@@ -1,5 +1,7 @@
 # У4: как воспроизвести benchmark
 
+Для [парного открытого пилота](../benchmark/contributions/u4/corpus-pilot-retest-2026-12-19/) есть фиксированные входы, параметры повторения и сверка по каждому сценарию. [Подготовка финальной оценки](../benchmark/contributions/u4/final-preparation/) описывает допуск и независимую проверку.
+
 Установите проект в активированный venv: `python -m pip install -e .`. Ниже используется общий CLI `magtuai`. Если исполняемый файл не в PATH, равнозначный запуск — `python -m magtuai benchmark`. Подмодули telemetry и performance запускаются отдельно. Нужен Python 3.12 и установленный `jsonschema>=4.22,<5` (см. [README](../README.md)). Данные, отчёты и неопубликованный holdout держим в `var/` либо вне репозитория.
 
 ## 1. Контроль без Ollama (PowerShell)

@@ -1,0 +1,561 @@
+{
+  "cases": 28,
+  "digest": "b8d2230d4b89431e61a453e3b63b8adc92c8739976694335dafe503e361af2de",
+  "benchmark_digest": "836dc95fe8e1edbaf1185ccbae9d25ef081ab735dac4cb7bf5eaa013a616c36f",
+  "before_run": "u4_pilot_rag_20261218t183413z",
+  "after_run": "u4_retest_20261219t112853z",
+  "before": {
+    "recall_at_5": {
+      "numerator": 20.5,
+      "denominator": 22,
+      "value": 0.9318181818181818
+    },
+    "mrr_at_5": {
+      "numerator": 19.5,
+      "denominator": 22,
+      "value": 0.8863636363636364
+    },
+    "context_recall": {
+      "numerator": 20.5,
+      "denominator": 22,
+      "value": 0.9318181818181818
+    },
+    "correctness": {
+      "numerator": 13,
+      "denominator": 22,
+      "value": 0.5909090909090909
+    },
+    "faithfulness": {
+      "numerator": 34,
+      "denominator": 35,
+      "value": 0.9714285714285714
+    },
+    "hallucinations": {
+      "numerator": 1,
+      "denominator": 28,
+      "value": 0.03571428571428571
+    },
+    "hallucinations_without_sufficient_answer": {
+      "numerator": 1,
+      "denominator": 6,
+      "value": 0.16666666666666666
+    },
+    "false_refusals": {
+      "numerator": 1,
+      "denominator": 22,
+      "value": 0.045454545454545456
+    },
+    "correct_non_answer_handling": {
+      "numerator": 4,
+      "denominator": 6,
+      "value": 0.6666666666666666
+    },
+    "technical_failure_rate": {
+      "numerator": 6,
+      "denominator": 28,
+      "value": 0.21428571428571427
+    },
+    "scenario_success": {
+      "numerator": 17,
+      "denominator": 28,
+      "value": 0.6071428571428571
+    },
+    "handling_by_expected_status": {
+      "insufficient": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "clarify": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "conflict": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "technical_success": {
+      "numerator": 22,
+      "denominator": 28,
+      "value": 0.7857142857142857
+    },
+    "statuses": {
+      "answered": 16,
+      "insufficient": 6,
+      "unavailable": 6
+    },
+    "hit_rate_at_5": {
+      "numerator": 21,
+      "denominator": 22,
+      "value": 0.9545454545454546
+    }
+  },
+  "after": {
+    "recall_at_5": {
+      "numerator": 20.5,
+      "denominator": 22,
+      "value": 0.9318181818181818
+    },
+    "mrr_at_5": {
+      "numerator": 19.5,
+      "denominator": 22,
+      "value": 0.8863636363636364
+    },
+    "context_recall": {
+      "numerator": 20.5,
+      "denominator": 22,
+      "value": 0.9318181818181818
+    },
+    "correctness": {
+      "numerator": 18,
+      "denominator": 22,
+      "value": 0.8181818181818182
+    },
+    "faithfulness": {
+      "numerator": 50,
+      "denominator": 50,
+      "value": 1.0
+    },
+    "hallucinations": {
+      "numerator": 0,
+      "denominator": 28,
+      "value": 0.0
+    },
+    "hallucinations_without_sufficient_answer": {
+      "numerator": 0,
+      "denominator": 6,
+      "value": 0.0
+    },
+    "false_refusals": {
+      "numerator": 1,
+      "denominator": 22,
+      "value": 0.045454545454545456
+    },
+    "correct_non_answer_handling": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0
+    },
+    "technical_failure_rate": {
+      "numerator": 0,
+      "denominator": 28,
+      "value": 0.0
+    },
+    "scenario_success": {
+      "numerator": 24,
+      "denominator": 28,
+      "value": 0.8571428571428571
+    },
+    "handling_by_expected_status": {
+      "insufficient": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "clarify": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "conflict": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "technical_success": {
+      "numerator": 28,
+      "denominator": 28,
+      "value": 1.0
+    },
+    "statuses": {
+      "answered": 21,
+      "clarify": 2,
+      "insufficient": 5
+    },
+    "hit_rate_at_5": {
+      "numerator": 21,
+      "denominator": 22,
+      "value": 0.9545454545454546
+    }
+  },
+  "improvements": [
+    "u4_pilot_07",
+    "u4_pilot_11",
+    "u4_pilot_12",
+    "u4_pilot_13",
+    "u4_pilot_14",
+    "u4_pilot_23",
+    "u4_pilot_24"
+  ],
+  "regressions": [],
+  "pairs": {
+    "u4_pilot_01": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_02": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": false
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": false
+      }
+    },
+    "u4_pilot_03": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_04": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_05": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_06": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": false
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": false
+      }
+    },
+    "u4_pilot_07": {
+      "expected": "answered",
+      "before": {
+        "status": "unavailable",
+        "error": "invalid_output",
+        "accepted": false
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_08": {
+      "expected": "answered",
+      "before": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": false
+      },
+      "after": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": false
+      }
+    },
+    "u4_pilot_09": {
+      "expected": "answered",
+      "before": {
+        "status": "unavailable",
+        "error": "invalid_output",
+        "accepted": false
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": false
+      }
+    },
+    "u4_pilot_10": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_11": {
+      "expected": "answered",
+      "before": {
+        "status": "unavailable",
+        "error": "invalid_output",
+        "accepted": false
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_12": {
+      "expected": "answered",
+      "before": {
+        "status": "unavailable",
+        "error": "invalid_output",
+        "accepted": false
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_13": {
+      "expected": "answered",
+      "before": {
+        "status": "unavailable",
+        "error": "invalid_output",
+        "accepted": false
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_14": {
+      "expected": "answered",
+      "before": {
+        "status": "unavailable",
+        "error": "invalid_output",
+        "accepted": false
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_15": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_16": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_17": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_18": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_19": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_20": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_21": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_22": {
+      "expected": "answered",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "answered",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_23": {
+      "expected": "clarify",
+      "before": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": false
+      },
+      "after": {
+        "status": "clarify",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_24": {
+      "expected": "clarify",
+      "before": {
+        "status": "answered",
+        "error": null,
+        "accepted": false
+      },
+      "after": {
+        "status": "clarify",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_25": {
+      "expected": "insufficient",
+      "before": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_26": {
+      "expected": "insufficient",
+      "before": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_27": {
+      "expected": "insufficient",
+      "before": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": true
+      }
+    },
+    "u4_pilot_28": {
+      "expected": "insufficient",
+      "before": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": true
+      },
+      "after": {
+        "status": "insufficient",
+        "error": null,
+        "accepted": true
+      }
+    }
+  }
+}

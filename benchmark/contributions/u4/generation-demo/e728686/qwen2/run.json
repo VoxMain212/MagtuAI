@@ -1,0 +1,25 @@
+{
+  "run_id": "u4_compare_e728_qwen2_20261219t113707z",
+  "contract_version": "1.0.0",
+  "started_at": "2026-12-19T11:37:07.478454+00:00",
+  "code_commit": "e72868690619a44fa2a9c762e1e3a5147b3c3447",
+  "as_of": "2026-12-19",
+  "knowledge_digest": "745c5a3c68ba9c1fbedb895657906d2f6a38f7b12faf56811a61103d300fba23",
+  "benchmark_digest": "7b7008971086e3255ddc0ecfb943c8b5aff6587c61424c9c3112258d604a0021",
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "python_version": "3.12.16",
+  "sqlite_version": "3.55.0",
+  "ollama_version": "0.40.23",
+  "prompt_version": "magtu-nosov-grounded-v3",
+  "settings": {
+    "k": 5,
+    "context_max_chars": 4000,
+    "model_context_tokens": 8192,
+    "max_output_tokens": 400,
+    "temperature": 0,
+    "timeout_seconds": 420
+  },
+  "hardware": "Linux x86_64; CPU only; AMD EPYC 9V45 96-Core Processor; 9 visible logical CPUs; 10206448 kB RAM; Ollama one loaded model and single parallel request",
+  "is_synthetic": true
+}
