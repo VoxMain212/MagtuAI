@@ -31,3 +31,5 @@ PYTHONPATH=src python benchmark/contributions/u4/final-preparation/u3-reconcile.
 ### Допуск и запуск фиксированной выборки
 
 Проверка допуска и запуск разделены: `freeze_guard.py` не обращается к API, `final_run.py` снова проверяет манифест и сверяет реальное ядро, индекс, Ollama, тег/веса, промпт и настройки перед первым запросом. Файл результата и приватные данные держите вне обоих Git checkout. Пример подготовки в [руководстве](../README.md); к ручному API-прогону можно использовать проверенный guard и обычный magtuai benchmark run. Для записи в закрытый архив не копируйте логи внешних сервисов и токены.
+
+Заполненную форму CSV можно проверить и преобразовать без ручных правок JSON: `PYTHONPATH=src python benchmark/contributions/u4/defense/review/csv_to_review.py filled.csv > reviews-u1.jsonl`. После этого запустить сверку. Результат с ошибками не допускать к подсчёту.

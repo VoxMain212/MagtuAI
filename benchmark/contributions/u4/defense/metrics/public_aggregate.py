@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+from statistics import median
 from magtuai.evaluation._io import jsonl, parse
 from score import score
 
@@ -58,13 +59,21 @@ def aggregate(run, reviews, grades, performance):
         safe_perf["first_confirmed_model"]={k:v for k,v in p["first_model"].items() if k!="case_id"}
     SH=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
     raw={name:SH(run/name) for name in ("cases.jsonl","observations.jsonl","failures.jsonl","timings.jsonl","run.json","health.json")}
+    contexts=[r["context"] for r in o.values()]
+    lengths=[sum(len(c["text"]) for c in ctx) for ctx in contexts]
+    context_size={"traced_observations":len(contexts),
+                  "empty":sum(not ctx for ctx in contexts),
+                  "chunk_count_max":max(map(len,contexts),default=0),
+                  "text_chars_min":min(lengths,default=None),
+                  "text_chars_median":median(lengths) if lengths else None,
+                  "text_chars_max":max(lengths,default=None)}
     return dict(run_id=results["run_id"],benchmark_digest=results["benchmark_digest"],
                 manifest=parse((run/"run.json").read_bytes()),
                 paired_human_review="pending; no results represented here",
                 scope="untuned frozen holdout, human-independent review not yet performed; U4 AI-assisted scoring",
                 raw_sha256=raw, overall=public, failed_case_primary_diagnoses=dict(sorted(err.items())),
                 by_category={k:dict(sorted(v.items())) for k,v in sorted(profiles.items())},
-                performance=safe_perf)
+                context_size=context_size, performance=safe_perf)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

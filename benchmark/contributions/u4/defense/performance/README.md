@@ -22,8 +22,8 @@ python "$D/performance/measure.py" --machine defense --output var/defense-synthe
 # Реальная открытая серия, только dev, индекс собран на выбранную дату:
 python "$D/performance/measure.py" --machine defense --output var/defense-real-01 --as-of YYYY-MM-DD --index var/index.sqlite3 --knowledge-digest <digest> --suite "$D/dataset/dev-provisional-c92144ee.jsonl"
 # Другая модель без правок кода:
-ollama pull qwen3:4b
-python "$D/performance/measure.py" --machine defense --model qwen3:4b --output var/defense-other-01
+ollama pull qwen2.5:3b
+python "$D/performance/measure.py" --machine defense --model qwen2.5:3b --output var/defense-other-01
 ```
 
 Аналог в Bash: заменить присваивание `D=benchmark/contributions/u4/defense`. Обычный benchmark без этого измерителя: установить `OLLAMA_MODEL` в терминале API, перезапустить API, проверить `/healthz` и `/api/tags`, передать новый Run с тем же фиксированным входом и новым digest модели. Не используйте два сервера в одной серии. Если в Windows путей к Ollama нет в PATH, передайте `--ollama "C:\...\ollama.exe"`. Для каждого прогона скрипт создаёт новый каталог. Статистика отдельно для модели, достоверно локального программного результата, сбоя и неизвестного; отрицательный ответ модели относится к генерации. Для RAG тип вызова восстанавливается по совпадению хеша полезной нагрузки и локальной телеметрии; неопределённые остаются в таблице с отдельным статусом.

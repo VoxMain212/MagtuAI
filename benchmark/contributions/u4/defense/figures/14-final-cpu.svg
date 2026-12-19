@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="312" viewBox="0 0 1040 312">
+<rect width="100%" height="100%" fill="#f3f6f7"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#15242c">
+<text x="36" y="40" font-size="26">Тёплый отклик реального RAG</text>
+<text x="36" y="70" font-size="14">Только подтверждённые успешные генерации • Linux-облако</text>
+<rect x="36" y="84" width="16" height="12" rx="3" fill="#12665f"/>
+<text x="58" y="96" font-size="16">Медиана</text>
+<rect x="254" y="84" width="16" height="12" rx="3" fill="#417eab"/>
+<text x="276" y="96" font-size="16">p95</text>
+<text x="36" y="136" font-size="16">Открытый dev</text>
+<rect x="304" y="120" width="321.55" height="16" rx="4" fill="#12665f"/>
+<text x="633.5492553442978" y="134" font-size="14">17,8 с</text>
+<rect x="304" y="147" width="535.00" height="16" rx="4" fill="#417eab"/>
+<text x="847.0" y="161" font-size="14">29,61 с</text>
+<text x="36" y="215" font-size="16">Закрытый набор</text>
+<rect x="304" y="199" width="240.59" height="16" rx="4" fill="#12665f"/>
+<text x="552.5882948904124" y="213" font-size="14">13,32 с</text>
+<rect x="304" y="226" width="454.83" height="16" rx="4" fill="#417eab"/>
+<text x="766.8340143865455" y="240" font-size="14">25,17 с</text>
+</g>
+</svg>
