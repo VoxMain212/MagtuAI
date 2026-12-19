@@ -1,6 +1,7 @@
 from contextlib import closing
 from datetime import date
 import json
+import os
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -122,13 +123,23 @@ class TestKnowledgeIndex(unittest.TestCase):
         with closing(open_retriever(self.index)) as reader:
             changed = dict(self.chunk, chunk_id="new_schedule", text="Расписание экзаменов обновлено.")
             self.write([self.source], [changed])
-            new = self.build()
-            self.assertNotEqual(new, old)
+            try:
+                new = self.build()
+            except PermissionError as exc:
+                if os.name != "nt":
+                    raise
+                self.assertIn("Остановите API/VK", str(exc))
+                with closing(open_retriever(self.index)) as preserved:
+                    self.assertEqual(preserved.knowledge_digest, old)
+                new = None
             self.assertEqual(reader.knowledge_digest, old)
             self.assertEqual(reader.search("экзамены", k=1)[0]["context"]["chunk"], self.chunk)
-            with closing(open_retriever(self.index)) as fresh:
-                self.assertEqual(fresh.knowledge_digest, new)
-                self.assertEqual(fresh.search("экзамены", k=1)[0]["context"]["chunk"], changed)
+        if new is None:
+            new = self.build()
+        self.assertNotEqual(new, old)
+        with closing(open_retriever(self.index)) as fresh:
+            self.assertEqual(fresh.knowledge_digest, new)
+            self.assertEqual(fresh.search("экзамены", k=1)[0]["context"]["chunk"], changed)
 
     def test_safe_empty_result_when_no_sources_are_active(self):
         self.write([dict(self.source, state="archived")], [self.chunk])
