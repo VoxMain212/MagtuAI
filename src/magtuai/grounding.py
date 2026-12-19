@@ -130,6 +130,28 @@ def _source_excerpt(quote: str, source: str) -> str:
     raise ValueError("Quote is absent from the provided context")
 
 
+# A URL at the end of a sentence in a university record. Never expose
+# model-provided URLs. The renderer obtains links from source metadata.
+_SERVICE_URL = re.compile(
+    r"(?<=\s)https://(?:[a-z0-9-]+\.)*magtu\.ru/(?:[A-Za-z0-9_/-]+(?:\.[A-Za-z0-9]+)*)?"
+    r"(?=\.(?:\s|$)|$)"
+)
+
+
+def _without_service_url(quote: str, source: str) -> list[str]:
+    match = _SERVICE_URL.search(quote)
+    if not match:
+        return [quote]
+    # Do not accept a URL truncated by the model.
+    if match.end() == len(quote) and not any(
+        line.endswith(quote) or line.endswith(quote + ".") for line in source.splitlines()
+    ):
+        return [quote]
+    before = quote[:match.start()].rstrip()
+    after = quote[match.end():].removeprefix(".").lstrip()
+    return [before, after] if after else [before]
+
+
 def render_grounded(output: GeneratorOutput, context: Sequence[GenerationItem]) -> GeneratorOutput:
     """Derive every displayed factual string from a verified source excerpt."""
     status = output["status"]
@@ -155,10 +177,14 @@ def render_grounded(output: GeneratorOutput, context: Sequence[GenerationItem]) 
         # it after checking the entire original quote against its own source.
         if status == "answered" and quote in source.splitlines():
             quote = re.sub(r"[ \t]+\|[ \t]+https://[^\s|<>]+$", "", quote)
-        if not quote.strip() or contains_override(quote) or LINK_OR_MARKUP.search(unicodedata.normalize("NFKC", quote)):
-            raise ValueError("Quote contains instructions, a link or markup")
-        verified.append({"chunk_id": item["chunk_id"], "quote": quote})
-        excerpts.append(quote.strip())
+        parts = _without_service_url(quote, source) if status == "answered" else [quote]
+        for part in parts:
+            if not part.strip() or contains_override(part) or LINK_OR_MARKUP.search(unicodedata.normalize("NFKC", part)):
+                raise ValueError("Quote contains instructions, a link or markup")
+            entry = {"chunk_id": item["chunk_id"], "quote": part}
+            if entry not in verified:
+                verified.append(entry)
+                excerpts.append(part.strip())
 
     # Ollama may emit evidence before choosing a non-factual status. Validate
     # every quote above, then expose only the canonical server response.

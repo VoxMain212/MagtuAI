@@ -88,6 +88,32 @@ class GenerationPolicyTests(unittest.TestCase):
             self.check_error(json.dumps({"status": "answered", "text": "test",
                                          "evidence": [{"chunk_id": "help", "quote": row}]}), "evidence")
 
+    def test_service_url_splits_into_two_literal_excerpts(self):
+        prefix = "Расписание опубликовано на сайте"
+        suffix = "Вход без авторизации."
+        row = f"{prefix} https://timetable.magtu.ru/. {suffix}"
+        self.context[0]["text"] = row
+        raw = {"status": "answered", "text": "ignored",
+               "evidence": [{"chunk_id": "help", "quote": row}]}
+        result = self.generate(json.dumps(raw))
+        self.assertEqual([e["quote"] for e in result["evidence"]], [prefix, suffix])
+        self.assertNotIn("https:", result["text"])
+        self.assertEqual(self.generate(json.dumps(result)), result)
+        raw["evidence"][0]["quote"] = row.replace("timetable", "newlms")
+        self.check_error(json.dumps(raw), "evidence")
+
+    def test_service_url_cannot_hide_untrusted_destinations_or_markup(self):
+        for url in ("https://magtu.ru.example.org/", "https://magtu.ru@other.ru/",
+                    "https://magtu.ru/redirect?to=other", "https://magtu.ru/<b>"):
+            row = f"Сервис {url}. Текст."
+            self.context[0]["text"] = row
+            self.check_error(json.dumps({"status": "answered", "text": "test",
+                                         "evidence": [{"chunk_id": "help", "quote": row}]}), "evidence")
+        self.context[0]["text"] = "Сервис https://magtu.ru/other"
+        self.check_error(json.dumps({"status": "answered", "text": "test",
+                                     "evidence": [{"chunk_id": "help", "quote": "Сервис https://magtu.ru/"}]}),
+                         "evidence")
+
     def test_invalid_evidence_is_still_rejected(self):
         for status, evidence in (
             ("answered", []),

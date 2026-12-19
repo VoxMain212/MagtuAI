@@ -18,7 +18,7 @@ def add_arguments(parser):
         cmd.add_argument("--metadata", required=True, type=Path)
         cmd.add_argument("--output", required=True, type=Path)
         cmd.add_argument("--base-url", default="http://127.0.0.1:8080")
-        cmd.add_argument("--timeout", type=float, default=190)
+        cmd.add_argument("--timeout", type=float, default=430)
         if name == "generate":
             cmd.add_argument("--telemetry", type=Path)
     cmd = sub.add_parser("score")

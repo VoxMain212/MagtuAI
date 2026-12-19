@@ -34,16 +34,12 @@ jobs:
         run: magtuai run-vk --offline --fixture
       - name: Verify reproducible index from installed package
         run: |
-          if [[ ! -f knowledge/sources.jsonl && ! -f knowledge/chunks.jsonl && ! -f src/magtuai/knowledge/index.py ]]; then
-            echo "Pilot corpus and index builder have not landed yet."
-            exit 0
-          fi
           test -s knowledge/sources.jsonl
           test -s knowledge/chunks.jsonl
           export KB_DIR="$PWD/knowledge"
           cd "$RUNNER_TEMP"
-          first=$(magtuai index build --as-of 2026-12-18 --index first.sqlite3)
-          second=$(magtuai index build --as-of 2026-12-18 --index second.sqlite3)
+          first=$(magtuai index build --as-of 2026-12-19 --index first.sqlite3)
+          second=$(magtuai index build --as-of 2026-12-19 --index second.sqlite3)
           test "$first" = "$second"
           python - "$first" <<'PY'
           import sys
@@ -55,3 +51,4 @@ jobs:
               if index.knowledge_digest != sys.argv[1]:
                   raise SystemExit(f"Unexpected digest in {path}")
           PY
+          python "$GITHUB_WORKSPACE/scripts/check-installed-rag.py" first.sqlite3 "$first"
