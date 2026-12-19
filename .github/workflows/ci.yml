@@ -36,10 +36,12 @@ jobs:
         run: |
           test -s knowledge/sources.jsonl
           test -s knowledge/chunks.jsonl
+          expected=$(python scripts/snapshot.py --check knowledge/snapshot.json)
           export KB_DIR="$PWD/knowledge"
           cd "$RUNNER_TEMP"
           first=$(magtuai index build --as-of 2026-12-19 --index first.sqlite3)
           second=$(magtuai index build --as-of 2026-12-19 --index second.sqlite3)
+          test "$first" = "$expected"
           test "$first" = "$second"
           python - "$first" <<'PY'
           import sys

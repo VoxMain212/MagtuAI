@@ -277,5 +277,11 @@
     "url": "https://profcom.magtu.ru/stipend_calculator/",
     "topic": "financial_support",
     "manual_only": true
+  },
+  {
+    "source_id": "u1_sports_club",
+    "url": "https://www.magtu.ru/abit/8678-sportivnyj-klub-stalnye-serdtsa.html",
+    "topic": "student_life",
+    "manual_only": true
   }
 ]

@@ -1,0 +1,56 @@
+{
+  "as_of": "2026-12-19",
+  "knowledge_digest": "7ba7278504f3f53d859ec46499d869e847c7eb97b43a66b4dc6f21727258f448",
+  "total": {
+    "sources": 52,
+    "chunks": 279
+  },
+  "active": {
+    "sources": 49,
+    "chunks": 257,
+    "characters": 47539,
+    "words": 5307
+  },
+  "by_source_topic": {
+    "academic_process": {
+      "sources": 6,
+      "chunks": 28
+    },
+    "career": {
+      "sources": 3,
+      "chunks": 5
+    },
+    "documents": {
+      "sources": 5,
+      "chunks": 12
+    },
+    "financial_support": {
+      "sources": 5,
+      "chunks": 18
+    },
+    "navigation": {
+      "sources": 2,
+      "chunks": 4
+    },
+    "schedule": {
+      "sources": 1,
+      "chunks": 1
+    },
+    "services": {
+      "sources": 5,
+      "chunks": 8
+    },
+    "staff": {
+      "sources": 9,
+      "chunks": 141
+    },
+    "structure": {
+      "sources": 7,
+      "chunks": 30
+    },
+    "student_life": {
+      "sources": 6,
+      "chunks": 10
+    }
+  }
+}
