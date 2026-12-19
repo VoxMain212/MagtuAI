@@ -1,0 +1,228 @@
+{
+  "first_model_request": {
+    "case_id": "u4_pilot_01",
+    "client_ms": 37293,
+    "status": "answered",
+    "ollama_load_ms": 12886.440093
+  },
+  "client_ms": {
+    "model_response": {
+      "n": 25,
+      "median": 11530,
+      "p95": 26018
+    },
+    "warm_model_response": {
+      "n": 24,
+      "median": 11324.5,
+      "p95": 20680
+    },
+    "program_clarify": {
+      "n": 2,
+      "median": 1.0,
+      "p95": 1
+    },
+    "program_insufficient": {
+      "n": 1,
+      "median": 1,
+      "p95": 1
+    }
+  },
+  "unlinked_events": 0,
+  "transport_failures": 0,
+  "ram": {
+    "idle_unloaded": {
+      "samples": 16,
+      "valid": 16,
+      "max_process_count": 3,
+      "peak_pss_kib": 73658,
+      "median_pss_kib": 73658.0,
+      "peak_rss_kib": 83484
+    },
+    "workload": {
+      "samples": 1294,
+      "valid": 1294,
+      "max_process_count": 4,
+      "peak_pss_kib": 4626713,
+      "median_pss_kib": 4167169.0,
+      "peak_rss_kib": 4639792
+    },
+    "idle_loaded": {
+      "samples": 15,
+      "valid": 15,
+      "max_process_count": 4,
+      "peak_pss_kib": 4628116,
+      "median_pss_kib": 4628116,
+      "peak_rss_kib": 4639792
+    }
+  },
+  "case_timings": [
+    {
+      "case_id": "u4_pilot_01",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 37293
+    },
+    {
+      "case_id": "u4_pilot_02",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 12499
+    },
+    {
+      "case_id": "u4_pilot_03",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 9723
+    },
+    {
+      "case_id": "u4_pilot_04",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 16847
+    },
+    {
+      "case_id": "u4_pilot_05",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 10764
+    },
+    {
+      "case_id": "u4_pilot_06",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 10541
+    },
+    {
+      "case_id": "u4_pilot_07",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 11530
+    },
+    {
+      "case_id": "u4_pilot_08",
+      "status": "insufficient",
+      "bucket": "model_response",
+      "client_ms": 9688
+    },
+    {
+      "case_id": "u4_pilot_09",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 15484
+    },
+    {
+      "case_id": "u4_pilot_10",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 10523
+    },
+    {
+      "case_id": "u4_pilot_11",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 20680
+    },
+    {
+      "case_id": "u4_pilot_12",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 12912
+    },
+    {
+      "case_id": "u4_pilot_13",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 11676
+    },
+    {
+      "case_id": "u4_pilot_14",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 26018
+    },
+    {
+      "case_id": "u4_pilot_15",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 14076
+    },
+    {
+      "case_id": "u4_pilot_16",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 17260
+    },
+    {
+      "case_id": "u4_pilot_17",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 11985
+    },
+    {
+      "case_id": "u4_pilot_18",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 14458
+    },
+    {
+      "case_id": "u4_pilot_19",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 10442
+    },
+    {
+      "case_id": "u4_pilot_20",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 10523
+    },
+    {
+      "case_id": "u4_pilot_21",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 8643
+    },
+    {
+      "case_id": "u4_pilot_22",
+      "status": "answered",
+      "bucket": "model_response",
+      "client_ms": 11119
+    },
+    {
+      "case_id": "u4_pilot_23",
+      "status": "clarify",
+      "bucket": "program_clarify",
+      "client_ms": 1
+    },
+    {
+      "case_id": "u4_pilot_24",
+      "status": "clarify",
+      "bucket": "program_clarify",
+      "client_ms": 1
+    },
+    {
+      "case_id": "u4_pilot_25",
+      "status": "insufficient",
+      "bucket": "model_response",
+      "client_ms": 8943
+    },
+    {
+      "case_id": "u4_pilot_26",
+      "status": "insufficient",
+      "bucket": "model_response",
+      "client_ms": 7300
+    },
+    {
+      "case_id": "u4_pilot_27",
+      "status": "insufficient",
+      "bucket": "model_response",
+      "client_ms": 9105
+    },
+    {
+      "case_id": "u4_pilot_28",
+      "status": "insufficient",
+      "bucket": "program_insufficient",
+      "client_ms": 1
+    }
+  ]
+}
