@@ -29,6 +29,8 @@ def schedule_lookup(question: str) -> tuple[str, ...] | None:
     days = {i for m in _DAY.finditer(q) for i, d in enumerate(_DAYS, 1) if m[1].startswith(d)}
     weeks = {"odd" if m[1] else "even" for m in _WEEK.finditer(q)}
     subs = {m[1] or m[2] for m in _SUBGROUP.finditer(q)}
+    if not days and not weeks:
+        return ("u2_timetable_group_overview", PORTAL)
     if len(days) != 1 or 7 in days or len(weeks) != 1 or len(subs) > 1 or subs - {"1", "2"}:
         return (PORTAL,)
     selected = sorted(subs or {"1", "2"})

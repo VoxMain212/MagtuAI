@@ -19,7 +19,7 @@ class PostreleaseSearchTests(unittest.TestCase):
             "Как подать апелляцию, если не согласен с оценкой за экзамен?": APPEAL,
             "Как оспорить оценку на экзамене?": APPEAL,
             "Где скачать заявление на индивидуальный график экзаменов?": SCHEDULE,
-            "Что делать, если пропустил экзамен из-за болезни?": SCHEDULE,
+            "Что делать, если пропустил экзамен из-за болезни?": "u2_attestation_regulation_excused_credit",
             "Чем занимаются культорги и как с ними связаться?": "u2_culture_organizers_contact",
             "Что такое профком и чем он помогает студентам?": "u2_profcom_organization_role",
             "Что такое СНО и чем там занимаются?": "u2_student_science_activity",

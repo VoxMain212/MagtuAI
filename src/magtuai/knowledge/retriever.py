@@ -106,15 +106,27 @@ class SQLiteRetriever:
                         if len(selected) == 3 and k == 1:
                             selected = selected[-1:]
                         return self._schedule_rows(cursor, selected, k)
+                    words = question.casefold().replace("ё", "е")
+                    master_only = (
+                        re.search(r"\bмагистр\w*", words)
+                        and re.search(r"\b(?:стипенди\w*|пгас|гас|гсс)\b", words)
+                        and not re.search(r"\b(?:бакалавр\w*|аспирант\w*|специалитет\w*)", words)
+                    )
+                    # Rates confirmed only for bachelors, and separate PhD rates,
+                    # must not be passed to the generator for a master's-only question.
                     rows = cursor.execute("""
                         SELECT c.record, s.record, bm25(entries) AS cost
                         FROM entries
                         JOIN chunks c ON c.chunk_id = entries.chunk_id
                         JOIN sources s ON s.source_id = c.source_id
                         WHERE entries MATCH ? AND substr(c.source_id, 1, ?) <> ?
+                          AND (NOT ? OR (
+                              c.source_id <> 'u2_profcom_scholarship_calc'
+                              AND c.chunk_id NOT IN ('u2_grants_06', 'u2_grants_07')
+                          ))
                         ORDER BY cost, c.chunk_id COLLATE BINARY
                         LIMIT ?
-                    """, (expression, len(GROUP_PREFIX), GROUP_PREFIX, k))
+                    """, (expression, len(GROUP_PREFIX), GROUP_PREFIX, bool(master_only), k))
                     return [
                         {"context": {"chunk": json.loads(chunk), "source": json.loads(source)},
                          "rank": rank, "score": -cost}
