@@ -1,15 +1,15 @@
 {
   "as_of": "2026-12-19",
-  "knowledge_digest": "4b261f979c322c44f91f7b18b8ed2c7c0a33b2347e075e2ee4fd2161524fd9de",
+  "knowledge_digest": "798ed8be8c462ecfb59ba8e94c0eb9b6fc298a9803165f0442236c9e98ca816e",
   "total": {
-    "sources": 57,
-    "chunks": 292
+    "sources": 68,
+    "chunks": 305
   },
   "active": {
-    "sources": 54,
-    "chunks": 270,
-    "characters": 52507,
-    "words": 5958
+    "sources": 65,
+    "chunks": 283,
+    "characters": 55673,
+    "words": 6365
   },
   "by_source_topic": {
     "academic_process": {
@@ -49,8 +49,8 @@
       "chunks": 30
     },
     "student_life": {
-      "sources": 6,
-      "chunks": 10
+      "sources": 17,
+      "chunks": 23
     }
   }
 }
