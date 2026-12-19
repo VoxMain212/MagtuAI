@@ -3,7 +3,9 @@
 import json
 from typing import Sequence
 
-from ..grounding import REFUSAL, contains_override, generation_item, missing_details, render_grounded
+from ..grounding import (
+    REFUSAL, contains_override, generation_item, missing_details, other_university, render_grounded,
+)
 from ..types import (
     Answer,
     AnswerDetails,
@@ -62,7 +64,7 @@ class RagService:
 
         try:
             trace["knowledge_digest"] = self.retriever.knowledge_digest
-            if contains_override(question):
+            if contains_override(question) or other_university(question):
                 return self._details("insufficient", REFUSAL, trace)
             hits = self.retriever.search(question, k=self.k)
         except IndexUnavailable:
@@ -134,7 +136,7 @@ class RagService:
         answer: Answer = {"status": status, "text": text, "citations": list(citations), "trace": trace}
         return {
             "answer": answer,
-            "rendered_text": render_answer(answer),
+            "rendered_text": render_answer(answer, context),
             "context": [item["chunk"] for item in context],
         }
 

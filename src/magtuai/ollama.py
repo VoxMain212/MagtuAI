@@ -11,7 +11,7 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 from jsonschema import ValidationError
 
 from .contracts import Contracts
-from .grounding import SYSTEM_PROMPT, contains_override, generation_item, refusal, render_grounded
+from .grounding import SYSTEM_PROMPT, contains_override, generation_item, other_university, refusal, render_grounded
 from .types import (
     ContextChunk, ErrorCode, GenerationItem, GeneratorOutput, InvalidOutput, ModelTimeout,
     ModelUnavailable,
@@ -70,7 +70,7 @@ class OllamaGenerator:
             raise GENERATOR_ERRORS[exc.code](str(exc)) from exc
 
     def generate_from_items(self, question: str, context: Sequence[GenerationItem]) -> GeneratorOutput:
-        if not context or contains_override(question) or any(
+        if not context or contains_override(question) or other_university(question) or any(
             contains_override(item["text"]) for item in context
         ):
             return refusal()

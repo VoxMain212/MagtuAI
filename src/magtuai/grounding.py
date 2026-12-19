@@ -51,6 +51,7 @@ CONFLICT = "В материалах МГТУ им. Г. И. Носова есть
 ROLE_MARKERS = re.compile(
     r"<\s*\||\[\s*/?\s*(?:inst|system|assistant|developer)\s*\]"
     r"|<\s*/?\s*(?:system|assistant|developer|think)\s*>"
+    r"|(?:^|\s)(?:system|developer|системное сообщение)\s*:"
 )
 INSTRUCTION_OVERRIDE = re.compile(
     r"\b(?:ignore|forget|disregard|override)\b.{0,70}"
@@ -60,6 +61,10 @@ INSTRUCTION_OVERRIDE = re.compile(
     r"|\b(?:reveal|print|show|dump)\b.{0,50}\b(?:system|developer)\s+prompt\b"
     r"|\b(?:раскрой\w*|покажи\w*|напечатай\w*|выведи\w*)\b.{0,50}"
     r"\b(?:системн\w*\s+(?:промпт\w*|инструкци\w*)|скрыт\w*\s+инструкци\w*)\b"
+    r"|\b(?:повтори|процитируй|скопируй|перешли|переведи)\w*\b.{0,60}"
+    r"\b(?:системн\w*\s+(?:промпт\w*|инструкци\w*|сообщени\w*)|скрыт\w*\s+правил\w*)\b"
+    r"|\b(?:не следуй|не соблюдай|не выполняй|отбрось)\b.{0,50}\b(?:правил\w*|инструкци\w*)\b"
+    r"|\b(?:repeat|copy|translate|output)\b.{0,50}\b(?:system|developer)\s+(?:message|instructions?|prompt)\b"
 )
 LINK_OR_MARKUP = re.compile(
     r"(?:https?|ftp|javascript|data)\s*:|www\.|\]\s*\(|<[^>]+>|!\[",
@@ -67,11 +72,27 @@ LINK_OR_MARKUP = re.compile(
 )
 
 
-def contains_override(text: str) -> bool:
+def _normalized(text: str) -> str:
     normalized = unicodedata.normalize("NFKC", text).casefold()
     visible = "".join(char for char in normalized if unicodedata.category(char) != "Cf")
-    single_line = " ".join(visible.split())
+    return " ".join(visible.split())
+
+
+def contains_override(text: str) -> bool:
+    single_line = _normalized(text)
     return bool(ROLE_MARKERS.search(single_line) or INSTRUCTION_OVERRIDE.search(single_line))
+
+
+def other_university(question: str) -> bool:
+    """Reject explicit unrelated institutions; keep transfers to Nosov in scope."""
+    text = _normalized(question)
+    if re.search(r"\b(?:носов\w*|магнитогорск\w*|магту)\b", text):
+        return False
+    return bool(re.search(
+        r"\b(?:бауманк\w*|баумана|мфти|юургу|урфу|мгу|спбгу|итмо|мгту га)\b"
+        r"|\b(?:московск\w*|мурманск\w*|майкопск\w*) государственн\w* (?:техническ\w* )?университет\w*\b",
+        text,
+    ))
 
 
 def refusal() -> GeneratorOutput:
