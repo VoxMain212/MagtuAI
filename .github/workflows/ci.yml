@@ -43,6 +43,10 @@ jobs:
           second=$(magtuai index build --as-of 2026-12-19 --index second.sqlite3)
           test "$first" = "$expected"
           test "$first" = "$second"
+          export KB_INDEX_PATH="$RUNNER_TEMP/first.sqlite3"
+          python "$GITHUB_WORKSPACE/scripts/snapshot.py" --kb "$KB_DIR" --check "$KB_DIR/snapshot.json" --installed-index
+          python "$GITHUB_WORKSPACE/scripts/check-defense.py" --case gap --case injection
+          unset KB_INDEX_PATH
           python - "$first" <<'PY'
           import sys
           from pathlib import Path

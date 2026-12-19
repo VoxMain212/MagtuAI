@@ -105,7 +105,12 @@ def main():
     vk = commands.add_parser("vk", help="Проверить VK-адаптер без сети VK")
     vk.add_argument("--live", action="store_true", help="Явно подключить реальное сообщество")
     vk.add_argument("--fixture", action="store_true", help="Учебный пример, в том числе в live")
+    for command in (doctor, api, vk):
+        command.add_argument("--snapshot", action="store_true",
+                             help="Сверить установленный индекс с паспортом knowledge/snapshot.json")
     args = parser.parse_args()
+    if getattr(args, "snapshot", False) and (args.fixture or (args.command == "vk" and not args.live)):
+        parser.error("--snapshot требует режим с реальным индексом")
     try:
         if sys.version_info < (3, 12):
             raise ValueError("Нужен Python 3.12 или новее.")
@@ -130,7 +135,11 @@ def main():
         else:
             check_model(manifest, warmup=args.command == "doctor" and args.warmup)
             fixture = args.fixture or (args.command == "vk" and not args.live)
-            if not fixture:
+            if args.snapshot:
+                run(PYTHON, "-I", ROOT / "scripts" / "snapshot.py", "--check",
+                    ROOT / "knowledge" / "snapshot.json", "--installed-index",
+                    "--kb", os.getenv("KB_DIR", "knowledge"))
+            elif not fixture:
                 check_index()
             if args.command == "doctor":
                 print("Проверка среды пройдена.", flush=True)

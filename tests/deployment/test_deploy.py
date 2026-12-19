@@ -30,6 +30,24 @@ class DeployTest(unittest.TestCase):
         run.assert_any_call(python, "-I", "-m", "pip", "install", "--no-cache-dir", ".")
         install.assert_called_once_with()
 
+    @patch.object(deploy, "check_vk_config")
+    @patch.object(deploy, "check_install")
+    @patch.object(deploy, "check_model")
+    @patch.object(deploy, "run")
+    def test_wrong_snapshot_stops_before_live_vk(self, run, model, install, vk_config):
+        run.side_effect = subprocess.CalledProcessError(1, ["snapshot.py"])
+        with patch.object(sys, "stderr", io.StringIO()):
+            self.assertEqual(self.invoke("vk", "--live", "--snapshot"), 1)
+        run.assert_called_once()
+        self.assertIn("--installed-index", run.call_args.args)
+        self.assertFalse(run.call_args.kwargs.get("allow_vk_token"))
+
+    def test_reject_snapshot_without_real_index(self):
+        for command in (("doctor", "--fixture"), ("vk",), ("api", "--fixture")):
+            with patch.object(sys, "stderr", io.StringIO()), self.assertRaises(SystemExit) as exc:
+                self.invoke(*command, "--snapshot")
+            self.assertEqual(exc.exception.code, 2)
+
     def test_help_public_entrypoint(self):
         result = subprocess.run([sys.executable, str(SCRIPT), "--help"],
                                 check=True, capture_output=True)
