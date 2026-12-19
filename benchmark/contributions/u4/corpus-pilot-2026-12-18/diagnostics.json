@@ -1,0 +1,324 @@
+{
+  "run_id": "u4_pilot_rag_20261218t183413z",
+  "http_failures": 0,
+  "responses": {
+    "model_confirmed_response": 21,
+    "model_confirmed_failure": 6,
+    "no_model_refusal": 1
+  },
+  "unlinked_model_events": 0,
+  "latency": {
+    "model_confirmed_response_ollama": {
+      "n": 21,
+      "median_ms": 14114.26534,
+      "p95_ms": 22776.552244
+    },
+    "model_confirmed_response_client": {
+      "n": 21,
+      "median_ms": 14119,
+      "p95_ms": 22781
+    },
+    "model_confirmed_failure_ollama": {
+      "n": 6,
+      "median_ms": 17124.8615255,
+      "p95_ms": 33807.727308
+    },
+    "model_confirmed_failure_client": {
+      "n": 6,
+      "median_ms": 17129.5,
+      "p95_ms": 33812
+    },
+    "no_model_refusal_client": {
+      "n": 1,
+      "median_ms": 1,
+      "p95_ms": 1
+    }
+  },
+  "observations": [
+    {
+      "case_id": "u4_pilot_01",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 35126,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_02",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 17752,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [
+        "u2_department_biit_address",
+        "u2_ieias_automation"
+      ],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_03",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 12601,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_04",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 20128,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_05",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 15217,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_06",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 14982,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_07",
+      "status": "unavailable",
+      "error": "invalid_output",
+      "method": "model_confirmed_failure",
+      "client_ms": 14945,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_08",
+      "status": "insufficient",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 12043,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [
+        "u2_eios_classes"
+      ],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_09",
+      "status": "unavailable",
+      "error": "invalid_output",
+      "method": "model_confirmed_failure",
+      "client_ms": 18308,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_10",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 12569,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_11",
+      "status": "unavailable",
+      "error": "invalid_output",
+      "method": "model_confirmed_failure",
+      "client_ms": 26462,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_12",
+      "status": "unavailable",
+      "error": "invalid_output",
+      "method": "model_confirmed_failure",
+      "client_ms": 15951,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_13",
+      "status": "unavailable",
+      "error": "invalid_output",
+      "method": "model_confirmed_failure",
+      "client_ms": 15255,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_14",
+      "status": "unavailable",
+      "error": "invalid_output",
+      "method": "model_confirmed_failure",
+      "client_ms": 33812,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_15",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 17211,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_16",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 22781,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_17",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 14119,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_18",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 18697,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_19",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 13040,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_20",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 12127,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_21",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 10688,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_22",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 15520,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_23",
+      "status": "insufficient",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 7181,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_24",
+      "status": "answered",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 21445,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_25",
+      "status": "insufficient",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 10595,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_26",
+      "status": "insufficient",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 8987,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_27",
+      "status": "insufficient",
+      "error": null,
+      "method": "model_confirmed_response",
+      "client_ms": 10274,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    },
+    {
+      "case_id": "u4_pilot_28",
+      "status": "insufficient",
+      "error": null,
+      "method": "no_model_refusal",
+      "client_ms": 1,
+      "all_top5_in_context": true,
+      "expected_missing_in_search": [],
+      "retrieved_expected_missing_in_context": []
+    }
+  ]
+}

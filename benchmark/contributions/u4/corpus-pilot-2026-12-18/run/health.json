@@ -1,0 +1,15 @@
+{
+  "mode": "ollama",
+  "contract_version": "1.0.0",
+  "answer_configured": true,
+  "answer_source": "configured",
+  "knowledge_digest": "b8d2230d4b89431e61a453e3b63b8adc92c8739976694335dafe503e361af2de",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 400,
+    "num_gpu": 0
+  },
+  "prompt_version": "magtu-nosov-grounded-v3"
+}

@@ -1,0 +1,25 @@
+{
+  "run_id": "u4_pilot_rag_20261218t183413z",
+  "contract_version": "1.0.0",
+  "started_at": "2026-12-18T18:34:13.553205+00:00",
+  "code_commit": "02d64786259f78f5b9fe30443930d3cc84a003b4",
+  "as_of": "2026-12-18",
+  "knowledge_digest": "b8d2230d4b89431e61a453e3b63b8adc92c8739976694335dafe503e361af2de",
+  "benchmark_digest": "836dc95fe8e1edbaf1185ccbae9d25ef081ab735dac4cb7bf5eaa013a616c36f",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "python_version": "3.12.16",
+  "sqlite_version": "3.55.0",
+  "ollama_version": "0.40.23",
+  "prompt_version": "magtu-nosov-grounded-v3",
+  "hardware": "Linux x86_64; CPU only; AMD EPYC 9V45 96-Core Processor; 9 visible logical CPUs; 10206448 kB RAM; Ollama one loaded model and single parallel request",
+  "is_synthetic": false,
+  "settings": {
+    "k": 5,
+    "context_max_chars": 4000,
+    "model_context_tokens": 8192,
+    "max_output_tokens": 400,
+    "temperature": 0,
+    "timeout_seconds": 590
+  }
+}
