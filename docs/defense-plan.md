@@ -11,18 +11,21 @@
 
 ## Ноутбук У3 после перезагрузки
 
-Для проверки новых сведений распакуйте [текущую main](https://github.com/VoxMain212/MagtuAI/archive/refs/heads/main.zip) в отдельную папку. Сохраните рабочую версию 1.0.0 в резерве. Старый индекс не знает имени ректора. В новой папке выполните `.\deploy.cmd bootstrap` по [инструкции](deployment.md). Запустите Ollama с моделью `qwen3:4b-instruct-2507-q4_K_M`. Остановите прежний Long Poll и API. В PowerShell из корня новой копии выполните
+Для проверки новых сведений распакуйте [версию 1.1.0](https://github.com/VoxMain212/MagtuAI/archive/refs/tags/v1.1.0.zip) в отдельную папку. Сохраните рабочую версию 1.0.0 в резерве. Старый индекс не знает имени ректора. В новой папке выполните `.\deploy.cmd bootstrap` по [инструкции](deployment.md). Запустите Ollama с моделью `qwen3:4b-instruct-2507-q4_K_M`. Остановите прежний Long Poll и API. В PowerShell из корня новой копии выполните
 
 ```powershell
 $ErrorActionPreference = 'Stop'
 .\deploy.cmd index --as-of 2026-12-19
 if ($LASTEXITCODE -ne 0) { throw 'Index build failed' }
-$expected = .\.venv\Scripts\python.exe scripts/snapshot.py --check knowledge/snapshot.json
-if ($LASTEXITCODE -ne 0 -or $expected -ne 'c8a1e54e43e15b0ce4a29a581e962d0f303c87baeccfdca0d8ba9a365a06441d') { throw 'Unexpected corpus' }
-.\.venv\Scripts\python.exe -I -c "import sys; from magtuai.application import index_path,load_index; from magtuai.contracts import Contracts,default_directory; sys.exit(0 if load_index(index_path(Contracts(default_directory()))).knowledge_digest == sys.argv[1] else 1)" $expected
-if ($LASTEXITCODE -ne 0) { throw 'Wrong SQLite index' }
-.\deploy.cmd doctor --warmup
-if ($LASTEXITCODE -ne 0) { throw 'Check Ollama' }
+.\deploy.cmd doctor --snapshot --warmup
+if ($LASTEXITCODE -ne 0) { throw 'Check snapshot and Ollama' }
+```
+
+Убедитесь, что digest начинается с `c8a1e54e`. Если проверка не прошла, не запускайте старый процесс в расчёте на новую базу. Проверьте переменные `KB_DIR`, `KB_INDEX_PATH` и текущую папку. После установки можно проверить бота без VK и токена. Короткая репетиция включает ректора и составной вопрос. Полная проверка без параметров может занять несколько минут на CPU.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check-defense.py --case rector --case changes
+if ($LASTEXITCODE -ne 0) { throw 'Rehearsal failed' }
 ```
 
 Для измерения холодного старта пропустите прогрев и используйте [методику замеров](../benchmark/contributions/u4/defense/performance/). Перед демонстрацией в отдельном окне без трансляции экрана запустите единственный экземпляр бота. Ключ введите в скрытое поле. Команда подключается к [тестовому сообществу](https://vk.ru/club244330499).
@@ -32,8 +35,8 @@ $env:VK_GROUP_ID = '244330499'
 $secure = Read-Host 'VK token' -AsSecureString
 try {
     $env:VK_GROUP_TOKEN = [System.Net.NetworkCredential]::new('', $secure).Password
-    .\deploy.cmd doctor --vk
-    if ($LASTEXITCODE -eq 0) { .\deploy.cmd vk --live }
+    .\deploy.cmd doctor --vk --snapshot
+    if ($LASTEXITCODE -eq 0) { .\deploy.cmd vk --live --snapshot }
 } finally {
     Remove-Item Env:VK_GROUP_TOKEN -ErrorAction SilentlyContinue
     Remove-Variable secure
