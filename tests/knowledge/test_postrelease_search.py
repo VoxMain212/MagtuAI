@@ -31,6 +31,9 @@ class PostreleaseSearchTests(unittest.TestCase):
             "Какой есть КВН в МГТУ?": "u2_kvn1934_activities",
             "Что такое Движение Первых?": "u2_first_movement_projects",
             "Где можно перекусить на Южке?": "u2_campus_catering_south",
+            "Где поесть?": "u2_campus_catering_south",
+            "Что перекусить?": "u2_campus_catering_south",
+            "Где перекусить между парами в МГТУ?": "u2_campus_catering_south",
         }
         with TemporaryDirectory() as directory:
             index = Path(directory) / "index.sqlite"
@@ -40,6 +43,10 @@ class PostreleaseSearchTests(unittest.TestCase):
                     with self.subTest(question=question):
                         hits = [h["context"]["chunk"] for h in search.search(question, k=5)]
                         self.assertEqual(hits[0]["chunk_id"], needed)
+                        if needed == "u2_campus_catering_south":
+                            self.assertIn("«Мама испекла» внутри университета", hits[0]["text"])
+                            self.assertNotIn("Калинина", hits[0]["text"])
+                            self.assertIn("уточнены студентом", hits[0]["locator"])
                         if needed == APPEAL:
                             self.assertIn("приложение Т", hits[0]["locator"])
                             self.assertIn("лично в день объявления оценки", hits[0]["text"])
