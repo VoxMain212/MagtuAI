@@ -1,0 +1,118 @@
+"""Read-only, deterministic BM25 retrieval for one fixed SQLite snapshot."""
+
+from contextlib import closing
+from datetime import date
+import json
+from pathlib import Path
+import re
+import sqlite3
+from threading import RLock
+import unicodedata
+
+from ..types import IndexUnavailable, RetrievedChunk
+
+INDEX_VERSION = 1
+_STOP = frozenset("""
+а без был была были было бы в вам вас весь вы где да для до его ее если есть
+еще же за зачем и из или их к как какая какие какой кем когда кого кому которая
+который кто куда ли мне можно мы на над найти нам нас наш не нет но о об один
+он она они оно от по под пожалуйста подробнее после почему при про пусть с
+свой себе себя со там то того тогда тут ты у уж чем через что чтобы эта это
+эти этот я
+""".split())
+_WORD = re.compile(r"[^\W_]+", re.UNICODE)
+_RUSSIAN = re.compile("[а-я]+")
+_VOWEL = re.compile("[аеиоуыэюя]")
+
+# A conservative Russian inflection pass on RV (the part after the first vowel).
+# Do not stem codes, acronyms mixed with digits, or Latin words.
+_SUFFIXES = re.compile(
+    r"(?:иями|ями|ами|ыми|ими|его|ого|ему|ому|ией|иям|иях|"
+    r"ьях|ев|ов|ей|ий|ям|ях|ем|ом|ам|ах|ью|ия|ья|ии|ию|"
+    r"ые|ие|ая|яя|ое|ее|ою|ею|ую|юю|ым|им|"
+    r"а|я|ы|и|у|ю|е|о|ь)$"
+)
+_DIGEST = re.compile(r"[0-9a-f]{64}")
+
+
+def _stem(token: str) -> str:
+    first_vowel = _VOWEL.search(token)
+    if len(token) < 4 or not first_vowel or not _RUSSIAN.fullmatch(token):
+        return token
+    start = first_vowel.end()
+    rv = token[start:]
+    shortened = token[:start] + _SUFFIXES.sub("", rv, count=1)
+    # e.g. «преподаватель» and «преподаватели».
+    return shortened if len(shortened) >= 3 else token
+
+
+def tokens(text: str) -> list[str]:
+    """Apply the same normalization to both indexed text and queries."""
+    words = _WORD.findall(unicodedata.normalize("NFKC", text).casefold().replace("ё", "е"))
+    return [_stem(word) for word in words if word not in _STOP and (len(word) > 1 or word.isdecimal())]
+
+
+class SQLiteRetriever:
+    def __init__(self, path: Path) -> None:
+        self._lock = RLock()
+        self._connection: sqlite3.Connection | None = None
+        connection: sqlite3.Connection | None = None
+        try:
+            uri = path.resolve().as_uri() + "?mode=ro&immutable=1"
+            connection = sqlite3.connect(uri, uri=True, check_same_thread=False)
+            with closing(connection.cursor()) as cursor:
+                version = cursor.execute("PRAGMA user_version").fetchone()[0]
+                if version != INDEX_VERSION:
+                    raise ValueError(f"unsupported index format: {version}")
+                if cursor.execute("PRAGMA quick_check(1)").fetchone() != ("ok",):
+                    raise ValueError("SQLite integrity check failed")
+                metadata = dict(cursor.execute("SELECT key, value FROM metadata"))
+                digest = metadata.get("knowledge_digest")
+                if not isinstance(digest, str) or not _DIGEST.fullmatch(digest):
+                    raise ValueError("missing or invalid knowledge digest")
+                date.fromisoformat(metadata["as_of"])
+                cursor.execute("SELECT c.record, s.record FROM chunks c JOIN sources s USING(source_id) LIMIT 0")
+                cursor.execute("SELECT chunk_id FROM entries WHERE entries MATCH ? LIMIT 0", ('"check"',))
+            self._digest = digest
+            self._connection = connection
+        except (OSError, sqlite3.Error, KeyError, ValueError) as exc:
+            if connection is not None:
+                connection.close()
+            raise IndexUnavailable(f"{path}: {exc}") from exc
+
+    @property
+    def knowledge_digest(self) -> str:
+        return self._digest
+
+    def close(self) -> None:
+        with self._lock:
+            if self._connection is not None:
+                self._connection.close()
+                self._connection = None
+
+    def search(self, question: str, *, k: int) -> list[RetrievedChunk]:
+        terms = list(dict.fromkeys(tokens(question)))[:128]
+        if not terms or k <= 0:
+            return []
+        expression = " OR ".join(f'"{term}"' for term in terms)
+        with self._lock:
+            if self._connection is None:
+                raise IndexUnavailable("knowledge index is closed")
+            try:
+                with closing(self._connection.cursor()) as cursor:
+                    rows = cursor.execute("""
+                        SELECT c.record, s.record, bm25(entries) AS cost
+                        FROM entries
+                        JOIN chunks c ON c.chunk_id = entries.chunk_id
+                        JOIN sources s ON s.source_id = c.source_id
+                        WHERE entries MATCH ?
+                        ORDER BY cost, c.chunk_id COLLATE BINARY
+                        LIMIT ?
+                    """, (expression, k))
+                    return [
+                        {"context": {"chunk": json.loads(chunk), "source": json.loads(source)},
+                         "rank": rank, "score": -cost}
+                        for rank, (chunk, source, cost) in enumerate(rows, start=1)
+                    ]
+            except (sqlite3.Error, ValueError) as exc:
+                raise IndexUnavailable(f"knowledge index read failed: {exc}") from exc
