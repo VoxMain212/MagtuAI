@@ -1,0 +1,24 @@
+{
+  "main_commit": "e72868690619a44fa2a9c762e1e3a5147b3c3447",
+  "corpus_commit": "0b8048a",
+  "as_of": "2026-12-19",
+  "knowledge_digest": "c92144eeab05825990e31e1b820b6ccd2695ae687cbc48ce526484563a7db1ad",
+  "public_dev_count": 30,
+  "private_candidates_count": 70,
+  "private_counts_by_category": {
+    "multi_evidence": 14,
+    "direct": 24,
+    "rephrased": 2,
+    "kb_gap": 15,
+    "ambiguous": 7,
+    "out_of_scope": 8
+  },
+  "candidate_group_count": 49,
+  "cleaned_obvious_collisions": 10,
+  "private_candidates_with_manual_watch": 13,
+  "distinct_structured_exposed_intents": 191,
+  "exact_normalized_private_vs_exposed_duplicates": 0,
+  "holdout_assigned": false,
+  "holdout_run": false,
+  "status": "provisional; no independence/final gold certification"
+}

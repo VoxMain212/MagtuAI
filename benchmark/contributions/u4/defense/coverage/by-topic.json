@@ -1,0 +1,143 @@
+{
+  "main_commit": "e72868690619a44fa2a9c762e1e3a5147b3c3447",
+  "corpus_commit": "0b8048a",
+  "as_of": "2026-12-19",
+  "knowledge_digest": "c92144eeab05825990e31e1b820b6ccd2695ae687cbc48ce526484563a7db1ad",
+  "nominal_active_sources": 48,
+  "nominal_active_chunks": 256,
+  "scope_excluded_source_ids": [
+    "u2_library"
+  ],
+  "potentially_in_scope_active_sources": 47,
+  "potentially_in_scope_active_chunks": 255,
+  "method": "technical inventory by Source.topic; evidence usable across topics; scope exclusion was audited for filial library only; 50 independent information needs manually assessed",
+  "overall": {
+    "needs": 50,
+    "fully": 24,
+    "partial": 19,
+    "absent": 7,
+    "strict_coverage": 0.48
+  },
+  "by_topic": [
+    {
+      "topic": "structure",
+      "active_sources": 7,
+      "active_chunks": 30,
+      "main_scope_sources": 7,
+      "main_scope_chunks": 30,
+      "needs": 5,
+      "fully": 2,
+      "partial": 3,
+      "absent": 0,
+      "strict_coverage": 0.4
+    },
+    {
+      "topic": "staff",
+      "active_sources": 9,
+      "active_chunks": 141,
+      "main_scope_sources": 9,
+      "main_scope_chunks": 141,
+      "needs": 5,
+      "fully": 4,
+      "partial": 0,
+      "absent": 1,
+      "strict_coverage": 0.8
+    },
+    {
+      "topic": "navigation",
+      "active_sources": 2,
+      "active_chunks": 4,
+      "main_scope_sources": 2,
+      "main_scope_chunks": 4,
+      "needs": 5,
+      "fully": 2,
+      "partial": 3,
+      "absent": 0,
+      "strict_coverage": 0.4
+    },
+    {
+      "topic": "schedule",
+      "active_sources": 1,
+      "active_chunks": 1,
+      "main_scope_sources": 1,
+      "main_scope_chunks": 1,
+      "needs": 5,
+      "fully": 3,
+      "partial": 1,
+      "absent": 1,
+      "strict_coverage": 0.6
+    },
+    {
+      "topic": "academic_process",
+      "active_sources": 6,
+      "active_chunks": 28,
+      "main_scope_sources": 6,
+      "main_scope_chunks": 28,
+      "needs": 5,
+      "fully": 3,
+      "partial": 2,
+      "absent": 0,
+      "strict_coverage": 0.6
+    },
+    {
+      "topic": "documents",
+      "active_sources": 5,
+      "active_chunks": 12,
+      "main_scope_sources": 5,
+      "main_scope_chunks": 12,
+      "needs": 5,
+      "fully": 2,
+      "partial": 3,
+      "absent": 0,
+      "strict_coverage": 0.4
+    },
+    {
+      "topic": "financial_support",
+      "active_sources": 5,
+      "active_chunks": 18,
+      "main_scope_sources": 5,
+      "main_scope_chunks": 18,
+      "needs": 5,
+      "fully": 4,
+      "partial": 1,
+      "absent": 0,
+      "strict_coverage": 0.8
+    },
+    {
+      "topic": "career",
+      "active_sources": 3,
+      "active_chunks": 5,
+      "main_scope_sources": 3,
+      "main_scope_chunks": 5,
+      "needs": 5,
+      "fully": 2,
+      "partial": 3,
+      "absent": 0,
+      "strict_coverage": 0.4
+    },
+    {
+      "topic": "services",
+      "active_sources": 5,
+      "active_chunks": 8,
+      "main_scope_sources": 4,
+      "main_scope_chunks": 7,
+      "needs": 5,
+      "fully": 1,
+      "partial": 1,
+      "absent": 3,
+      "strict_coverage": 0.2
+    },
+    {
+      "topic": "student_life",
+      "active_sources": 5,
+      "active_chunks": 9,
+      "main_scope_sources": 5,
+      "main_scope_chunks": 9,
+      "needs": 5,
+      "fully": 1,
+      "partial": 2,
+      "absent": 2,
+      "strict_coverage": 0.2
+    }
+  ]
+}
