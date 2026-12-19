@@ -1,0 +1,25 @@
+{
+  "run_id": "u4_defense_20261219_120747_517869",
+  "contract_version": "1.0.0",
+  "started_at": "2026-12-19T12:07:47.517869+00:00",
+  "as_of": "2026-12-19",
+  "code_commit": "db6415e328d460e04b1f15caa70fa510fb6dd265",
+  "knowledge_digest": "7ba7278504f3f53d859ec46499d869e847c7eb97b43a66b4dc6f21727258f448",
+  "benchmark_digest": "62d1caf3fcf7db1a42a27c54d069156621d0db31c7b822fb736ec0c49ae63182",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "python_version": "3.12.16",
+  "sqlite_version": "3.55.0",
+  "ollama_version": "0.40.23",
+  "prompt_version": "magtu-nosov-grounded-v3",
+  "is_synthetic": false,
+  "hardware": "{\"os\": \"Linux-6.18.64-x86_64-with-glibc2.41\", \"arch\": \"x86_64\", \"cpu\": \"AMD EPYC 9V45 96-Core Processor\", \"logical\": 9, \"physical\": 9, \"affinity\": 9, \"ram_bytes\": 10451402752}",
+  "settings": {
+    "k": 5,
+    "context_max_chars": 4000,
+    "model_context_tokens": 8192,
+    "max_output_tokens": 400,
+    "temperature": 0,
+    "timeout_seconds": 420
+  }
+}

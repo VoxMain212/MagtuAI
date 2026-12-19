@@ -39,6 +39,13 @@ def validate(p):
 
 def observed_warm(path):
     d = json.loads(path.read_text(encoding="utf-8"))
+    if "group_ms" in d:
+        selected = d["group_ms"].get("model_warm") or {}
+        first = (d.get("first_model") or {}).get("case_id")
+        warm = [r["client_ms"] for r in d["requests"] if r["group"] == "model_confirmed" and r["case_id"] != first]
+        if not warm or selected.get("n") != len(warm) or not math.isclose(mean(warm), selected["mean"]):
+            raise ValueError("warm model timings do not match available request rows")
+        return mean(warm)/1000, len(warm)
     first = d["first_model_request"]["case_id"]
     a = [r["client_ms"] / 1000 for r in d["case_timings"]
          if r["bucket"] == "model_response" and r["case_id"] != first]
@@ -102,7 +109,8 @@ def calculate(performance, params, prefix):
             rows.append(dict(scenario=name, warm_service_s=sec, warm_n=count) | model(p, sec, load))
     report = ["# Экономическая модель: сценарии, не фактическая экономия", "",
               f"Факт: среднее клиентское время тёплого модельного запроса {sec:.6f} с, n={count}.",
-              "Источник: архивный облачный RAG performance.json, не VK и не ПК защиты.",
+              ("Источник: переданная запись облачного RAG, не VK и не ПК защиты." if "group_ms" in json.loads(performance.read_text(encoding="utf-8")) else
+               "Источник: архивный облачный RAG performance.json, не VK и не ПК защиты."),
               "Прочие входы — допущения. Нагрузка прогнозная, не телеметрия. Выгода времени не равна сокращению расходов.", "",
               "|Сценарий|Запросов/день|Ёмкость/день|Обработано/мес.|Не помещается/мес.|Локально, ₽/мес.|API*, ₽/мес.|₽/попытка|Сотрудники, чистые ч/мес.|Студенты, ч/мес.|",
               "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]

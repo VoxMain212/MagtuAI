@@ -1,0 +1,275 @@
+{
+  "machine": "cloud",
+  "hardware": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "arch": "x86_64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logical": 9,
+    "physical": 9,
+    "affinity": 9,
+    "ram_bytes": 10451402752
+  },
+  "startup_to_health_ready_ms": 758,
+  "model_disk_bytes_ollama": 2497293803,
+  "effective_ollama_options": {
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 400,
+    "num_gpu": 0
+  },
+  "client_timeout_seconds": 430,
+  "sampling_wait_seconds": 0.25,
+  "memory_measure": "PSS",
+  "memory_scope": "local API + Ollama + probe + descendants",
+  "ram_bytes": {
+    "idle_loaded": {
+      "n": 18,
+      "mean": 5240137329.777778,
+      "median": 5240146944.0,
+      "p95_nearest_rank": 5240146944,
+      "min": 5240079360,
+      "max": 5240146944
+    },
+    "idle_unloaded": {
+      "n": 20,
+      "mean": 75908556.8,
+      "median": 76229632.0,
+      "p95_nearest_rank": 76229632,
+      "min": 74265600,
+      "max": 76229632
+    },
+    "workload": {
+      "n": 1790,
+      "mean": 4429575303.007821,
+      "median": 4290232320.0,
+      "p95_nearest_rank": 5242559488,
+      "min": 75038720,
+      "max": 5242928128
+    }
+  },
+  "attempts": 30,
+  "first_model": {
+    "case_id": "u4_prov_01",
+    "first_confirmed_model_http_ms": 28317,
+    "model_load_ms": 6351.421228,
+    "technical": false
+  },
+  "first_http_ms": 28317,
+  "technical_failures": 2,
+  "group_ms": {
+    "model_confirmed": {
+      "n": 25,
+      "mean": 18705.12,
+      "median": 17930,
+      "p95_nearest_rank": 29611,
+      "min": 9574,
+      "max": 35254
+    },
+    "model_warm": {
+      "n": 24,
+      "mean": 18304.625,
+      "median": 17797.0,
+      "p95_nearest_rank": 29611,
+      "min": 9574,
+      "max": 35254
+    },
+    "technical_failure": {
+      "n": 2,
+      "mean": 16415,
+      "median": 16415.0,
+      "p95_nearest_rank": 20681,
+      "min": 12149,
+      "max": 20681
+    },
+    "program_without_context": {
+      "n": 3,
+      "mean": 1.6666666666666667,
+      "median": 2,
+      "p95_nearest_rank": 2,
+      "min": 1,
+      "max": 2
+    }
+  },
+  "requests": [
+    {
+      "case_id": "u4_prov_01",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 28317
+    },
+    {
+      "case_id": "u4_prov_02",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 18745
+    },
+    {
+      "case_id": "u4_prov_03",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 10566
+    },
+    {
+      "case_id": "u4_prov_04",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 23281
+    },
+    {
+      "case_id": "u4_prov_05",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 17930
+    },
+    {
+      "case_id": "u4_prov_06",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 17958
+    },
+    {
+      "case_id": "u4_prov_07",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 18906
+    },
+    {
+      "case_id": "u4_prov_08",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 21704
+    },
+    {
+      "case_id": "u4_prov_09",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 21163
+    },
+    {
+      "case_id": "u4_prov_10",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 14260
+    },
+    {
+      "case_id": "u4_prov_11",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 29611
+    },
+    {
+      "case_id": "u4_prov_12",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 16560
+    },
+    {
+      "case_id": "u4_prov_13",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 16908
+    },
+    {
+      "case_id": "u4_prov_14",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 35254
+    },
+    {
+      "case_id": "u4_prov_15",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 17664
+    },
+    {
+      "case_id": "u4_prov_16",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 20962
+    },
+    {
+      "case_id": "u4_prov_17",
+      "status": "unavailable",
+      "group": "technical_failure",
+      "client_ms": 20681
+    },
+    {
+      "case_id": "u4_prov_18",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 17289
+    },
+    {
+      "case_id": "u4_prov_19",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 14191
+    },
+    {
+      "case_id": "u4_prov_20",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 22719
+    },
+    {
+      "case_id": "u4_prov_21",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 11158
+    },
+    {
+      "case_id": "u4_prov_22",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 13362
+    },
+    {
+      "case_id": "u4_prov_23",
+      "status": "clarify",
+      "group": "program_without_context",
+      "client_ms": 2
+    },
+    {
+      "case_id": "u4_prov_24",
+      "status": "clarify",
+      "group": "program_without_context",
+      "client_ms": 2
+    },
+    {
+      "case_id": "u4_prov_25",
+      "status": "insufficient",
+      "group": "model_confirmed",
+      "client_ms": 11490
+    },
+    {
+      "case_id": "u4_prov_26",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 22720
+    },
+    {
+      "case_id": "u4_prov_27",
+      "status": "insufficient",
+      "group": "model_confirmed",
+      "client_ms": 9574
+    },
+    {
+      "case_id": "u4_prov_28",
+      "status": "insufficient",
+      "group": "program_without_context",
+      "client_ms": 1
+    },
+    {
+      "case_id": "u4_prov_29",
+      "status": "unavailable",
+      "group": "technical_failure",
+      "client_ms": 12149
+    },
+    {
+      "case_id": "u4_prov_30",
+      "status": "answered",
+      "group": "model_confirmed",
+      "client_ms": 15336
+    }
+  ]
+}
