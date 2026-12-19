@@ -1,0 +1,534 @@
+{
+  "date": "2026-12-19",
+  "counts": {
+    "live-fetch": 38,
+    "not-reconfirmed": 11,
+    "official-indexed-copy": 3,
+    "official-indexed-pdf": 3,
+    "reviewed-archive-copy": 1,
+    "reviewed-previously-and-official-index": 1
+  },
+  "scope": "URL and path reviewed for all records; link evidence is not a full text or currency review.",
+  "sources": [
+    {
+      "source_id": "u2_academic_leave_regulation",
+      "url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18935-poryadok-predostavleniya-akademicheskogo-otpuska-2026.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18935-poryadok-predostavleniya-akademicheskogo-otpuska-2026.html",
+        "mime": "application/pdf"
+      }
+    },
+    {
+      "source_id": "u2_academic_rules",
+      "url": "https://magtu.ru/sveden/document.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/document.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_accessibility",
+      "url": "https://magtu.ru/sveden/objects.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/objects.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_attestation_regulation",
+      "url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18898-smk-pvd-3-2-77-26-versiya-1-poryadok-organizatsii-i-provedeniya-promezhutochnoj-attestatsii-obuchayushchikhsya-v-universitete.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18898-smk-pvd-3-2-77-26-versiya-1-poryadok-organizatsii-i-provedeniya-promezhutochnoj-attestatsii-obuchayushchikhsya-v-universitete.html",
+        "mime": "application/pdf"
+      }
+    },
+    {
+      "source_id": "u2_buildings",
+      "url": "https://magtu.ru/139-sluzhebnaya/13194-skhema-korpusov.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/139-sluzhebnaya/13194-skhema-korpusov.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_career",
+      "url": "https://career.magtu.ru/o-nas/",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_department_biit",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-biznes-informatiki-i-informatsionnykh-tekhnologij.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-biznes-informatiki-i-informatsionnykh-tekhnologij.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_dept_aem",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-avtomatizirovannogo-elektroprivoda-i-mekhatroniki.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-avtomatizirovannogo-elektroprivoda-i-mekhatroniki.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_dept_epp",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektrosnabzheniya-promyshlennykh-predpriyatij.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektrosnabzheniya-promyshlennykh-predpriyatij.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_dept_tes",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-teplotekhnicheskikh-i-energeticheskikh-sistem.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-teplotekhnicheskikh-i-energeticheskikh-sistem.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_diploma",
+      "url": "https://magtu.ru/student/bakalavriat-spetsialitet-magistratura/diplomy-udostovereniya-svidetelstva.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/student/bakalavriat-spetsialitet-magistratura/diplomy-udostovereniya-svidetelstva.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_distant_contacts",
+      "url": "https://distant.magtu.ru/?page_id=359",
+      "link_evidence": "official-indexed-copy",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_distant_home",
+      "url": "https://distant.magtu.ru/",
+      "link_evidence": "official-indexed-copy",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_dormitories",
+      "url": "https://magtu.ru/abit/172-studencheskij-gorodok.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/abit/172-studencheskij-gorodok.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_dormitory_fees_2026",
+      "url": "https://magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19771-prikaz-10-30-552-ot-13-08-2026-g-ob-oplate-za-prozhivanie-v-obshchezhitiyakh-universiteta.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19771-prikaz-10-30-552-ot-13-08-2026-g-ob-oplate-za-prozhivanie-v-obshchezhitiyakh-universiteta.html",
+        "mime": "application/pdf"
+      }
+    },
+    {
+      "source_id": "u2_dormitory_move_in",
+      "url": "https://www.mtg.magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19429-pamyatka-po-zaseleniyu-v-obshchezhitiya.html",
+      "link_evidence": "official-indexed-pdf",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_dormitory_schedule_2026",
+      "url": "https://magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19427-grafik-zaseleniya-2026-2027.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/433-normativnye-dokumenty-studgorodka/19427-grafik-zaseleniya-2026-2027.html",
+        "mime": "application/pdf"
+      }
+    },
+    {
+      "source_id": "u2_eios",
+      "url": "https://magtu.ru/sveden/objects/purposeeios.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/objects/purposeeios.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_faq",
+      "url": "https://magtu.ru/faq.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/faq.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_grants",
+      "url": "https://magtu.ru/sveden/grants.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/grants.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_profcom_scholarship_calc",
+      "url": "https://profcom.magtu.ru/stipend_calculator/",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_ieias",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_jobs",
+      "url": "https://career.magtu.ru/studentu/vakansii-i-stazhirovki/",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_license",
+      "url": "https://magtu.ru/university/litsenziya-i-akkreditatsiya.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/university/litsenziya-i-akkreditatsiya.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_magtu_campus",
+      "url": "https://magtu.ru/sveden/struct/strukturnye-podrazdeleniya/sluzhby/sotcialnye-sluzhby/studencheskij-gorodok.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/strukturnye-podrazdeleniya/sluzhby/sotcialnye-sluzhby/studencheskij-gorodok.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_material_aid_order_85",
+      "url": "https://www.magtu.ru/sveden/grants/normativnye-pravovye-akty-reglamentiruyushchie-stipendialnoe-obespechenie/send/126-stipendial-noe-obespechenie/18755-prikaz-10-30-85-ob-okazanii-materialnoj-podderzhki-obuchayushchimsya.html",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "HTTP 503; автоматический сбор пропущен"
+      }
+    },
+    {
+      "source_id": "u2_material_aid_order_86",
+      "url": "https://magtu.ru/sveden/grants/normativnye-pravovye-akty-reglamentiruyushchie-stipendialnoe-obespechenie/send/126-stipendial-noe-obespechenie/18756-prikaz-10-30-86-ob-okazanii-materialnoj-podderzhki-obuchayushchimsya.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/grants/normativnye-pravovye-akty-reglamentiruyushchie-stipendialnoe-obespechenie/send/126-stipendial-noe-obespechenie/18756-prikaz-10-30-86-ob-okazanii-materialnoj-podderzhki-obuchayushchimsya.html",
+        "mime": "application/pdf"
+      }
+    },
+    {
+      "source_id": "u2_one_stop",
+      "url": "https://magtu.ru/sveden/struct/strukturnye-podrazdeleniya/upravleniya/upravlenie-kommunikatsij-i-marketinga/tsentr-edinogo-okna.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/strukturnye-podrazdeleniya/upravleniya/upravlenie-kommunikatsij-i-marketinga/tsentr-edinogo-okna.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_oop_2026",
+      "url": "https://www.magtu.ru/oop/",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "правила robots.txt не подтверждены"
+      }
+    },
+    {
+      "source_id": "u2_paid_education",
+      "url": "https://magtu.ru/sveden/paid_edu.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/paid_edu.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_portals",
+      "url": "https://magtu.ru/sveden/informatizatsiya/it-resheniya/informatsionnye-resursy-i-portaly.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/informatizatsiya/it-resheniya/informatsionnye-resursy-i-portaly.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_practice",
+      "url": "https://career.magtu.ru/studentu/praktika/",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_programs",
+      "url": "https://magtu.ru/sveden/education/eduop.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/education/eduop.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_public_contacts",
+      "url": "https://ojs.magtu.ru/abit/contacts.php",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_scholarship_policy_v3",
+      "url": "https://www.magtu.ru/servisy-sajta/fajlovyj-arkhiv/send/126-stipendial-noe-obespechenie/18603-smk-o-smgtu-2-2-5-26-stipendialnoe-obespechenie-i-drugie-formy-materialnoj-podderzhki-obuchayushchikhsya.html",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "HTTP 503; автоматический сбор пропущен"
+      }
+    },
+    {
+      "source_id": "u2_scholarship_types",
+      "url": "https://magtu.ru/sveden/grants/svedeniya-o-vidakh-stipendij/podrobnee-o-vidakh-stipendii.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/grants/svedeniya-o-vidakh-stipendij/podrobnee-o-vidakh-stipendii.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_staff_aem_2025",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-avtomatizirovannogo-elektroprivoda-i-mekhatroniki/sostav-kafedry.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-avtomatizirovannogo-elektroprivoda-i-mekhatroniki/sostav-kafedry.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_staff_asu",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-avtomatizirovannykh-sistem-upravleniya/sostav-kafedry.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-avtomatizirovannykh-sistem-upravleniya/sostav-kafedry.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_staff_biit",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-biznes-informatiki-i-informatsionnykh-tekhnologij/%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2-%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D1%8B.html",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_staff_eem",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektroniki-i-mikroelektroniki/sostav-kafedry.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektroniki-i-mikroelektroniki/sostav-kafedry.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_staff_epp",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektrosnabzheniya-promyshlennykh-predpriyatij/sostav-kafedry.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-elektrosnabzheniya-promyshlennykh-predpriyatij/sostav-kafedry.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_staff_iib",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-informatiki-i-informatsionnoj-bezopasnosti/sostav-kafedry.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-informatiki-i-informatsionnoj-bezopasnosti/sostav-kafedry.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_staff_index",
+      "url": "https://magtu.ru/sveden/employees.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/employees.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_staff_tes",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-teplotekhnicheskikh-i-energeticheskikh-sistem/sostav-kafedry.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-energetika/kafedra-teplotekhnicheskikh-i-energeticheskikh-sistem/sostav-kafedry.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_staff_vtp",
+      "url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-vychislitelnoj-tekhniki-i-programmirovaniya/sostav-kafedry.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct/instituty-fakultety-kafedry/institut-energetiki-i-avtomatizirovannykh-sistem/kafedry-instituta/napravlenie-avtomatizirovannye-sistemy/kafedra-vychislitelnoj-tekhniki-i-programmirovaniya/sostav-kafedry.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_student_clubs",
+      "url": "https://magtu.ru/abit/8013-studencheskie-organizatsii.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/abit/8013-studencheskie-organizatsii.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_timetable",
+      "url": "https://timetable.magtu.ru/",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://timetable.magtu.ru/",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_transfer",
+      "url": "https://ojs.magtu.ru/abit/perevod.php",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_university",
+      "url": "https://magtu.ru/sveden/common.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/common.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u2_university_structure",
+      "url": "https://magtu.ru/sveden/struct.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/sveden/struct.html",
+        "mime": "text/html"
+      }
+    },
+    {
+      "source_id": "u1_sports_club",
+      "url": "https://www.magtu.ru/abit/8678-sportivnyj-klub-stalnye-serdtsa.html",
+      "link_evidence": "not-reconfirmed",
+      "collector": {
+        "result": "правила robots.txt не подтверждены"
+      }
+    },
+    {
+      "source_id": "u2_api24_1_curriculum",
+      "url": "https://magtu.ru/oop/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%20%D0%92%D0%9E/2024/09.03.03%20%D0%9F%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0/%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BB%D1%8F%20%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B8/%D0%BE%D1%87%D0%BD%D0%B0%D1%8F/%D0%A3%D0%9F-%D0%90%D0%9F%D0%98%D0%B1-24-1/09.03.03_%D0%90%D0%9F%D0%98%D0%B1-24-1_6.plx.pdf",
+      "link_evidence": "reviewed-archive-copy",
+      "collector": {
+        "result": "URL вне списка допустимых HTTPS-адресов"
+      }
+    },
+    {
+      "source_id": "u2_library_ebs_guide",
+      "url": "https://lib.magtu.ru/doc/rekomendatcii-po-podboru-literatury-dlia-RPD-1.pdf",
+      "link_evidence": "official-indexed-pdf"
+    },
+    {
+      "source_id": "u2_library_main",
+      "url": "https://lib.magtu.ru/elektronnaya-biblioteka",
+      "link_evidence": "official-indexed-copy"
+    },
+    {
+      "source_id": "u2_transfer_regulation",
+      "url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18896-smk-o-pvd-3-2-6-26-versiya-7-poryadok-perevoda-otchisleniya-i-vosstanovleniya.html",
+      "link_evidence": "live-fetch",
+      "collector": {
+        "result": "fetched",
+        "final_url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18896-smk-o-pvd-3-2-6-26-versiya-7-poryadok-perevoda-otchisleniya-i-vosstanovleniya.html",
+        "mime": "application/pdf"
+      }
+    },
+    {
+      "source_id": "u2_transfer_vacancies",
+      "url": "https://magtu.ru/sveden/vacant.html",
+      "link_evidence": "reviewed-previously-and-official-index"
+    },
+    {
+      "source_id": "u2_library_catalog_guide",
+      "url": "https://lib.magtu.ru/doc/poisk-v-elektronnoi-biblioteke.pdf",
+      "link_evidence": "official-indexed-pdf"
+    }
+  ]
+}

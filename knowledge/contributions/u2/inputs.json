@@ -93,12 +93,6 @@
     "manual_only": true
   },
   {
-    "source_id": "u2_library",
-    "url": "https://www.fil.magtu.ru/sveden/objects/purposelib.html",
-    "topic": "services",
-    "manual_only": true
-  },
-  {
     "source_id": "u2_license",
     "url": "https://magtu.ru/university/litsenziya-i-akkreditatsiya.html",
     "topic": "documents"
@@ -282,6 +276,42 @@
     "source_id": "u1_sports_club",
     "url": "https://www.magtu.ru/abit/8678-sportivnyj-klub-stalnye-serdtsa.html",
     "topic": "student_life",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_api24_1_curriculum",
+    "url": "https://magtu.ru/oop/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%20%D0%92%D0%9E/2024/09.03.03%20%D0%9F%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0/%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BB%D1%8F%20%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B8/%D0%BE%D1%87%D0%BD%D0%B0%D1%8F/%D0%A3%D0%9F-%D0%90%D0%9F%D0%98%D0%B1-24-1/09.03.03_%D0%90%D0%9F%D0%98%D0%B1-24-1_6.plx.pdf",
+    "topic": "career",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_library_ebs_guide",
+    "url": "https://lib.magtu.ru/doc/rekomendatcii-po-podboru-literatury-dlia-RPD-1.pdf",
+    "topic": "services",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_library_main",
+    "url": "https://lib.magtu.ru/elektronnaya-biblioteka",
+    "topic": "services",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_transfer_regulation",
+    "url": "https://magtu.ru/actual/fajlovyj-arkhiv/send/269-dokumenty/18896-smk-o-pvd-3-2-6-26-versiya-7-poryadok-perevoda-otchisleniya-i-vosstanovleniya.html",
+    "topic": "academic_process",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_transfer_vacancies",
+    "url": "https://magtu.ru/sveden/vacant.html",
+    "topic": "academic_process",
+    "manual_only": true
+  },
+  {
+    "source_id": "u2_library_catalog_guide",
+    "url": "https://lib.magtu.ru/doc/poisk-v-elektronnoi-biblioteke.pdf",
+    "topic": "services",
     "manual_only": true
   }
 ]
