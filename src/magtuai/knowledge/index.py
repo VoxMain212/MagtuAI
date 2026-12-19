@@ -56,9 +56,18 @@ def build_index(kb_dir: Path, index_path: Path, *, as_of: date) -> str:
         with closing(SQLiteRetriever(temp)) as retriever:
             if retriever.knowledge_digest != digest:
                 raise ValueError("SQLite knowledge digest mismatch")
-        with temp.open("rb") as file:
+        # Windows requires a write-capable descriptor for fsync.
+        with temp.open("r+b") as file:
             os.fsync(file.fileno())
-        os.replace(temp, index_path)
+        try:
+            os.replace(temp, index_path)
+        except PermissionError as exc:
+            if os.name != "nt" or getattr(exc, "winerror", None) not in (5, 32, 33):
+                raise
+            raise PermissionError(
+                "Не удалось заменить индекс SQLite. Остановите API/VK, закройте индекс "
+                "в других программах, проверьте права на каталог и повторите сборку."
+            ) from exc
     finally:
         temp.unlink(missing_ok=True)
     return digest
