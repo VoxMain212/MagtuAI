@@ -10,6 +10,7 @@ from threading import RLock
 import unicodedata
 
 from ..types import IndexUnavailable, RetrievedChunk
+from .schedule import GROUP_PREFIX, schedule_lookup
 
 INDEX_VERSION = 1
 _STOP = frozenset("""
@@ -100,15 +101,32 @@ class SQLiteRetriever:
                 raise IndexUnavailable("knowledge index is closed")
             try:
                 with closing(self._connection.cursor()) as cursor:
+                    selected = schedule_lookup(question)
+                    if selected:
+                        if len(selected) == 3 and k == 1:
+                            selected = selected[-1:]
+                        return self._schedule_rows(cursor, selected, k)
+                    words = question.casefold().replace("ё", "е")
+                    master_only = (
+                        re.search(r"\bмагистр\w*", words)
+                        and re.search(r"\b(?:стипенди\w*|пгас|гас|гсс)\b", words)
+                        and not re.search(r"\b(?:бакалавр\w*|аспирант\w*|специалитет\w*)", words)
+                    )
+                    # Rates confirmed only for bachelors, and separate PhD rates,
+                    # must not be passed to the generator for a master's-only question.
                     rows = cursor.execute("""
                         SELECT c.record, s.record, bm25(entries) AS cost
                         FROM entries
                         JOIN chunks c ON c.chunk_id = entries.chunk_id
                         JOIN sources s ON s.source_id = c.source_id
-                        WHERE entries MATCH ?
+                        WHERE entries MATCH ? AND substr(c.source_id, 1, ?) <> ?
+                          AND (NOT ? OR (
+                              c.source_id <> 'u2_profcom_scholarship_calc'
+                              AND c.chunk_id NOT IN ('u2_grants_06', 'u2_grants_07')
+                          ))
                         ORDER BY cost, c.chunk_id COLLATE BINARY
                         LIMIT ?
-                    """, (expression, k))
+                    """, (expression, len(GROUP_PREFIX), GROUP_PREFIX, bool(master_only), k))
                     return [
                         {"context": {"chunk": json.loads(chunk), "source": json.loads(source)},
                          "rank": rank, "score": -cost}
@@ -116,3 +134,18 @@ class SQLiteRetriever:
                     ]
             except (sqlite3.Error, ValueError) as exc:
                 raise IndexUnavailable(f"knowledge index read failed: {exc}") from exc
+
+    @staticmethod
+    def _schedule_rows(cursor: sqlite3.Cursor, selected: tuple[str, ...], k: int) -> list[RetrievedChunk]:
+        rows = []
+        for rank, chunk_id in enumerate(selected[:k], start=1):
+            row = cursor.execute("""
+                SELECT c.record, s.record FROM chunks c JOIN sources s USING(source_id)
+                WHERE c.chunk_id = ?
+            """, (chunk_id,)).fetchone()
+            if row:
+                rows.append({"context": {"chunk": json.loads(row[0]), "source": json.loads(row[1])},
+                             "rank": len(rows) + 1, "score": 1.0 / rank})
+        if not rows and len(selected) > k:
+            return SQLiteRetriever._schedule_rows(cursor, selected[-1:], k)
+        return rows

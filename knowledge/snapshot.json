@@ -1,56 +1,56 @@
 {
   "as_of": "2026-12-19",
-  "knowledge_digest": "c3b09da76429d2e09142e72e92d2483c96c028faf9c8ae709c2ee62e58f87a58",
+  "knowledge_digest": "c8a1e54e43e15b0ce4a29a581e962d0f303c87baeccfdca0d8ba9a365a06441d",
   "total": {
-    "sources": 57,
-    "chunks": 289
+    "sources": 83,
+    "chunks": 365
   },
   "active": {
-    "sources": 54,
-    "chunks": 267,
-    "characters": 51339,
-    "words": 5798
+    "sources": 80,
+    "chunks": 343,
+    "characters": 76063,
+    "words": 8988
   },
   "by_source_topic": {
     "academic_process": {
       "sources": 8,
-      "chunks": 33
+      "chunks": 43
     },
     "career": {
       "sources": 4,
-      "chunks": 7
+      "chunks": 8
     },
     "documents": {
-      "sources": 5,
-      "chunks": 13
+      "sources": 9,
+      "chunks": 22
     },
     "financial_support": {
       "sources": 5,
-      "chunks": 18
+      "chunks": 23
     },
     "navigation": {
-      "sources": 2,
-      "chunks": 4
+      "sources": 3,
+      "chunks": 5
     },
     "schedule": {
-      "sources": 1,
-      "chunks": 1
+      "sources": 3,
+      "chunks": 26
     },
     "services": {
-      "sources": 7,
-      "chunks": 10
+      "sources": 10,
+      "chunks": 17
     },
     "staff": {
-      "sources": 9,
-      "chunks": 141
+      "sources": 10,
+      "chunks": 142
     },
     "structure": {
       "sources": 7,
       "chunks": 30
     },
     "student_life": {
-      "sources": 6,
-      "chunks": 10
+      "sources": 21,
+      "chunks": 27
     }
   }
 }
