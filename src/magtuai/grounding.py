@@ -152,8 +152,34 @@ def _source_excerpt(quote: str, source: str) -> str:
     raise ValueError("Quote is absent from the provided context")
 
 
-# A URL at the end of a sentence in a university record. Never expose
-# model-provided URLs. The renderer obtains links from source metadata.
+# Only these exact community URLs may be moved out of a verified quote.
+# Bind each to its own chunk and university directory, never to the VK domain.
+COMMUNITIES = {
+    "u2_culture_organizers_contact": (
+        "https://www.magtu.ru/vneuchebnaya-deyatelnost/studencheskie-organizatsii/institut-kultorgov.html",
+        "https://vk.com/institutkultorgov", "Институт культоргов в VK",
+    ),
+    "u2_profcom_organization_role": (
+        "https://www.mtg.magtu.ru/campus/profsojuzy/pervichnaya-profsoyuznaya-organizatsiya-studentov-i-aspirantov-mgtu-im-g-i-nosova.html",
+        "https://vk.com/pkmagtu", "Профком в VK",
+    ),
+    "u2_student_science_activity": (
+        "https://magtu.ru/vneuchebnaya-deyatelnost/studencheskie-organizatsii/studencheskoe-nauchnoe-obshchestvo.html",
+        "https://vk.com/sno_mgtu", "СНО в VK",
+    ),
+    "u2_arts_collectives_teams": (
+        "https://www.usmt.magtu.ru/abit/72-art-platforma-mgtu-im-g-i-nosova.html",
+        "https://vk.com/molodezh_nmstu_art", "Арт-платформа в VK",
+    ),
+}
+
+# These university records contain an address in the middle of a sentence.
+_INLINE_ADDRESSES = {
+    "u2_eios_classes": (" https://timetable.magtu.ru/, ", ", "),
+    "u2_paid_education_receipt": (" www.magtu.ru ", " "),
+    "u2_tuition_quittance_account": (" на https://newlms.magtu.ru/report/magtu_bill_quittance_for_student/ ", " "),
+}
+
 _SERVICE_URL = re.compile(
     r"(?<=\s)https://(?:[a-z0-9-]+\.)*magtu\.ru/(?:[A-Za-z0-9_/-]+(?:\.[A-Za-z0-9]+)*)?"
     r"(?=\.(?:\s|$)|$)"
@@ -166,7 +192,22 @@ GROUP_URLS = tuple(f"https://timetable.magtu.ru/{urlquote('АПИб-24-1')}_{n}"
 _GROUP_LINKS = f", 1-я подгруппа — {GROUP_URLS[0]} ; 2-я подгруппа — {GROUP_URLS[1]} ."
 
 
-def _without_service_url(quote: str, source: str) -> list[str]:
+def _without_service_url(quote: str, source: str, chunk_id: str) -> list[str]:
+    if chunk_id in COMMUNITIES:
+        url = COMMUNITIES[chunk_id][1]
+        # Check the end of the URL in the original, even for an excerpt
+        # ending immediately before the sentence's full stop.
+        before, found, after = quote.partition(url)
+        if found and before.endswith(" ") and (not after or after.startswith(".")):
+            if re.search(re.escape(before + url) + r"(?=\.(?:\s|$)|$)", source):
+                prefix = before.rstrip().removesuffix(":")
+                suffix = after.removeprefix(".").lstrip()
+                return [prefix, suffix] if suffix else [prefix]
+    if chunk_id in _INLINE_ADDRESSES:
+        before, found, after = quote.partition(_INLINE_ADDRESSES[chunk_id][0])
+        if found and before and after:
+            return [before, after]
+
     if _GROUP_LINKS in quote:
         before, after = quote.split(_GROUP_LINKS, 1)
         if before.strip():
@@ -209,14 +250,20 @@ def render_grounded(output: GeneratorOutput, context: Sequence[GenerationItem]) 
         # it after checking the entire original quote against its own source.
         if status == "answered" and quote in source.splitlines():
             quote = re.sub(r"[ \t]+\|[ \t]+https://[^\s|<>]+$", "", quote)
-        parts = _without_service_url(quote, source) if status == "answered" else [quote]
+        parts = _without_service_url(quote, source, item["chunk_id"]) if status == "answered" else [quote]
         for part in parts:
             if not part.strip() or contains_override(part) or LINK_OR_MARKUP.search(unicodedata.normalize("NFKC", part)):
                 raise ValueError("Quote contains instructions, a link or markup")
             entry = {"chunk_id": item["chunk_id"], "quote": part}
             if entry not in verified:
+                # Rejoin only literal neighbours, including on the second validation pass.
+                inline = _INLINE_ADDRESSES.get(item["chunk_id"])
+                if (inline and verified and verified[-1]["chunk_id"] == item["chunk_id"]
+                        and verified[-1]["quote"] + inline[0] + part in source):
+                    excerpts[-1] += inline[1] + part.strip()
+                else:
+                    excerpts.append(part.strip())
                 verified.append(entry)
-                excerpts.append(part.strip())
 
     # Preserve the source's applicability warning even when the model selects
     # only a procedural sentence. Record it as literal evidence exactly once.

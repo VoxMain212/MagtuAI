@@ -2,7 +2,7 @@
 
 from collections.abc import Sequence
 
-from ..grounding import GROUP_URLS
+from ..grounding import COMMUNITIES, GROUP_URLS
 from ..types import Answer, ContextChunk
 
 # Allow only destinations explicitly listed in the cited directory.
@@ -25,16 +25,34 @@ _SERVICES = {
 def _service_links(answer: Answer, context: Sequence[ContextChunk]) -> list[str]:
     if answer["status"] != "answered":
         return []
-    cited = {(c["url"], c["source_id"], e["chunk_id"]) for c in answer["citations"]
-             if c["url"] in _SERVICES for e in c.get("evidence", ())}
+    cited = {}
+    for citation in answer["citations"]:
+        for evidence in citation.get("evidence", ()):
+            key = (citation["url"], citation["source_id"], evidence["chunk_id"])
+            cited.setdefault(key, []).append(evidence.get("quote", ""))
     seen = {c["url"] for c in answer["citations"]}
     links = []
     for item in context:
         source, chunk = item["source"], item["chunk"]
-        if (source["url"], source["source_id"], chunk["chunk_id"]) not in cited:
+        quotes = cited.get((source["url"], source["source_id"], chunk["chunk_id"]))
+        if not quotes:
             continue
         tokens = {word.removesuffix(".") for word in chunk["text"].split()}
-        for url, label in _SERVICES[source["url"]].items():
+        community = COMMUNITIES.get(chunk["chunk_id"])
+        if community and source["url"] == community[0]:
+            _, url, label = community
+            intro = chunk["text"].partition(url)[0].rstrip(": ")
+            # A description alone does not refer to the contact information.
+            if url in tokens and url not in seen and any(
+                q and intro.endswith(q.rstrip(": ")) for q in quotes
+            ):
+                links.append(f"{label} — {url}")
+                seen.add(url)
+        if chunk["chunk_id"] == "u2_eios_classes" and any(
+            q and q + " https://timetable.magtu.ru/," in chunk["text"] for q in quotes
+        ):
+            tokens.update(word.removesuffix(",") for word in chunk["text"].split())
+        for url, label in _SERVICES.get(source["url"], {}).items():
             if url in tokens and url not in seen:
                 links.append(f"{label} — {url}")
                 seen.add(url)
