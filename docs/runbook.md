@@ -36,7 +36,7 @@ magtuai benchmark score --run "$out" --reviews "$f/reviews.jsonl"
 
 ```bash
 export KB_DIR=knowledge KB_INDEX_PATH=var/index.sqlite3
-./scripts/magtuai.sh index build --as-of 2026-12-19
+./scripts/magtuai.sh index build --as-of 2026-12-20
 ./scripts/magtuai.sh ask 'Где посмотреть расписание экзаменов?' --json
 ./scripts/magtuai.sh api --mode ollama --rag
 ```
@@ -82,4 +82,4 @@ export KB_DIR=knowledge KB_INDEX_PATH=var/index.sqlite3
 
 [MagtuAI CI](../.github/workflows/ci.yml) запускается для PR в main, при публикации в main и вручную. На Linux с Python 3.12 собирается и устанавливается wheel. Затем выполняются проверка контрактов, тесты и автономный пример VK из каталога вне репозитория. Токены VK, Ollama и веса модели для этих проверок не нужны.
 
-CI требует оба JSONL и дважды собирает индекс установленной командой на 2026-12-19. Проверяются совпадение digest, открытие обоих индексов и передача реальных фрагментов через CLI и HTTP с имитатором Ollama. При смене контрольного снимка обновите дату в workflow. Актуальность материалов и качество ответов проверяются отдельно.
+CI требует оба JSONL и дважды собирает индекс установленной командой на дату из knowledge/snapshot.json. Проверяются совпадение digest, открытие обоих индексов и передача реальных фрагментов через CLI и HTTP с имитатором Ollama. Актуальность материалов и качество ответов проверяются отдельно.

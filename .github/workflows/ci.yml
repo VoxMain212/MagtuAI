@@ -37,10 +37,11 @@ jobs:
           test -s knowledge/sources.jsonl
           test -s knowledge/chunks.jsonl
           expected=$(python scripts/snapshot.py --check knowledge/snapshot.json)
+          as_of=$(python -c 'import json; print(json.load(open("knowledge/snapshot.json"))["as_of"])')
           export KB_DIR="$PWD/knowledge"
           cd "$RUNNER_TEMP"
-          first=$(magtuai index build --as-of 2026-12-19 --index first.sqlite3)
-          second=$(magtuai index build --as-of 2026-12-19 --index second.sqlite3)
+          first=$(magtuai index build --as-of "$as_of" --index first.sqlite3)
+          second=$(magtuai index build --as-of "$as_of" --index second.sqlite3)
           test "$first" = "$expected"
           test "$first" = "$second"
           export KB_INDEX_PATH="$RUNNER_TEMP/first.sqlite3"

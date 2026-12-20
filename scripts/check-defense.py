@@ -58,11 +58,12 @@ def main():
     args = parser.parse_args()
     contracts = Contracts(default_directory())
     service = make_service(contracts, make_generator(contracts, "ollama"), index=index_path(contracts, args.index))
-    expected = json.loads((ROOT / "knowledge/snapshot.json").read_text(encoding="utf-8"))["knowledge_digest"]
+    snapshot = json.loads((ROOT / "knowledge/snapshot.json").read_text(encoding="utf-8"))
+    expected = snapshot["knowledge_digest"]
     failures = 0
     with closing(service.retriever) as index:
         if index.knowledge_digest != expected:
-            raise SystemExit("Wrong snapshot. Rebuild index --as-of 2026-12-19")
+            raise SystemExit(f"Wrong snapshot. Rebuild index --as-of {snapshot['as_of']}")
         print(f"model={service.generator.model} digest={expected}", flush=True)
         for name in args.case or CASES:
             start = perf_counter()
