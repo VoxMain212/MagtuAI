@@ -10,6 +10,7 @@ from threading import RLock
 import unicodedata
 
 from ..types import IndexUnavailable, RetrievedChunk
+from .academic_calendar import DATES as CALENDAR_DATES, academic_calendar_lookup
 from .schedule import GROUP_PREFIX, schedule_lookup
 
 INDEX_VERSION = 1
@@ -135,6 +136,11 @@ class SQLiteRetriever:
                 raise IndexUnavailable("knowledge index is closed")
             try:
                 with closing(self._connection.cursor()) as cursor:
+                    calendar = academic_calendar_lookup(question)
+                    if calendar:
+                        ranked_calendar = self._selected_rows(cursor, calendar, k)
+                        if ranked_calendar:
+                            return ranked_calendar
                     selected = schedule_lookup(question)
                     if selected:
                         if len(selected) == 3 and k == 1:
@@ -162,13 +168,14 @@ class SQLiteRetriever:
                         JOIN chunks c ON c.chunk_id = entries.chunk_id
                         JOIN sources s ON s.source_id = c.source_id
                         WHERE entries MATCH ? AND substr(c.source_id, 1, ?) <> ?
+                          AND c.source_id <> ?
                           AND (NOT ? OR (
                               c.source_id <> 'u2_profcom_scholarship_calc'
                               AND c.chunk_id NOT IN ('u2_grants_06', 'u2_grants_07')
                           ))
                         ORDER BY cost, c.chunk_id COLLATE BINARY
                         LIMIT ?
-                    """, (expression, len(GROUP_PREFIX), GROUP_PREFIX, bool(master_only), k))
+                    """, (expression, len(GROUP_PREFIX), GROUP_PREFIX, CALENDAR_DATES, bool(master_only), k))
                     return [
                         {"context": {"chunk": json.loads(chunk), "source": json.loads(source)},
                          "rank": rank, "score": -cost}
