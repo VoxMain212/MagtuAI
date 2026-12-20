@@ -36,6 +36,24 @@ _SUFFIXES = re.compile(
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
+def _bachelor_base_rate(question: str) -> bool:
+    """Keep grade-dependent, personal, social and mixed requests on the usual path."""
+    words = set(_WORD.findall(question))
+    return (
+        any(w.startswith("бакалавр") for w in words)
+        # "Сколько стипендий" asks for a count, not the value of one award.
+        and bool(words & {"стипендия", "стипендию", "стипендии"})
+        and bool(words & {"сколько", "какая", "какой", "какую", "размер", "сумма"})
+        and all(
+            w in {"сколько", "какая", "какой", "какую", "размер", "сумма", "платят",
+                  "составляет", "у", "на", "для", "в", "мгту", "подскажите", "пожалуйста",
+                  "стипендия", "стипендию", "стипендии", "получают", "получает", "бюджете"}
+            or w.startswith(("бакалавр", "академическ", "базов", "обычн"))
+            for w in words
+        )
+    )
+
+
 def _personal_scholarship(question: str) -> bool:
     """A public rate cannot establish the amount paid to an individual."""
     if not re.search(r"\bстипенди[яиюей]\w*\b", question):
@@ -106,6 +124,8 @@ class SQLiteRetriever:
                 self._connection = None
 
     def search(self, question: str, *, k: int) -> list[RetrievedChunk]:
+        # Correct only the scholarship noun, before both BM25 and intent checks.
+        question = re.sub(r"\bстепенди(?=я(?:м|ми|х)?\b|[июей]\b)", "стипенди", question, flags=re.I)
         terms = list(dict.fromkeys(tokens(question)))[:128]
         if not terms or k <= 0:
             return []
@@ -123,6 +143,12 @@ class SQLiteRetriever:
                     words = question.casefold().replace("ё", "е")
                     if _personal_scholarship(words):
                         return self._selected_rows(cursor, ("u2_how_to_get_scholarship_personal",), k)
+                    if _bachelor_base_rate(words):
+                        # The public HE base rate is distinct from postgraduate rates
+                        # and the calculator for specific combinations of grades.
+                        rate = self._selected_rows(cursor, ("u2_grants_01",), k)
+                        if rate:
+                            return rate
                     master_only = (
                         re.search(r"\bмагистр\w*", words)
                         and re.search(r"\b(?:стипенди\w*|пгас|гас|гсс)\b", words)
