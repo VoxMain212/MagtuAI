@@ -10,7 +10,12 @@ from threading import RLock
 import unicodedata
 
 from ..types import IndexUnavailable, RetrievedChunk
-from .academic_calendar import DATES as CALENDAR_DATES, academic_calendar_lookup
+from .academic_calendar import (
+    CATALOG as CALENDAR_CATALOG,
+    DATES as CALENDAR_DATES,
+    academic_calendar_lookup,
+    calendar_and_other_clauses,
+)
 from .schedule import GROUP_PREFIX, schedule_lookup
 
 INDEX_VERSION = 1
@@ -125,6 +130,25 @@ class SQLiteRetriever:
                 self._connection = None
 
     def search(self, question: str, *, k: int) -> list[RetrievedChunk]:
+        if k <= 0:
+            return []
+        mixed = calendar_and_other_clauses(question)
+        if not mixed:
+            return self._search(question, k=k)
+        calendar, other = mixed
+        # Keep regular topics first; reserve one result for calendar evidence.
+        # A single slot cannot represent both, so retain the existing topic.
+        if k == 1:
+            return self._search(" ".join(other), k=1, calendar_enabled=False)
+        regular = self._search(" ".join(other), k=k - 1, calendar_enabled=False)
+        dates = self._search(" и ".join(calendar), k=k - len(regular))
+        ranked = [*regular[:1], *dates[:1], *regular[1:], *dates[1:]]
+        unique = {}
+        for hit in ranked:
+            unique.setdefault(hit["context"]["chunk"]["chunk_id"], hit)
+        return [{**hit, "rank": index} for index, hit in enumerate(unique.values(), start=1)]
+
+    def _search(self, question: str, *, k: int, calendar_enabled: bool = True) -> list[RetrievedChunk]:
         # Correct only the scholarship noun, before both BM25 and intent checks.
         question = re.sub(r"\bстепенди(?=я(?:м|ми|х)?\b|[июей]\b)", "стипенди", question, flags=re.I)
         terms = list(dict.fromkeys(tokens(question)))[:128]
@@ -136,7 +160,7 @@ class SQLiteRetriever:
                 raise IndexUnavailable("knowledge index is closed")
             try:
                 with closing(self._connection.cursor()) as cursor:
-                    calendar = academic_calendar_lookup(question)
+                    calendar = academic_calendar_lookup(question) if calendar_enabled else None
                     if calendar:
                         ranked_calendar = self._selected_rows(cursor, calendar, k)
                         if ranked_calendar:
@@ -168,14 +192,15 @@ class SQLiteRetriever:
                         JOIN chunks c ON c.chunk_id = entries.chunk_id
                         JOIN sources s ON s.source_id = c.source_id
                         WHERE entries MATCH ? AND substr(c.source_id, 1, ?) <> ?
-                          AND c.source_id <> ?
+                          AND c.source_id NOT IN (?, ?)
                           AND (NOT ? OR (
                               c.source_id <> 'u2_profcom_scholarship_calc'
                               AND c.chunk_id NOT IN ('u2_grants_06', 'u2_grants_07')
                           ))
                         ORDER BY cost, c.chunk_id COLLATE BINARY
                         LIMIT ?
-                    """, (expression, len(GROUP_PREFIX), GROUP_PREFIX, CALENDAR_DATES, bool(master_only), k))
+                    """, (expression, len(GROUP_PREFIX), GROUP_PREFIX, CALENDAR_DATES, CALENDAR_CATALOG,
+                          bool(master_only), k))
                     return [
                         {"context": {"chunk": json.loads(chunk), "source": json.loads(source)},
                          "rank": rank, "score": -cost}

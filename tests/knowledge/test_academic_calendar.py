@@ -49,6 +49,51 @@ class AcademicCalendarTests(unittest.TestCase):
         self.assertNotIn("u2_academic_calendar_2026_ieias", [r["source"]["source_id"] for r in rows])
         self.assertIn("u2_eios_exams", [r["chunk"]["chunk_id"] for r in rows])
 
+    def test_exam_qualifier_and_group_after_question_mark(self):
+        for question, expected in (
+            ("Когда каникулы после экзаменов у АПИб-24-1?", "28 января 2027"),
+            ("Когда у меня начинается сессия? Для группы АПИБ‑24‑1.", "14 по 27 января 2027"),
+            ("Когда у меня начнутся зимние каникулы? АПИб-24-1", "28 января 2027"),
+        ):
+            with self.subTest(question=question):
+                self.assertIn(expected, self.rows(question)[0]["chunk"]["text"])
+
+    def test_mixed_questions_keep_regular_topic_and_calendar(self):
+        cases = (
+            ("Когда заканчивается сессия и где получить справку-вызов?",
+             "u2_attestation_regulation_call_certificate", "u2_academic_calendar_2026_catalog_lookup"),
+            ("Когда заканчивается сессия и где взять реквизиты для оплаты обучения?",
+             "u2_tuition_quittance_requisites", "u2_academic_calendar_2026_catalog_lookup"),
+            ("Какая у меня стипендия? А когда заканчивается сессия?",
+             "u2_how_to_get_scholarship_personal", "u2_academic_calendar_2026_catalog_lookup"),
+            ("Когда каникулы у АПИб-24-1 и где посмотреть расписание экзаменов?",
+             "u2_eios_exams", "u2_academic_calendar_2026_ieias_apib24"),
+        )
+        for question, regular, calendar in cases:
+            with self.subTest(question=question):
+                for k in (1, 2, 5):
+                    hits = self.retriever.search(question, k=k)
+                    ids = [hit["context"]["chunk"]["chunk_id"] for hit in hits]
+                    self.assertEqual(ids[0], regular)
+                    if k > 1:
+                        self.assertEqual(ids[1], calendar)
+                    self.assertEqual(len(ids), len(set(ids)))
+                    self.assertLessEqual(len(ids), k)
+                    self.assertEqual([hit["rank"] for hit in hits], list(range(1, len(ids) + 1)))
+
+    def test_session_as_context_does_not_replace_the_requested_topic(self):
+        for question, expected in (
+            ("Как восстановиться после отчисления во время зимней сессии?", "u2_restoration_conditions"),
+            ("Где взять справку-вызов для работодателя перед сессией?",
+             "u2_attestation_regulation_call_certificate"),
+            ("Где взять реквизиты для оплаты обучения до начала сессии?", "u2_tuition_quittance_requisites"),
+        ):
+            with self.subTest(question=question):
+                rows = self.rows(question)
+                ids = [row["chunk"]["chunk_id"] for row in rows]
+                self.assertIn(expected, ids)
+                self.assertFalse(any(chunk_id.startswith("u2_academic_calendar_") for chunk_id in ids))
+
     def test_api_service_renders_date_and_official_citation(self):
         from unittest.mock import Mock
         from magtuai.core import RagService
@@ -67,3 +112,28 @@ class AcademicCalendarTests(unittest.TestCase):
         self.assertEqual(result["answer"]["status"], "answered")
         self.assertIn("28 января 2027", result["rendered_text"])
         self.assertIn(".pdf", result["rendered_text"])
+
+    def test_api_service_gets_both_sources_for_mixed_request(self):
+        from unittest.mock import Mock
+        from magtuai.core import RagService
+
+        generator = Mock()
+        expected = (
+            "u2_attestation_regulation_call_certificate",
+            "u2_academic_calendar_2026_ieias_apib24",
+        )
+
+        def generate(_question, context):
+            chunks = [row["chunk"] for row in context[:2]]
+            self.assertEqual(tuple(chunk["chunk_id"] for chunk in chunks), expected)
+            return {"status": "answered", "text": "", "evidence": [
+                {"chunk_id": chunk["chunk_id"], "quote": chunk["text"]} for chunk in chunks
+            ]}
+
+        generator.generate.side_effect = generate
+        result = RagService(self.retriever, generator).answer_detailed(
+            "Когда каникулы у АПИб-24-1 и где получить справку-вызов?"
+        )
+        self.assertEqual(result["answer"]["status"], "answered")
+        self.assertIn("28 января 2027", result["rendered_text"])
+        self.assertIn("справку-вызов", result["rendered_text"])
